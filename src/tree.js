@@ -165,6 +165,7 @@ function drawHub(k){
  ctx.restore()
 }
 function locate(id){
+ if(chart==='Hierarchy'){hierarchy.locate(id);return}
  let p=get(id);if(!p)return;
  if(chart==='Index')chart='Fan chart';
  if(!p.family.some(c=>c.id===focusID))focusID='';

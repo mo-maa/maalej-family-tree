@@ -1,0 +1,28 @@
+.inboxIntro h3,.inboxIntro button{display:flex;align-items:center;gap:12px}
+.inboxIntro h3{font:500 1.55rem/1.4 var(--serif);margin-top:18px}
+.inboxIntro h3 svg,.inboxIntro button svg{color:var(--bronze);flex:none}
+.inboxIntro button{width:100%;padding:15px;margin-block:8px;border:1px solid var(--champagne);border-radius:12px;text-align:start;background:#faf8f3}
+.inboxIntro button:hover,.inboxIntro button:focus-visible{background:var(--linen)}
+.inboxIntro button span{flex:1;font-weight:500}
+.ufModal .inboxContact{font-size:1rem}
+.ufModal .inboxContact a{color:var(--bronze);text-decoration:underline}
+.ufModal .inboxNote:not(:empty),#privateStatus:not(:empty){padding:12px 15px;background:#faf8f3;border-inline-start:2px solid var(--champagne)}
+.ufModal :is(#privateCompose,#privateReview,#privateReceipt,.inboxIntro){overflow-wrap:anywhere}
+#privateCompose label:not(.ufTick){display:block;line-height:1.5}
+#privateCompose .ufPair label{flex:1 1 0}
+#privateCompose textarea{line-height:1.5}
+#privateCompose input[type=file]{max-width:100%;padding:10px;text-overflow:ellipsis;background:transparent;border-style:dashed}
+#privateCompose input::file-selector-button{font:inherit;padding:7px 10px;border-radius:8px;border:0;background:var(--linen);color:var(--bronze);cursor:pointer}
+#privateLimit{display:block;line-height:1.6;margin-block:6px}
+#privateBack,#privateClear{padding:7px 0;color:var(--bronze)}
+#privateReview h3{margin:1em 0}
+#privateReview button:disabled{opacity:.55;cursor:default}
+#privateReview dd{unicode-bidi:plaintext}
+#privateReceipt bdi{font:1rem/1.6 monospace;overflow-wrap:anywhere}
+.inboxChallenge{max-width:100%;overflow:auto}
+@media(max-width:540px){
+ .inboxIntro button{padding:12px;gap:8px}
+ #privateCompose input[type=file]{font-size:16px}
+ #privateCompose button[type=submit],#privateReview .ufActions button{width:100%}
+ #privateReview .ufActions{flex-direction:column-reverse;gap:10px}
+}

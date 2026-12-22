@@ -34,7 +34,9 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFKD')
  .replace(/['’.,-]/g,'').replace(/[ىئ]/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
 const short=p=>p.given||p.en.replace(/ Maalej$/,'').replace(" the Merchant","").replace(/^(?:Dr\.?|Haj|Sheikh) /,'');
 function toast(t){clearTimeout(lastTimer);$('#toast').textContent=t;$('#toast').hidden=false;lastTimer=setTimeout(()=>$('#toast').hidden=true,3100)}
-const isGraph=()=>view==='Tree'&&chart!=='Index';
+const treeLayouts={'Fan chart':'fan',Wheel:'rotate',Hierarchy:'branch',Index:'list'};
+const isGraph=()=>view==='Tree'&&(chart==='Fan chart'||chart==='Wheel');
+const isHierarchy=()=>view==='Tree'&&chart==='Hierarchy';
 function indexPeople(){
  people=base.people.map(p=>{
   const edit={...edits[p.id]};
@@ -146,13 +148,13 @@ function chrome(){
  topbar.innerHTML='<div class="upperleft">'+b('menu|family',crest()+'<i>'+tr('Maalej Family','آل المعالج')+'</i>'+icon('down',13),'brand pill','Family branches and downloads')+'</div><div class="middle">'+center+'</div><div class="upperright">'+b('lang',lang==='ar'?'EN':'عربي','pill lang','Switch chart and profile names between Arabic and Latin script')+b('search',icon('search',19)+'<span>'+tr('Search','بحث')+'</span><kbd>⌘ K</kbd>','pill search','Search people')+b('contribute',icon('add',20),'pill circle',tr('Contribute to the tree','ساهم في الشجرة'))+'</div>';
  let count=id?id.height-1:maxDepth;
  let gen=Math.min(depth,count);
- let controls=view==='Tree'?(chart!=='Index'&&count?b('menu|depth',icon('layers')+'<span>'+gen+' <span class="long">'+tr('generation'+(gen===1?'':'s'),'أجيال')+'</span></span>'+icon('down',14),'pill','Visible generations'):'')+b('menu|chart',icon(chart==='Index'?'list':chart==='Wheel'?'rotate':'fan')+uiLabel(chart)+icon('down',14),'pill','Tree layout'):'';
+ let controls=view==='Tree'?(isGraph()&&count?b('menu|depth',icon('layers')+'<span>'+gen+' <span class="long">'+tr('generation'+(gen===1?'':'s'),'أجيال')+'</span></span>'+icon('down',14),'pill','Visible generations'):'')+b('menu|chart',icon(treeLayouts[chart])+uiLabel(chart)+icon('down',14),'pill','Tree layout'):'';
  if(view==='Home')controls=b('about',icon('book',16)+tr('About','حول المشروع'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill')+b('menu|download',icon('download',18),'pill circle',tr('Download','تنزيل'));
  else if(view==='Mine')controls=treeActions();
  else if(['Roots','History','Unfinished','Places','Proof','Medina'].includes(view))controls=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill');
  else if(view==='Records'||view==='DNA'||view==='People')controls+=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('menu|download',icon('download',18),'pill circle','Download');
  else if(view==='Summary')controls+=b('menu|download',icon('download')+tr(' Download ',' تنزيل ')+icon('down',14),'pill');
- else if(!(view==='Tree'&&chart==='Index')&&!(view==='Artifacts'&&filter==='Index'))controls+='<div class="pill zoom">'+b('zoom|out',icon('minus'),'','Zoom out')+b('zoom|fit','100%','percent','Reset zoom')+b('zoom|in',icon('add'),'','Zoom in')+'</div>'+b('zoom|fit',icon('fit',19),'pill circle','Fit to screen');
+ else if(!(view==='Tree'&&!isGraph())&&!(view==='Artifacts'&&filter==='Index'))controls+='<div class="pill zoom">'+b('zoom|out',icon('minus'),'','Zoom out')+b('zoom|fit','100%','percent','Reset zoom')+b('zoom|in',icon('add'),'','Zoom in')+'</div>'+b('zoom|fit',icon('fit',19),'pill circle','Fit to screen');
  bottom.innerHTML=browseTabs()+'<div class="controls">'+controls+'</div>';setPercent();
 }
 function setPercent(){let el=$('.percent');if(el)el.textContent=Math.round(100*(isGraph()?cam.k:scale))+'%'}
@@ -160,7 +162,7 @@ function render(){
  atlasResize?.disconnect();
  main.onscroll=null;
  tip.hidden=true;hideMenu();main.className=view.toLowerCase();main.scrollTop=0;main.scrollLeft=0;main.innerHTML='';chrome();
- if(view==='Medina')medinaView();else if(view==='Proof')proofDesk.render();else if(view==='Places')geoView();else if(view==='Roots')rootsView();else if(view==='History')historyView();else if(view==='Unfinished')unfinishedView();else if(view==='Home')archiveHome();else if(view==='People')peopleDirectory();else if(view==='Records')recordLibrary();else if(view==='DNA')dnaView();else if(view==='Mine')personalTree();else if(isGraph())startGraph();else if(view==='Tree')directory();else if(view==='Artifacts')gallery();else if(view==='Timeline')timeline();else summary()
+ if(view==='Medina')medinaView();else if(view==='Proof')proofDesk.render();else if(view==='Places')geoView();else if(view==='Roots')rootsView();else if(view==='History')historyView();else if(view==='Unfinished')unfinishedView();else if(view==='Home')archiveHome();else if(view==='People')peopleDirectory();else if(view==='Records')recordLibrary();else if(view==='DNA')dnaView();else if(view==='Mine')personalTree();else if(isGraph())startGraph();else if(isHierarchy())hierarchy.render();else if(view==='Tree')directory();else if(view==='Artifacts')gallery();else if(view==='Timeline')timeline();else summary()
 }
 function change(v){closePanel();hideModal();closeViewer();scale=1;view=v;render()}
 let menuAnchor;
@@ -191,7 +193,7 @@ function popup(which,el){
  btn('menu|download',icon('download')+tr('Download','تنزيل'));
  }else if(which==='depth'){
  let n=focusID?get(focusID).height-1:maxDepth;h='<small>'+uiLabel('Generations shown')+'</small>';for(let i=n;i>0;i--)h+=btn('depth|'+i,tr(i===n?'All '+n+' generations':i+' generation'+(i===1?'':'s'),(i===n?'الكلّ · ':'')+i+' أجيال'),i===Math.min(n,depth))
- }else if(which==='chart')h=['Fan chart','Wheel','Index'].map((s,i)=>btn('chart|'+s,icon(['fan','rotate','list'][i])+' '+uiLabel(s),s===chart)).join('');
+ }else if(which==='chart')h=Object.keys(treeLayouts).map(s=>btn('chart|'+s,icon(treeLayouts[s])+' '+uiLabel(s),s===chart)).join('');
  else if(which==='download')h='<small>'+uiLabel('Keep a copy')+'</small>'+btn('export|html',uiLabel('Interactive archive · HTML'))+(view==='Tree'&&focusID||view==='Mine'?btn('export|branch',tr('Selected branch · GEDCOM','الفرع المحدّد · GEDCOM')):'')+btn('export|ged',uiLabel('Full tree · GEDCOM'))+btn('export|csv',uiLabel('Name index · CSV'))+btn('guide',tr('Archives & letter · PDF','الأرشيف والطلب · PDF'))+btn('bib',tr('Records & sources · CSV','الوثائق والمصادر · CSV'))+btn('publicCSV',tr('Notable Maalejs · CSV','أعلام المعالج · CSV'))+btn('export|print',uiLabel('Print family summary'));
  // The download submenu inherits the original button's edge.
  const anchor=menu.contains(el)?menuAnchor:el;
@@ -203,9 +205,22 @@ function popup(which,el){
  menu.style.maxHeight=Math.max(0,(headerMenu?innerHeight-edge:edge)-12)+'px';
  menu.style.left=clamp(r.left>innerWidth/2?r.right-menu.offsetWidth:r.left,12,innerWidth-menu.offsetWidth-12)+'px';
  menu.style.top=(headerMenu?edge:edge-menu.offsetHeight)+'px';
- menu.scrollTop=0
+ menu.scrollTop=0;
+ menu.onkeydown=null;
+ if(which==='chart'){
+  const items=[...menu.querySelectorAll('button')];
+  for(const item of items)item.setAttribute('aria-pressed',String(item.dataset.go==='chart|'+chart));
+  items.find(item=>item.dataset.go==='chart|'+chart)?.focus();
+  menu.onkeydown=e=>{
+   const i=items.indexOf(document.activeElement);
+   if(e.key==='Escape'){hideMenu();anchor.focus()}
+   else if(e.key==='ArrowDown'||e.key==='ArrowUp')items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();
+   else return;
+   e.stopPropagation();e.preventDefault()
+  }
+ }
 }
-function zoom(f){if(view==='Home'||view==='Mine')return;if(isGraph()){if(!f)fit();else zoomAt(f,main.clientWidth/2,main.clientHeight/2)}else{scale=f?Math.min(2.4,Math.max(.6,scale*f)):1;main.style.setProperty('--sc',scale);setPercent()}}
+function zoom(f){if(view==='Home'||view==='Mine'||isHierarchy())return;if(isGraph()){if(!f)fit();else zoomAt(f,main.clientWidth/2,main.clientHeight/2)}else{scale=f?Math.min(2.4,Math.max(.6,scale*f)):1;main.style.setProperty('--sc',scale);setPercent()}}
 function run(op,arg,el){
  switch(op){
  case 'about':editionInfo();break;
@@ -269,11 +284,17 @@ function run(op,arg,el){
  case 'menu':popup(arg,el);break;
  case 'zoom':zoom({in:1.35,out:1/1.35,fit:0}[arg]);break;
  case 'depth':depth=+arg;render();break;
- case 'chart':chart=arg;closePanel();render();break;
+ case 'chart':
+  if(!Object.hasOwn(treeLayouts,arg))break;
+  closePanel();chart=arg;render();
+  if(!isHierarchy()&&el)bottom.querySelector('[data-go="menu|chart"]')?.focus();
+  break;
  case 'filter':filter=arg;render();break;
  case 'time':timeMode=arg;eventQuery='';change('Timeline');break;
  case 'category':mode=arg;render();break;
- case 'focus':focusID=arg||'';depth=discreet?4:99;chart='Fan chart';change('Tree');break;
+ case 'focus':
+  if(isHierarchy()){hierarchy.focusBranch(arg||'');break}
+  focusID=arg||'';depth=discreet?4:99;chart='Fan chart';change('Tree');break;
  case 'locate':locate(arg);break;
  case 'person':closeViewer();hideModal();profile(arg);break;
  case 'tab':profile(selection,arg);break;

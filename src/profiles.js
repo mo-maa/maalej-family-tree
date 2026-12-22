@@ -18,7 +18,7 @@ function rowPerson(p,desc){
  const path=p.family.slice(-4,-1).reverse().map(q=>firstName(q)).join(' · '),meta=desc??(p.relatedTo?[kinOf(p),profileDates(p)].filter(Boolean).join(' · '):[p.bookName?tr('In the book · Mohamed Amine','في الكتاب · محمد أمين'):path?tr('Via ','عبر ')+path:tr('Branch head','أصل الفرع'),profileDates(p),p.page?tr('p. ','ص ')+p.page:inFamily(p)?familySource():p.contribution?tr('Family contribution','مساهمة عائلية'):tr('Added','مُضاف')].filter(Boolean).join('  ·  '));
  return b('person|'+p.id,avatar(p)+'<span class="grow"><strong dir="auto">'+esc(name(p))+'</strong> <span class="translation" dir="auto">'+esc(other(p))+'</span><small>'+esc(meta)+'</small></span>'+icon('right',15),'personrow')
 }
-function closePanel(){panel.hidden=true;panel.innerHTML='';selection='';currentPlace=-1;hot='';schedule()}
+function closePanel(){if(isHierarchy()&&!panel.hidden)hierarchy.restore();panel.hidden=true;panel.innerHTML='';selection='';currentPlace=-1;hot='';schedule()}
 function panelBase(inner,title=''){
  panel.dir=direction();panel.lang=lang;panel.innerHTML='<div class="panelTop">'+(title||'<span></span>')+round('dismiss','close',tr('Close panel','إغلاق اللوحة'))+'</div><div class="panelBody">'+inner+'</div>';panel.hidden=false;panel.scrollTop=0;tip.hidden=true;schedule()
 }

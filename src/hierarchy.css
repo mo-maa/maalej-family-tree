@@ -1,0 +1,73 @@
+/* Leave the fixed header and the tree navigation accessible while scrolling. */
+main.tree:has(.hierarchy){inset-block:80px max(87px,calc(var(--edge) + 56px));scroll-padding-block:12px}
+.hierarchy{--hr0:#c6aa89;--hr1:#9dc5ac;--hr2:#98b6c9;--hr3:#d9ada3;--step:clamp(22px,3.1vw,36px);--axis:22px;
+ width:min(890px,94%);margin:30px auto 42px;color:var(--ink);font-variant-numeric:lining-nums}
+.hierarchy *{min-width:0}
+.hierarchy button{white-space:normal;text-align:start;overflow-wrap:anywhere;min-height:44px}
+.hierarchy :is(button,input):focus-visible{outline:2px solid var(--bronze);outline-offset:1px}
+.hrIntro{text-align:center}
+.hrEyebrow{color:var(--bronze);font-size:.92rem;letter-spacing:.1em;text-transform:uppercase}
+.hrIntro h1{font-size:clamp(2.6rem,4vw,4rem);margin-block:10px;overflow-wrap:anywhere;outline:none}
+.hrIntro p{max-width:61ch;margin:8px auto 21px;font-size:1.06rem;line-height:1.55;color:var(--subtle);text-wrap:pretty}
+.hrTools{display:flex;gap:12px;align-items:center;margin-block:16px}
+.hrTools label{display:flex;gap:10px;align-items:center;flex:1;background:white;border:1px solid var(--champagne);border-radius:26px;padding-inline:17px 10px;color:var(--bronze);margin:0}
+.hrTools input{width:100%;height:44px;padding:0;margin:0;background:none;border:none;font-size:16px;color:var(--ink)}
+.hrTools label:focus-within{box-shadow:0 0 0 1px var(--bronze)}
+.hrTools input:focus-visible{outline:none}
+.hrTools button,.hrFocus{color:var(--bronze);padding-inline:13px;border-radius:24px;line-height:1.25}
+.hrTools button{background:#efeae0}
+.hrTools button:disabled{opacity:.55;cursor:default}
+#hierLines,.hrNode ul{list-style:none;padding:0;margin:0}
+.hrHead{margin-block:11px}
+.hrNode{position:relative}
+.hrRow{display:flex;align-items:center;position:relative;gap:6px;border-radius:13px;padding-inline-end:8px}
+.hrHead>.hrRow{background:#fffefa;box-shadow:var(--float),inset 0 0 0 1px var(--stone)}
+.hrHead>.hrRow::before{content:"";position:absolute;inset-block:14px;inset-inline-start:-1px;width:4px;background:var(--branch);border-radius:8px}
+.hrRow:has([aria-current=true]),.hrRow:focus-within{background:#f3eee3}
+.hrRow>button:hover,.hrRelation button:hover,#hierResults button:hover{background:var(--linen)}
+.hrRow [data-h-person],#hierResults button{display:flex;justify-content:space-between;flex:1;gap:12px;padding:10px 5px;border-radius:8px}
+.hrRow strong,#hierResults strong{font:500 1.55rem/1.15 var(--serif);letter-spacing:-.018em}
+.hrOther{color:var(--muted);margin-inline-start:.75em;font-size:1.1rem}
+.hrRow small,#hierResults small{display:block;margin-top:3px;line-height:1.45;font-size:.95rem}
+.hrRow em{display:inline-block;color:#70471e;background:#f7ebd5;border-radius:5px;padding:2px 7px;margin-top:4px;font-size:.92rem}
+.hrRow [data-h-toggle],.hrLeaf{display:grid;place-items:center;align-self:stretch;width:44px;flex:none;border-radius:12px;position:relative}
+.hrRow [data-h-toggle] svg{border-radius:50%;width:28px;height:28px;padding:5px;background:#fffefa;box-shadow:0 0 0 1px var(--branch)}
+.hrRow [data-h-toggle][aria-expanded=true] svg{background:var(--branch);color:var(--charcoal)}
+.hrLeaf::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--branch)}
+.hrChildren{padding-inline-start:var(--step)}
+.hrChildren .hrNode::before,.hrChildren .hrNode::after{content:"";position:absolute;pointer-events:none;inset-inline-start:calc(var(--axis) - var(--step));border-inline-start:1px solid var(--branch)}
+.hrChildren .hrNode::before{inset-block:0}
+.hrChildren .hrNode:last-child::before{display:none}
+.hrChildren .hrNode::after{inset-block-start:0;block-size:32px;inline-size:calc(var(--step) - 14px);border-end-start-radius:10px;border-block-end:1px solid var(--branch)}
+.hrChildren .hrUncertain::after{border-block-end-style:dashed}
+.hrRelation{margin-inline-start:50px}
+.hrRelation button{gap:10px;border-radius:10px;padding-inline:8px;font-size:1.15rem}
+.hrRelation button span{color:var(--bronze);font-size:1rem}
+#hierResults button{width:100%;padding:12px;border-block-end:1px solid var(--stone)}
+#hierResults .hrMore{justify-content:center;color:var(--bronze)}
+#hierCount{color:var(--muted);padding-inline:10px}
+.hierarchy[dir=rtl] :is(h1,strong,button,.hrEyebrow){letter-spacing:0}
+.hierarchy[dir=rtl] :is(p,button,.hrEyebrow){font:1.25rem/1.55 Naskh,DM}
+.hierarchy[dir=rtl] :is(small,em){font-size:1.1rem}
+.hierarchy[dir=rtl] input:placeholder-shown{direction:rtl;text-align:start}
+@media(max-width:759px){
+ main.tree:has(.hierarchy){inset-block:103px max(112px,calc(100px + env(safe-area-inset-bottom)))}
+ .hierarchy{--step:clamp(7px,2.4vw,16px);margin:18px auto 28px}
+ .hrIntro p{font-size:1rem;margin-block:6px 14px}
+ .hrTools,.hrRow{gap:3px}
+ .hrTools button{padding-inline:9px;font-size:.92rem}
+ .hrTools button svg,.hrFocus span{display:none}
+ .hrTools label{padding-inline:10px;gap:6px}
+ .hrRow{padding-inline-end:2px}
+ .hrFocus{width:44px;flex:none;padding:0}
+ .hrRow strong{font-size:1.35rem}
+ .hrRow small{font-size:.9rem}
+ .hrOther{font-size:1rem;margin-inline-start:.5em}
+ .hrChildren .hrNode::before,.hrChildren .hrNode::after{inset-inline-start:calc(5px - var(--step))}
+ .hrChildren .hrNode::after{inline-size:calc(var(--step) + 2px);border-end-start-radius:5px}
+ .hrRelation{margin-inline-start:15px}
+}
+@media(max-height:440px){
+ .hierarchy{margin-block:12px}
+ .hrIntro h1{font-size:2rem}
+}

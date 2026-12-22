@@ -5,7 +5,7 @@ Anyone can propose a change through a fork and a pull request. You can write the
 
 ## Choose what to share
 
-- **A living relative, a minor or a private correction.** Use the [private draft form](https://maalejfamily.themaalej.chatgpt.site/#contribute). It prepares a file on your device. Keep it off GitHub and share it only with the family reviewer through a trusted private channel. If you are unsure whether someone has died, use this route.
+- **A living relative, a minor or a private correction.** Use the offline forms under [Contribute](https://maalej.org/#contribute). They prepare a file on your device. Keep it off GitHub and share it only with the family reviewer through a trusted private channel. If you are unsure whether someone has died, use this route.
 - **A deceased person documented in public sources.** Use [Propose a member](https://maalejfamily.themaalej.chatgpt.site/#propose) only when the person, their death and their relationship to a deceased parent in the tree can be documented publicly. Follow the [member guide](members/README.md).
 - **Historical evidence or an uncertain relationship.** Follow the [archive guide](archive/README.md). A deed, catalogue entry, book or newspaper can support a historical fact even when the branch is unknown. Preserve uncertainty.
 - **A correction.** Edit the affected public file. Explain the old and new readings and cite the page or record. If the file is absent, add a sourced [archive note](archive/README.md) identifying the historical entry to check.
@@ -31,7 +31,7 @@ Public forks, commits and pull requests can be copied. Removing a file later may
 
 ### ما الذي تريد مشاركته؟
 
-- **معلومات عن شخص حيّ أو قاصر، أو تصحيح خاص.** استعمل [استمارة المسوّدة الخاصة](https://maalejfamily.themaalej.chatgpt.site/#contribute-ar). تُعِدّ الاستمارة ملفًا على جهازك. احتفظ به خارج GitHub وشاركه مع مراجع العائلة وحده عبر قناة خاصة موثوقة. اتّبع هذا المسار أيضًا إذا لم تكن متأكّدًا من وفاة الشخص.
+- **معلومات عن شخص حيّ أو قاصر، أو تصحيح خاص.** استعمل الاستمارات المحلية في [صفحة المساهمة](https://maalej.org/#contribute-ar). تُعِدّ الاستمارة ملفًا على جهازك. احتفظ به خارج GitHub وشاركه مع مراجع العائلة وحده عبر قناة خاصة موثوقة. اتّبع هذا المسار أيضًا إذا لم تكن متأكّدًا من وفاة الشخص.
 - **إضافة شخص متوفّى من مصادر علنية.** استعمل [استمارة اقتراح فرد](https://maalejfamily.themaalej.chatgpt.site/#propose) فقط إذا أمكن توثيق هوية الشخص ووفاته وإثبات صلته بأحد والديه من مصادر متاحة للنشر، على أن يكون ذلك الوالد متوفّى ومسجّلًا في الشجرة. راجع [دليل الأفراد](members/README.md#العربية).
 - **وثيقة تاريخية أو قرابة غير مؤكّدة.** راجع [دليل الأرشيف](archive/README.md#العربية). قد يثبت عقد أو فهرس أو كتاب أو مقال صحفي واقعة تاريخية حتى إن ظلّ الفرع مجهولًا. وضّح ما بقي محلّ شكّ.
 - **تصحيح معلومة.** عدّل الملف المنشور واذكر القراءة السابقة والتصحيح ومرجع الصفحة أو الوثيقة. إذا لم تجد الملف فأضف [ملاحظة أرشيفية موثّقة](archive/README.md#العربية) تحدّد المعلومة التاريخية المراد مراجعتها.

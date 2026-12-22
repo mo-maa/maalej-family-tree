@@ -11,13 +11,13 @@ Read [Evidence & proof](https://maalejfamily.themaalej.chatgpt.site/#proof) for 
 - [Propose a historical member](members/README.md) when a public source identifies the deceased adult and their parent.
 - [Add a source to the archive](archive/README.md) when you find a public record, a book or a newspaper article. A source is welcome even when the family connection remains uncertain.
 - [Improve the code, translations or country research](CONTRIBUTING.md) through a fork and a pull request to `main`. @momaa-msft reviews proposals before inclusion in the website.
-- [Prepare a private contribution](https://maalejfamily.themaalej.chatgpt.site/#contribute) for information on living relatives, children, photographs or personal corrections. The form saves a local file for private delivery. Never post private family information, genetic data or identifying documents on GitHub.
+- [Prepare a private contribution](https://maalej.org/#contribute) for information on living relatives, children, photographs or personal corrections. When online submissions are enabled, you can send a claim, suggest a relative and attach supporting files for owner review. The offline forms still produce a local file for private delivery. Never post private family information, genetic data or identifying documents on GitHub.
 
 A shared surname is a research lead. Confirm the family link independently before proposing a parent. Changes to the public archive go through a separate editorial review and site release.
 
 ### Run the viewer
 
-The complete public edition builds from this repository with Python 3.10+ and its standard library. Node 18+ runs the JavaScript tests. No build step downloads content. Run these commands from the repository root.
+The complete public edition builds from this repository with Python 3.10+ and its standard library. Use Node 24 for the JavaScript tests and Python 3.10+ on macOS or Linux for the offline review tool. No build step downloads content. Run these commands from the repository root.
 
 ```sh
 python3 tools/validate_contributions.py
@@ -27,6 +27,7 @@ node tests/check-ged-proof.cjs
 python3 tools/build.py
 node tests/check-archive.cjs dist/index.html
 node tests/check-places.cjs
+node --test tests/*.test.mjs
 python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -34,7 +35,7 @@ Open [Records](http://127.0.0.1:3000/#records) or [الوثائق](http://127.0.
 
 ### Vercel and public content
 
-[Build and review notes](BUILD.md) explain how to edit the public edition and run the optional browser tests. Vercel uses the project root, the Other preset, an empty install command, `python3 tools/build.py` and output directory `dist`. Only `dist/` is intended for hosting. All site assets are local. Public contribution proposals remain separate from published records.
+[Build and review notes](BUILD.md) explain how to edit the public edition and run the optional browser tests. Vercel uses the project root, the Other preset, an empty install command, `python3 tools/build.py` and output directory `dist`. Serve static assets only from `dist/`. The separate [private intake function](PRIVATE-REVIEW.md) is disabled by default. The security widget loads only when reviewing an online submission. Public contribution proposals remain separate from published records.
 
 ### Country research
 
@@ -61,7 +62,7 @@ The [MIT license](LICENSE) covers the software and its documentation. It grants 
 - [اقترح إضافة شخص متوفّى](members/README.md) عندما يثبت مصدر علنيّ هويته ووفاته ونسبه.
 - [أضف وثيقة للأرشيف](archive/README.md) حتى إن لم تتّضح صلتها بفرع معيّن.
 - [راجع دليل المساهمة](CONTRIBUTING.md) وأنشئ نسخة من المشروع ثم افتح طلب دمج إلى الفرع الرئيسي. يراجع محمد المعالج المقترحات قبل إدراجها في الموقع.
-- [جهّز ملفًا خاصًا](https://maalejfamily.themaalej.chatgpt.site/#contribute-ar) لأخبار الأحياء والأطفال والصور والتصحيحات الشخصية، وأرسله بصفة خاصّة. لا ترفع معلومات عائلية خاصة أو بيانات جينية إلى المستودع العام.
+- [جهّز ملفًا خاصًا](https://maalej.org/#contribute-ar) للمشاركة دون اتصال، وأرسله بصفة خاصّة. عند تفعيل الإرسال عبر الموقع يمكنك اقتراح فرد أو تقديم معلومة وإرفاق وثائق للمراجعة الخاصّة. لا ترفع معلومات عائلية خاصة أو بيانات جينية إلى المستودع العام.
 
 تعرض [صفحة الأماكن](https://maalejfamily.themaalej.chatgpt.site/#places-ar) الأسماء الموثّقة في الأرشيف حسب البلد و[نتائج البحث في السجلّات الأصلية](REGISTERS.md). تعني عبارة «دون ربط» أن صلة الشخص الوارد في الوثائق بالشجرة لم تتأكّد. قد يرد اسم الشخص في أكثر من بلد بسبب الدراسة أو العمل أو المشاركة في مؤتمر. لا يُستنتج عدد أفراد العائلة غير المدرجين من هذه الأعداد.
 

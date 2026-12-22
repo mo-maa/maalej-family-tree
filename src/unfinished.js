@@ -113,7 +113,7 @@ function ufModal(title,content){
  $('#ufHeading').focus({preventScroll:true});
  veil.querySelector('.ufModal').onkeydown=e=>{
   if(e.key!=='Tab')return;
-  const active=[...veil.querySelectorAll('button:not(:disabled),input:not([disabled]),textarea,select,a[href]')].filter(el=>el.getClientRects().length);
+  const active=[...veil.querySelectorAll('button,input,textarea,select,summary,a[href],iframe')].filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length);
   if(!active.length)return;
   if(e.shiftKey&&[active[0],$('#ufHeading')].includes(document.activeElement)){e.preventDefault();active.at(-1).focus()}
   else if(!e.shiftKey&&document.activeElement===active.at(-1)){e.preventDefault();active[0].focus()}
@@ -124,7 +124,8 @@ function openContribution(kind='',id='',question=''){
  if(!Object.hasOwn(familyRequestKinds,kind)){
   const choices=Object.keys(familyRequestKinds).filter(k=>k!=='privacy').map(k=>'<button type="button" data-uf-kind="'+k+'">'+icon(({birth:'add',marriage:'branch',photo:'image',correction:'edit',memory:'book',evidence:'search'})[k],19)+familyRequestName(k)+'</button>').join('');
   const owner=base.publicEdition?'':'<details class="ufPrivate"><summary>'+tr('Review a private contribution','مراجعة مساهمة خاصة')+'</summary><p>'+tr('Choose the JSON file a relative sent you. Review it before preparing any change.','اختر ملف JSON الذي تسلّمته من قريبك. راجع محتواه قبل إعداد أي تعديل.')+'</p><input type="file" aria-label="JSON" id="ufInbox" accept=".json,application/json"><p id="ufInboxError" role="alert"></p><button id="ufLegacy" type="button" class="soft">'+tr('Local edits & older forms','تعديلات محلية واستمارات سابقة')+'</button></details>';
-  ufModal(tr('Contribute to the tree or archive','ساهم في الشجرة أو الأرشيف'),geoOpen(true)+'<h3>'+tr('Private contributions','مساهمات خاصة')+'</h3><p>'+tr('For living relatives, photos or personal details, prepare a file below. Share it privately with Mohammed Maalej for review. This form sends nothing automatically.','للمعلومات الشخصيّة أو الصور أو أخبار الأحياء، جهّز ملفًّا أدناه وأرسله بنفسك إلى محمد المعالج بصفة خاصّة للمراجعة. لا يرسل النموذج شيئًا تلقائيًا.')+'</p><div class="ufChoices">'+choices+'</div><div class="ufMinor"><button type="button" class="link" data-uf-kind="privacy">'+familyRequestName('privacy')+'</button>'+b('view|Unfinished',tr('See open questions','الأسئلة المفتوحة'),'link')+'</div>'+owner);
+  ufModal(tr('Contribute to the tree or archive','ساهم في الشجرة أو الأرشيف'),familyInbox.choices()+'<hr><h3>'+tr('Offline family forms','استمارات عائلية دون اتصال')+'</h3><p>'+tr('These forms create a file on your device. Share it privately yourself. They do not send anything.','تُنشئ هذه الاستمارات ملفًا على جهازك. شاركه بنفسك بصفة خاصة. لا تُرسل الاستمارات أي شيء.')+'</p><div class="ufChoices">'+choices+'</div><div class="ufMinor"><button type="button" class="link" data-uf-kind="privacy">'+familyRequestName('privacy')+'</button>'+b('view|Unfinished',tr('See open questions','الأسئلة المفتوحة'),'link')+'</div>'+owner+'<details class="ufPrivate"><summary>'+tr('Public project on GitHub','المشروع العلني على GitHub')+'</summary>'+geoOpen(true)+'</details>');
+  veil.querySelectorAll('[data-inbox-kind]').forEach(btn=>btn.onclick=()=>familyInbox.open(btn.dataset.inboxKind,id));
   veil.querySelectorAll('[data-uf-kind]').forEach(btn=>btn.onclick=()=>openContribution(btn.dataset.ufKind,id));
   if(!base.publicEdition){
    $('#ufLegacy').onclick=()=>contribute();

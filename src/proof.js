@@ -19,6 +19,10 @@ const proofDesk=(()=>{
  const trail=id=>caseFor(id)?btn(id,tr('Read the assessment','اقرأ التقييم')):'';
  const row=id=>cases().filter(c=>c.sources.some(s=>s.archive===id)).map(c=>trail(c.key)).join('');
  const match=(p,q)=>cases().find(c=>c.relation&&c.relation[0]===p.id&&c.relation[1]===q.id&&p.parent===q.id);
+ function parentAssessment(p){
+  const parent=get(p.parent),claim=parent&&match(p,parent);
+  return claim?label(claim.status):''
+ }
  function profileNote(p){
   const par=get(p.parent);
   const primary=par&&match(p,par),other=cases().filter(c=>c.subject===p.id||c.relation?.[1]===p.id);
@@ -103,5 +107,5 @@ const proofDesk=(()=>{
    form.elements.details.focus()
   }
  }
- return {select,open,render,btn,trail,row,profileNote,chain,url,contribute}
+ return {select,open,render,btn,trail,row,parentAssessment,profileNote,chain,url,contribute}
 })();

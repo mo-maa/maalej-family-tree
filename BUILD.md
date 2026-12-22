@@ -4,7 +4,7 @@
 
 Run `python3 tools/build.py` with Python 3.10 or newer. Only the Python standard library is used. The command generates `dist/index.html`, the content-addressed search index, 176 media files and nine research files. It needs no previous release, private family archive, database, tokens or network. The old `--base` option has been retired. If an earlier build leaves stale files, move `dist/` aside before rebuilding.
 
-The root [vercel.json](vercel.json) selects **Other**, an empty install command, build command `python3 tools/build.py` and output directory `dist`. Use project root `.`. There are no API functions, environment variables or SPA rewrites. A new host must serve the HTML, JSON, media and documents from the same origin. Fragment links such as `#records-ar` and `#archive-search?collection=jd89` work from the site root.
+The root [vercel.json](vercel.json) selects **Other**, an empty install command, build command `python3 tools/build.py` and output directory `dist`. Use project root `.`. The optional Node function at [api/contributions.mjs](api/contributions.mjs) runs separately. See [private review](PRIVATE-REVIEW.md) for production settings, testing and owner access. No secrets enter the static build. A new host must serve the HTML, JSON, media and documents from the same origin. Fragment links such as `#records-ar` and `#archive-search?collection=jd89` work from the site root.
 
 ## What to edit
 
@@ -32,7 +32,7 @@ External evidence links and contribution links still point to their original des
 
 ## بالعربية
 
-شغّل `python3 tools/build.py` من جذر المشروع باستعمال Python 3.10 أو أحدث. يقرأ البرنامج بيانات النسخة العامة من `edition/` وبيانات البلدان من `data/` ويجمعها مع ملفات الواجهة في `src/`. لا يحتاج البناء إلى خادم خارجي. مجلّد النشر هو `dist/` وحده.
+شغّل `python3 tools/build.py` من جذر المشروع باستعمال Python 3.10 أو أحدث. يقرأ البرنامج بيانات النسخة العامة من `edition/` وبيانات البلدان من `data/` ويجمعها مع ملفات الواجهة في `src/`. لا يحتاج البناء إلى خادم خارجي. تُنشَر الملفات الثابتة من `dist/` وحده. تعمل خدمة تلقّي المساهمات الخاصّة بشكل مستقلّ بعد إعدادها.
 
 تظلّ ملفات `members/` و`archive/` مقترحات إلى أن يراجعها المسؤول ويُدرج المعلومات المعتمدة في النسخة العامة. قبل إتاحة الملفات في سجلّ Git عام، تحقّق من موافقة المعنيين على نشر الصور والبيانات الشخصية ونسبة نتيجة السلالة الأبوية إلى صاحبها، ومن حقوق إعادة نشر الصفحات والنصوص والوثائق. لا ترفع الأرشيف الخاص أو النسخ الشخصية.
 
