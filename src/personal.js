@@ -66,7 +66,7 @@ function homeToggle(){
  nav('view|DNA','DNA','الحمض النووي','DNA',helix())+nav('view|Unfinished','Unfinished tree','شجرة قيد البحث','Unfinished')+'</div>'
 }
 function browseTabs(){
- const pairs=[['Tree','Tree','الشجرة'],['Artifacts','Gallery','المعرض'],['Timeline','Timeline','الأحداث'],['Places','Places','الأماكن'],['Summary','Statistics','إحصائيات']];
+ const pairs=[['Tree','Tree','الشجرة'],['Artifacts','Gallery','المعرض'],['Timeline','Timeline','الأحداث'],['Summary','Statistics','إحصائيات']];
  return '<div class="pill options bottomOptions">'+pairs.map(([key,en,ar])=>b('view|'+key,tr(en,ar),view===key||key==='Tree'&&view==='Mine'?'active':'')).join('')+'</div>'
 }
 function treeActions(){

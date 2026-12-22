@@ -41,7 +41,7 @@ for(const r of worldIndex.records){
 for(lang of ['en','ar']){
  $('#geoFind').value='';$('#geoLinked').checked=false;$('#geoHigh').checked=false;geoActive='TN';geoZoom='world';view='Places';geoView();
  assert(archiveHome.toString().includes('view|Places'));
- assert(browseTabs().includes('view|Places'));
+ assert(!browseTabs().includes('view|Places'));
  assert(main.innerHTML.includes('geoPreview')&&main.innerHTML.includes('geoHistory'));
  assert(main.innerHTML.includes('data-go="medina"')&&main.innerHTML.includes(tr('Kairouan','القيروان')));
  assert($('#geoMap').innerHTML.includes('<path')&&$('#geoMap').innerHTML.includes('geoChoose'));
