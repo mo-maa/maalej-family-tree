@@ -1,6 +1,7 @@
 """Rebuild the public viewer using an already published content bundle."""
 import argparse
 import json
+from hashlib import sha256
 from pathlib import Path
 import re
 import shutil
@@ -61,6 +62,19 @@ def build(path):
     page = page.replace(raw,encode(records),1)
     out=ROOT/'dist'
     out.mkdir(exist_ok=True)
+    # Only use a content-addressed archive from the public site or its mirror.
+    archive = re.search(r'id="pageArchive" data-file="(archive-([0-9a-f]{16})\.json)"',page)
+    if archive:
+        name, expected = archive.groups()
+        local = path and path.parent/name
+        if local and local.is_file():
+            data_bytes = local.read_bytes()
+        else:
+            with urlopen(Request(SITE+name),timeout=65) as response:
+                data_bytes = response.read(40*1024*1024)
+        if sha256(data_bytes).hexdigest()[:16] != expected:
+            raise SystemExit("The search archive does not match this edition.")
+        (out/name).write_bytes(data_bytes)
     # A locally mirrored public edition also works without the remote host.
     if path and (path.parent/'media').is_dir():
         shutil.copytree(path.parent/'media',out/'media',dirs_exist_ok=True)
@@ -70,7 +84,11 @@ def build(path):
             if asset.is_file():
                 shutil.copyfile(asset,out/name)
     else:
-        page = page.replace('<head>','<head><base href="'+SITE+'">',1)
+        # Use an absolute path for remote media and keep the index same-origin.
+        page = page.replace('"media/', '"'+SITE+'media/').replace("'media/", "'"+SITE+"media/")
+        for asset in ['habous.html','Maalej-Sfax-habous.pdf','Maalej-Said-Ahmed.pdf',
+                      'Sfax-1598-1740.csv','Sfax-deeds-request-ar.pdf','Sfax-deeds-request-ar.txt']:
+            page = page.replace('href="'+asset, 'href="'+SITE+asset)
     (out/'index.html').write_text(page,encoding='utf-8')
     print("Built dist/index.html with",len(countries),"countries.")
 if __name__=='__main__':

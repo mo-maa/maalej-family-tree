@@ -16,7 +16,22 @@ function reviewedMembers(){
   tr('Reviewed additions','إضافات اعتمدتها العائلة')+' · '+fmt(members.length)+'</summary>'+
   members.map(p=>rowPerson(p,tr('Recorded parent · ','الأب أو الأم · ')+name(get(p.parent)))).join('')+'</details>';
 }
+const archiveTrails={
+ said:['Compare the 1598 sources','قارن مصادر سنة 1598'],trade:['Read the five charters','اقرأ العقود الخمسة'],
+ sheikhs:['Compare the sheikhs’ records','قارن وثائق المشيخة'],medina:['Explore the Medina records','وثائق المدينة المنوّرة'],
+ waqf:['Trace the registers','تتبّع الدفاتر']
+};
+function storyEvidence(s){
+ return s.archiveTrail?'<div class="citationGroup">'+(s.needsReview?documentArchive.flag():'')+documentArchive.btn(s.archiveTrail,...archiveTrails[s.archiveTrail])+proofDesk.trail(s.archiveTrail)+'</div>':''
+}
 function storyEntry(s){
+ if(s.plate){
+  const control='archive|'+s.archiveTrail;
+  return '<article class="citedStory" id="story-'+stories.indexOf(s)+'"><div class="year">'+esc(storyWhen(s))+'</div>'+
+   b(control,'<img loading="lazy" src="'+images.x[s.plate]+'" alt="'+esc(storyTitle(s))+'">','storyImage arcPhoto')+
+   '<div class="copy">'+(!s.needsReview?'<p class="arcContext">'+tr('Historical context','سياق تاريخي')+'</p>':'')+
+   '<h2>'+esc(storyTitle(s))+'</h2><p>'+esc(storySummary(s))+'</p>'+storyEvidence(s)+'</div></article>'
+ }
  // A source may mention a name without identifying anyone on the tree.
  if(s.citation){
   const record=base.evidence.find(r=>r.key===s.citation);
@@ -24,7 +39,7 @@ function storyEntry(s){
    '<div class="storyImage"><div class="sourceQuotation" lang="ar" dir="rtl">'+crest()+'<span>«'+esc(s.excerpt)+'»</span><small>كتاب الأجوبة · ص 307</small></div></div>'+
    '<div class="copy"><h2>'+esc(storyTitle(s))+'</h2><p>'+esc(storySummary(s))+'</p><div class="row">'+
    b('recordPage|'+record.index,icon('book',16)+tr('View record','عرض الوثيقة'),'link')+
-   dnaSource(record.url,tr('Read page 307','اقرأ الصفحة 307'))+'</div></div></article>'
+   dnaSource(record.url,tr('Read page 307','اقرأ الصفحة 307'))+'</div>'+storyEvidence(s)+'</div></article>'
  }
  let img=s.scan?'x'+s.scan:s.image||({3:'xa5',6:s.year===1994?'xa4':'q20',9:s.year===1932?'xb6':'q38',77:s.year===1956?'q52':'q1',75:s.year===2002?'xa107':'p1',58:'xd19',54:'xd17',71:'q71',72:'q72',73:'q73'}[s.page]||'p'+s.page);
  let placeIndex=places.findIndex(q=>s.place===q.name);
@@ -35,5 +50,5 @@ function storyEntry(s){
  let info=s.digitization?b('about',icon('book',15)+tr('About the archive','عن الأرشيف'),'link'):!s.source&&s.page?pageLink(s.page):'';
  return '<article id="story-'+stories.indexOf(s)+'"><div class="year">'+esc(storyWhen(s))+'</div>'+media+
  '<div class="copy"><h2 dir="auto">'+esc(storyTitle(s))+'</h2><p dir="auto" lang="'+lang+'">'+esc(storySummary(s))+'</p>'+
- peopleLinks(s.people)+'<div class="row">'+byline+info+(placeIndex===-1?'':b('place|'+placeIndex,icon('pin',14)+esc(lang==='ar'?places[placeIndex].ar:s.place),'link'))+'</div>'+proof+'</div></article>'
+ peopleLinks(s.people)+'<div class="row">'+byline+info+(placeIndex===-1?'':b('place|'+placeIndex,icon('pin',14)+esc(lang==='ar'?places[placeIndex].ar:s.place),'link'))+'</div>'+storyEvidence(s)+proof+'</div></article>'
 }

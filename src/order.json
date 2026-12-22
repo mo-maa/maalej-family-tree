@@ -17,7 +17,9 @@
     "collections.css",
     "heritage.css",
     "restorations.css",
-    "places.css"
+    "places.css",
+    "document-archive.css",
+    "proof.css"
   ],
   "scripts": [
     "app.js",
@@ -44,6 +46,8 @@
     "unfinished.js",
     "heritage.js",
     "restorations.js",
-    "places.js"
+    "places.js",
+    "document-archive.js",
+    "proof.js"
   ]
 }

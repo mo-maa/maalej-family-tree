@@ -8,10 +8,12 @@
 
 ## Evidence or tests · الدليل أو الاختبارات
 
-<!-- Historical changes: cite the source and page or catalogue reference. Explain which fact it supports and what remains uncertain.
-For a member, show where the death and family link are documented. For code, describe checks performed.
-للتعديلات التاريخية، اذكر المصدر ورقم الصفحة أو مرجع الفهرس وما يثبته وما بقي غير مؤكّد.
-لإضافة فرد، حدّد دليل الوفاة والقرابة. وللبرمجة، اذكر الاختبارات التي أجريتها. -->
+<!-- Cite the exact record or page and any public links. Distinguish what you read from what you inferred.
+For a member, check both name spellings. Explain how you identified both people, established death and parentage, and checked alternatives. State any doubts.
+Archive notes are leads. Leave proof decisions to editors. For software, describe your tests.
+حدّد الوثيقة أو الصفحة والروابط العلنية إن وُجدت. ميّز بين ما قرأت وما استنتجت.
+لإضافة فرد، راجع الاسم باللغتين. اشرح كيف حدّدت هويّة الشخصين وأثبتّ الوفاة والبنوّة وفحصت الاحتمالات الأخرى. اذكر ما بقي محلّ شكّ.
+الملاحظات الأرشيفية منطلق للبحث. اترك تقدير ثبوت القرابة للمحرّرين. وللبرمجة، اذكر الاختبارات التي أجريتها. -->
 
 - [ ] I checked that the files, links and commit history are safe for public sharing and I may publish this material.
       راجعت الملفات والروابط وسجلّ التعديلات وتحقّقت من خلوّها من المعلومات الخاصة ومن حقّي في نشرها.

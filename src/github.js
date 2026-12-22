@@ -13,7 +13,20 @@ function githubProposal(){
   const words=p=>norm([p.en,p.ar,p.id,p.given,p.givenAr,...p.aliases||[]].join(' '));
   return {person,family,own:words(person),search:family.map(words).join(' ')};
  });
- const draft={en:'',ar:'',born:'',died:'',source:''};
+ const evidence={
+  source:{limit:220,label:['Source','المصدر'],
+   hint:['Name the publication or archive and give its date if known.','اذكر اسم المطبوع أو المجموعة الأرشيفية وتاريخها إن عُرف.']},
+  locator:{limit:200,label:['Page or reference','موضع الدليل'],
+   hint:['Give the page, folio, entry number or shelfmark.','حدّد الصفحة أو الورقة أو رقم الرسم أو رمز الحفظ.']},
+  relationshipEvidence:{limit:500,label:['Evidence of parentage','دليل البنوّة'],
+   hint:['How did you identify both people? Which words or details link them as parent and child?','كيف حدّدت هويّة الشخصين؟ ما العبارة أو التفاصيل التي تثبت صلة البنوّة بينهما؟']},
+  deathEvidence:{limit:300,label:['Evidence of death','دليل الوفاة'],
+   hint:['What confirms that both people have died? Leave unknown years blank.','ما الذي يثبت وفاة الشخصين؟ اترك خانة السنة فارغة إذا جهلت تاريخ الوفاة.']},
+  conflicts:{limit:400,label:['Conflicts and uncertainties','التعارضات والشكوك'],
+   hint:['Which namesakes, dates or other explanations did you check? What remains uncertain?','ما حالات تشابه الأسماء أو اختلاف التواريخ أو التفسيرات الأخرى التي راجعتها؟ وما الذي بقي محلّ شكّ؟']}
+ };
+ const draft={en:'',ar:'',born:'',died:''};
+ for(const key of Object.keys(evidence))draft[key]='';
  const id='m-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('');
  const file=id+'.json',year=new Date().getUTCFullYear();
  let parent,query='',step=1,arabic=lang==='ar';
@@ -37,7 +50,7 @@ function githubProposal(){
   $('#proposalTitle').focus({preventScroll:true});
  }
  function choose(){
-  layout('<p>'+t('For a deceased person documented in public sources only. Search for a parent by name, ancestor or ID. Keep living relatives and private records out of GitHub.','للمتوفّين الموثّقين في مصادر علنية فقط. لا تنشر بيانات الأحياء. ابحث في الشجرة المشتركة بالاسم أو باسم أحد الأجداد أو برمز الشخص. تحقّق من النسب قبل الاختيار.')+'</p>'+
+  layout('<p>'+t('Use public sources to propose a deceased adult. Choose a parent who has also died. Search by name, ancestor or ID and check the family line. Keep private records and living relatives off GitHub.','اقترح شخصًا بالغًا متوفّى بالاستناد إلى مصادر علنية. اختر أباه أو أمّه على أن يكون من تختاره متوفّى أيضًا. ابحث بالاسم أو باسم أحد الأجداد أو بالمعرّف وتحقّق من النسب. لا تنشر وثائق خاصة أو بيانات الأحياء على GitHub.')+'</p>'+
    '<label for="proposalSearch">'+t('Parent in the tree','الأب أو الأم في الشجرة')+'</label><input type="search" id="proposalSearch" autocomplete="off" dir="auto" placeholder="'+t('Name in English or Arabic','الاسم بالعربية أو الإنجليزية')+'">'+
    '<div id="proposalCount" aria-live="polite"></div><div id="proposalList"></div>');
   const search=$('#proposalSearch'),list=$('#proposalList');
@@ -77,7 +90,7 @@ function githubProposal(){
  const folded=s=>plain(s).replace(/[^\p{L}]/gu,'').replace(/^(.+)(?:maalej|المعالج)$/,'$1');
  const getYear=s=>/^\d{4}$/.test(s)?Number(s):0;
  function issues(){
-  const {en,ar,source,born,died}=draft;
+  const {en,ar,born,died}=draft;
   if(!/\p{Script=Latin}/u.test(en)||!/^[\p{Script=Latin}\u0300-\u036F .’'ʻʼʿʾ-]+$/u.test(en))
    return ['en',t('Enter the name in Latin letters.','أدخل الاسم بالحروف اللاتينية.')];
   if(!/[ء-غف-يٱپچڤڨگ]/.test(ar)||!/^[ء-غـ-ي\u064B-\u065F\u0670ٱپچڤڨگ -]+$/u.test(ar))
@@ -90,15 +103,20 @@ function githubProposal(){
   const latest=Math.min(+died||year,last?last+1:year);
   if((+born||earliest)<earliest||(+born||earliest)>latest)
    return [born?'born':'died',t('Check the years against the parent’s dates.','تحقّق من السنتين بمقارنتهما بتواريخ الأب أو الأم.')];
-  const sensitive=/\b(?:d[. -]?n[. -]?a|adn|genom(?:e|ic|ique)?|genetic\w*|genetique\w*|haplo(?:group|type)\w*|ystr|ydna|mtdna|snp|rs\d{3,}|ancestrydna|23\s*and\s*me|myheritage|ftdna|gedmatch|[acgt]{16,}|phone|cellphone|mobile|whats\s*app|e[- ]?mail|address|adresse|telephone|tel|passport|social security|national id)\b|الحمض\s*النووي|تحليل\s*وراثي|مورثات|جين(?:ات|ي[هة]?)(?![\u0600-\u06ff])|سلال[هة]\s*جيني|هاتف|جوال|عنوان|بريد\s*(?:الالكتروني|الكتروني)|واتساب|واتس\s*اب|بطاق[هة]\s*التعريف|(?:\+?\d[ .\/()–—-]*){7}/i;
-  const markup=/[<>@`\\{}]|(?:https?|ftp|data|javascript|vbscript|mailto|tel|file)\s*:|www\.|\b[\w-]+\.(?:com|net|org|tn|fr|io|edu|gov)\b|&#|&(?:lt|gt|colon|commat);|\bon[a-z]+\s*=|\]\(|\$\(|^[-=+]/i;
-  for(const k of ['en','ar','source']){
-   const text=digits(plain(draft[k]));
-   if(sensitive.test(text)||markup.test(text)||/[\p{C}\p{Z}]/u.test(draft[k].replace(/ /g,'')))
-    return [k,t('Remove private information, links or special formatting.','احذف المعلومات الخاصة والروابط والتنسيق الخاص.')];
+  const sensitive=/\b(?:d[. -]?n[. -]?a|adn|genom(?:e|ic|ique)?|genetic\w*|genetique\w*|haplo(?:group|type)\w*|ystr|ydna|mtdna|snp|rs\d{3,}|ancestrydna|23\s*and\s*me|myheritage|ftdna|gedmatch|[acgt]{16,}|phone|cellphone|mobile|whats\s*app|e[- ]?mail|address|adresse|telephone|tel|passport|social security|national id)\b|الحمض\s*النووي|تحليل\s*وراثي|مورثات|جين(?:ات|ي[هة]?)(?![\u0600-\u06ff])|سلال[هة]\s*جيني|هاتف|جوال|عنوان|بريد\s*(?:الالكتروني|الكتروني)|واتساب|واتس\s*اب|بطاق[هة]\s*التعريف|جواز\s*السفر/i;
+  const markup=/[<>@\x60\\{}]|(?:https?|ftp|data|javascript|vbscript|mailto|tel|file)\s*:|\/\/|www\.|[\p{L}\p{N}_-]+\.(?:[a-z]{2,63}|تونس|مصر|المغرب|الجزائر)(?![\p{L}\p{N}_])|&#|&(?:lt|gt|colon|commat);|\bon[a-z]+\s*=|\]\(|\$\(|^[-=+]/iu;
+  // Keep a dated publication reference intact. Only skip dates in the phone-number check.
+  const isoDate=/(?<!\p{Nd})[12]\p{Nd}{3}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\p{Nd}|3[01])(?!\p{Nd})/gu;
+  for(const k of ['en','ar',...Object.keys(evidence)]){
+   const text=plain(draft[k]);
+   if(sensitive.test(text)||markup.test(text)||/(?:\p{Nd}[ .\/()–—-]*){7}/u.test(text.replace(isoDate,' '))||/[\p{C}\p{Z}]/u.test(draft[k].replace(/ /g,'')))
+    return [k,t('Use one line of plain text. Remove private details, long numbers, links and formatting.','اكتب نصًا عاديًا في سطر واحد. احذف البيانات الخاصة والأرقام الطويلة والروابط والتنسيق.')];
+   if(evidence[k]){
+    const size=[...draft[k]].length,max=evidence[k].limit;
+    if(size<3||size>max||!/\p{L}/u.test(text))
+     return [k,t('Enter 3–'+max+' characters including a letter.','اكتب من 3 إلى '+max+' محرفًا بينها حرف على الأقلّ.')];
+   }
   }
-  if([...source].length<3||!/\p{L}/u.test(source))
-   return ['source',t('Give a source with at least three characters including letters.','اذكر مصدرًا من ثلاثة محارف على الأقل تتضمن حروفًا.')];
  }
  function duplicates(){
   const keys=[folded(draft.en),folded(draft.ar)].filter(Boolean);
@@ -108,13 +126,22 @@ function githubProposal(){
   function input(k,label,props){
    return '<label>'+label+'<input name="'+k+'" value="'+esc(draft[k])+'" '+props+'></label>';
   }
+  function evidenceField(k){
+   const {label,hint,limit}=evidence[k];
+   const attrs='name="'+k+'" dir="auto" required minlength="3" maxlength="'+limit+'" aria-describedby="hint-'+k+'"';
+   const field=limit>220?'<textarea rows="3" '+attrs+'>'+esc(draft[k])+'</textarea>':
+    '<input '+attrs+' value="'+esc(draft[k])+'">';
+   return '<label>'+t(...label)+' <small>· '+t('up to '+limit,'حتى '+limit+' محرفًا')+'</small>'+field+'</label>'+
+    '<p class="proposalHelp" id="hint-'+k+'">'+t(...hint)+'</p>';
+  }
   const date='dir="ltr" inputmode="numeric" maxlength="10" placeholder="'+t('Optional','اختياري')+'"';
   layout(selected()+'<form id="proposalForm" novalidate autocomplete="off">'+
    '<div class="proposalFields">'+input('en',t('Name in Latin letters','الاسم بالحروف اللاتينية'),'dir="ltr" maxlength="100" required')+
    input('ar',t('Name in Arabic','الاسم بالعربية'),'dir="rtl" lang="ar" maxlength="100" required')+
    input('born',t('Birth year','سنة الميلاد'),date)+input('died',t('Death year','سنة الوفاة'),date)+'</div>'+
-   input('source',t('Source','المصدر'),'dir="auto" required maxlength="220" placeholder="'+t('Published notice, date and page','نعي منشور وتاريخه والصفحة')+'"')+
-   '<p class="proposalHelp">'+t('Cite a public source confirming death. Omit private information, web links and contact details.','اذكر مصدرًا علنيًا يؤكّد الوفاة دون بيانات اتّصال أو روابط أو معلومات خاصّة.')+'</p>'+
+   '<h3>'+t('Evidence for review','الأدلّة للمراجعة')+'</h3>'+
+   '<p class="proposalHelp">'+t('Complete all five fields in English or Arabic. Use one line per field with at least three characters including a letter. Keep links and extra citations for the pull request.','أكمل الحقول الخمسة بالعربية أو الإنجليزية. اكتب في كلّ حقل سطرًا واحدًا من ثلاثة محارف على الأقلّ بينها حرف. أضف الروابط والمراجع الأخرى في طلب الدمج.')+'</p>'+
+   Object.keys(evidence).map(evidenceField).join('')+
    '<div id="proposalDuplicate" role="status"></div><div id="proposalError" role="alert"></div>'+
    '<button type="submit" class="solid">'+t('Review proposal','مراجعة الاقتراح')+icon(t('right','left'))+'</button></form>');
   $('#proposalChange').onclick=()=>show(1);
@@ -125,6 +152,7 @@ function githubProposal(){
     draft[k]=k==='born'||k==='died'?digits(text):text;
    }
    error.textContent='';
+   for(const field of form.querySelectorAll('[aria-invalid]'))field.removeAttribute('aria-invalid');
    const same=duplicates();
    warn.innerHTML=same.length?'<strong>'+t('Possible duplicate under this parent','اسم مشابه لدى الأب أو الأم')+'</strong>'+same.map(p=>'<div>'+pair(p)+' · <bdi>'+esc(p.id)+'</bdi>'+(getYear(p.born)?' · '+getYear(p.born):'')+'</div>').join('')+t('Check the name and birth year before continuing.','تحقّق من الاسم وسنة الميلاد قبل المتابعة.'):'';
   }
@@ -133,25 +161,34 @@ function githubProposal(){
    e.preventDefault();read();
    for(const k of Object.keys(draft))draft[k]=clean(draft[k]);
    const problem=issues();
-   if(problem){error.textContent=problem[1];form.elements[problem[0]].focus();return}
+   if(problem){
+    const field=form.elements[problem[0]];
+    field.setAttribute('aria-invalid','true');
+    (field.closest('.proposalFields')||field.closest('label')).after(error);
+    error.textContent=problem[1];field.focus();return
+   }
    if(duplicates().some(p=>!draft.born||!getYear(p.born)||+draft.born===getYear(p.born))){
+    warn.after(error);
     error.textContent=t('A matching child is already listed. Check the parent or request a correction.','يوجد ابن أو ابنة بالاسم نفسه. تحقّق من الأب أو الأم أو اطلب تصحيحًا.');return
    }
    show(3)
   };
  }
  function review(){
-  const member={id,parent:parent.person.id,en:draft.en,ar:draft.ar,source:draft.source};
+  const member={id,parent:parent.person.id,en:draft.en,ar:draft.ar};
+  for(const k of Object.keys(evidence))member[k]=draft[k];
   if(draft.born)member.born=draft.born;
   if(draft.died)member.died=draft.died;
   const row=(label,value)=>value?'<dt>'+label+'</dt><dd><bdi>'+esc(value)+'</bdi></dd>':'';
-  layout(selected()+'<dl>'+row(t('New member','الفرد الجديد'),member.en)+row(t('Arabic','بالعربية'),member.ar)+row(t('Born','الميلاد'),member.born)+row(t('Died','الوفاة'),member.died)+row(t('Source','المصدر'),member.source)+'</dl>'+
-   '<p class="proposalPrivacy">'+t('Propose only deceased people with public evidence. Never upload private details, information about children or living relatives. GitHub keeps a history of uploads. Downloading this file leaves the tree unchanged and sends nothing.','اقترح فقط ما لديك إذن بمشاركته وتجنّب كشف هوية القاصرين. يحتفظ GitHub بسجلّ الملفات المرفوعة. تنزيل الملف لا يغيّر الشجرة ولا يرسل أي بيانات.')+'</p>'+
+  layout(selected()+'<dl>'+row(t('New member','الفرد الجديد'),member.en)+row(t('Arabic','بالعربية'),member.ar)+row(t('Born','الميلاد'),member.born)+row(t('Died','الوفاة'),member.died)+'</dl>'+
+   '<h3>'+t('Evidence for review','الأدلّة للمراجعة')+'</h3>'+
+   Object.keys(evidence).map(k=>'<div><strong>'+t(...evidence[k].label)+'</strong><p dir="auto">'+esc(member[k])+'</p></div>').join('')+
+   '<p class="proposalPrivacy">'+t('Check that both people are deceased adults and all evidence is public. Omit living relatives, children and private details. GitHub keeps a history of uploads. Downloading sends nothing and leaves the tree unchanged.','تأكّد من أنّ الشخصين بالغان متوفّيان وأنّ الأدلّة علنية. احذف بيانات الأحياء والأطفال وكلّ معلومة خاصة. يحتفظ GitHub بسجلّ الملفات المرفوعة. لا يرسل التنزيل أيّ بيانات ولا يغيّر الشجرة.')+'</p>'+
    primary('Save',icon('download')+t('Download proposal','تنزيل الاقتراح'))+'<div id="proposalSaved" role="status"></div>'+
    '<h3>'+t('Send it for review','إرسال الاقتراح للمراجعة')+'</h3><ol><li>'+t('This repository is public. Fork it first. Publish a proposal only for a deceased person documented by a public source.','المستودع عامّ. أنشئ نسخة منه أولًا، وانشر فقط اقتراحًا لمتوفّى تثبت وفاته بمصدر علنيّ.')+'</li><li>'+t('In your fork, upload only ','في نسختك ارفع فقط الملفّ ')+
    '<bdi>'+file+'</bdi>'+t(' to ',' إلى مجلد ')+'<bdi>members/</bdi>.</li><li>'+
    t('Choose “Create a new branch” and commit the file there.','اختر «Create a new branch» لإنشاء فرع جديد واحفظ الملف فيه.')+'</li><li>'+
-   t('Open a pull request to main for review by @momaa-msft.','افتح طلب دمج (Pull request) إلى فرع main ليراجعه المشرف.')+'</li></ol>'+
+   t('Open a pull request to main for review by @momaa-msft. Include any public links or further citations in the request.','افتح طلب دمج (Pull request) إلى فرع main ليراجعه المشرف. أضف الروابط العلنية والمراجع الأخرى في الطلب.')+'</li></ol>'+
    '<a target="_blank" rel="noopener noreferrer" href="https://github.com/momaa-msft/maalej-family-tree/tree/main/members">'+t('Open the members folder','فتح مجلد الأفراد على GitHub')+' ↗</a>');
   $('#proposalChange').onclick=()=>show(1);
   $('#proposalSave').onclick=()=>{

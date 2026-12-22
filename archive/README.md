@@ -3,6 +3,8 @@
 
 Add a source note when a document sheds light on family history, a place or a correction. You can submit a useful record even if you cannot connect it to a branch. A shared surname alone does not establish kinship.
 
+Each note starts as a research lead. Leave out proof status, approval and profile IDs. Editors assess the evidence and any conflicts separately, with no fixed source count.
+
 - Describe only public historical material suitable for republication. Leave out any identifying details about living people or minors. Use the [private draft form](https://maalejfamily.themaalej.chatgpt.site/#contribute) for private research and keep the result off GitHub.
 - Cite the original source as precisely as you can. If you saw only a catalogue description, say so. Separate what it states from your interpretation. Summarize in your own words. Leave scans and copyrighted extracts out of the repository.
 - Add a single UTF-8 JSON object per note in `archive/`. Use a short descriptive filename such as `example-market-ledger.json`, in lowercase Latin letters, digits and single hyphens, up to 80 characters before `.json`. Keep the file within 8 KiB. Follow the [pull request steps](../CONTRIBUTING.md).
@@ -24,6 +26,8 @@ The example below is fictional. A catalogue entry can document the existence of 
 ## العربية
 
 أضف ملاحظة عندما تلقي وثيقة ضوءًا على تاريخ العائلة أو أحد الأماكن أو تساعد على تصحيح معلومة. يمكنك تقديم سجلّ مفيد وإن لم تعرف الفرع الذي يتعلّق به. تشابه اللقب وحده لا يثبت القرابة.
+
+كلّ ملاحظة نقطة انطلاق للبحث. لا تُدرج درجة الإثبات أو قرار الاعتماد أو معرّفات الأشخاص. يتولّى المحرّرون تقييم الأدلّة وأوجه التعارض في مراجعة مستقلّة دون اشتراط عدد محدّد من المصادر.
 
 - اقتصر على مواد تاريخية علنية يجوز نشرها. احذف ما قد يكشف هوية شخص حيّ أو قاصر. للأبحاث الخاصة استعمل [استمارة المسوّدة الخاصة](https://maalejfamily.themaalej.chatgpt.site/#contribute-ar) واحتفظ بالملف خارج GitHub.
 - حدّد مرجع الوثيقة بدقّة. إذا اطّلعت على وصف الفهرس فقط فاذكر ذلك. ميّز بين نصّ المصدر واستنتاجك. لخّص بأسلوبك دون رفع صور الوثائق أو مقتطفات محمية بحقوق النشر.
