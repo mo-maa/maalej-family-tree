@@ -9,3 +9,14 @@ index.html
 *.pdf
 *.zip
 *.tar
+
+# Only the reviewed public PDFs are inputs to the site.
+!/edition/embedded/archive-guide.pdf
+!/edition/downloads/Maalej-Medina-1932.pdf
+!/edition/downloads/Maalej-Said-Ahmed.pdf
+!/edition/downloads/Maalej-Sfax-habous.pdf
+!/edition/downloads/Sfax-deeds-request-ar.pdf
+.vercel/
+.env
+.env.*
+*.bundle

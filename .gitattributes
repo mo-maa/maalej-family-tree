@@ -1,0 +1,7 @@
+# Keep public downloads and embedded files byte-identical on every platform.
+edition/downloads/** -text
+edition/embedded/** -text
+edition/fonts/*.woff2 binary
+edition/media/** binary
+edition/**/*.pdf binary
+edition/**/*.csv whitespace=cr-at-eol

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 218">
+ <title>Tunisian flag above the walls of Sfax</title>
+ <defs>
+  <linearGradient id="silk" x2="1" y2=".05">
+   <stop stop-color="#af1627"/><stop offset=".19" stop-color="#eb333b"/><stop offset=".39" stop-color="#d11425"/>
+   <stop offset=".56" stop-color="#b31222"/><stop offset=".82" stop-color="#e92b37"/><stop offset="1" stop-color="#ba1b25"/>
+  </linearGradient>
+  <linearGradient id="mast"><stop stop-color="#3c3126"/><stop offset=".42" stop-color="#c3a478"/><stop offset=".77" stop-color="#6f543e"/><stop offset="1" stop-color="#453322"/></linearGradient>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" result="grain" seed="23"/>
+   <feColorMatrix in="grain" type="saturate" values="0"/>
+   <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+   <feComposite in2="SourceGraphic" operator="in"/>
+   <feBlend in2="SourceGraphic" mode="soft-light"/>
+  </filter>
+ </defs>
+ <path d="M11 28 16 205 12 209" fill="none" stroke="#8c694a" stroke-width=".95"/>
+ <path d="M6.8 9h3.5l1.5 208H6.1Z" fill="url(#mast)" stroke="#4a382a" stroke-width=".55"/>
+ <path d="M4 212h10l1 6H3Z" fill="#705339"/>
+ <circle cx="8.6" cy="8" r="4.35" fill="#af8038" stroke="#674b2d" stroke-width="1.25"/>
+ <circle cx="7.4" cy="6.75" r="1.45" fill="#fff2b5"/>
+ <g filter="url(#paper)">
+  <path d="M11 22C61 -5 86 42 134 19Q125 39 132 61L128 99C86 119 56 78 11 102Z" fill="url(#silk)" stroke="#981824" stroke-width="1.35"/>
+  <path d="M14 25Q41 11 61 21L20 26 14 32ZM68 96Q98 107 122 98Q105 107 68 96" fill="#f68163" opacity=".46"/>
+  <g transform="translate(71 61) skewY(9)" fill="#cc1021">
+   <circle fill="#fffdf3" r="20"/><circle r="15"/><circle fill="#fffdf3" cx="4" r="12"/>
+   <path d="M-5 0 11.28 -5.29 1.22 8.56 1.22 -8.56 11.28 5.29Z"/>
+  </g>
+ </g>
+</svg>
