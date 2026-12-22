@@ -1,4 +1,4 @@
-# Maalej Family Tree · شجرة عائلة المعالج
+# Maalej Family Tree · شجرة آل المعالج
 
 [Family history](https://maalejfamily.themaalej.chatgpt.site/#history) · [The journey to Medina](https://maalejfamily.themaalej.chatgpt.site/#medina) · [Explore the tree](https://maalejfamily.themaalej.chatgpt.site/#tree) · [Places](https://maalejfamily.themaalej.chatgpt.site/#places) · [Records](https://maalejfamily.themaalej.chatgpt.site/#records) · [الموقع بالعربية](https://maalejfamily.themaalej.chatgpt.site/#ar)
 
@@ -17,7 +17,7 @@ A shared surname is a research lead. Confirm the family link independently befor
 
 ### Run the viewer
 
-Use Python 3.10+ and Node 18+. The viewer uses native browser APIs. Run these commands from the repository root.
+The complete public edition builds from this repository with Python 3.10+ and its standard library. Node 18+ runs the JavaScript tests. No build step downloads content. Run these commands from the repository root.
 
 ```sh
 python3 tools/validate_contributions.py
@@ -30,7 +30,11 @@ node tests/check-places.cjs
 python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [Places locally](http://127.0.0.1:3000/#places). The build reads the released public website for its content, typefaces and artwork, then uses this repository’s JavaScript, styles and country data. If the website is unavailable, supply a saved copy of the public HTML with `python3 tools/build.py --base /path/to/index.html`. An adjacent public `media/` directory enables local image loading. Keep downloaded and generated content outside version control. The private source archive is unnecessary for a viewer build.
+Open [Records](http://127.0.0.1:3000/#records) or [الوثائق](http://127.0.0.1:3000/#records-ar). The search index loads over HTTP. Links at the top of this README point to the earlier hosted edition.
+
+### Vercel and public content
+
+[Build and review notes](BUILD.md) explain how to edit the public edition and run the optional browser tests. Vercel uses the project root, the Other preset, an empty install command, `python3 tools/build.py` and output directory `dist`. Only `dist/` is intended for hosting. All site assets are local. Public contribution proposals remain separate from published records.
 
 ### Country research
 
@@ -45,6 +49,8 @@ The [MIT license](LICENSE) covers the software and its documentation. It grants 
 ---
 
 ## بالعربية
+
+لبناء النسخة العامة محليًّا، شغّل `python3 tools/build.py` من جذر المشروع. يعتمد البناء على الملفات الموجودة هنا، ويضع الموقع في مجلّد `dist/`. راجع [دليل البناء والمراجعة](BUILD.md) قبل النشر. تبقى المقترحات منفصلة عن السجلّات المنشورة إلى حين مراجعتها.
 
 [تاريخ العائلة](https://maalejfamily.themaalej.chatgpt.site/#history-ar) · [رحلة الحاج محمد إلى المدينة المنوّرة](https://maalejfamily.themaalej.chatgpt.site/#medina-ar)
 
