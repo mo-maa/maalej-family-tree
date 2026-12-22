@@ -7,8 +7,8 @@ function archiveHome(){
  const heightClass=lang==='ar'?' inArabic':'';
  main.innerHTML='<div class="frontPage'+heightClass+'" dir="'+direction()+'"><div class="frontBody">'+
  '<div class="overline">'+oliveSprig()+'<span>'+tr('Sfax &nbsp; ✦ &nbsp; Tunisia','صفاقس &nbsp; ✦ &nbsp; تونس')+'</span>'+oliveSprig()+'</div>'+
- '<h1>'+tr('The Maalej Family Tree','شجرة عائلة المعالج')+'</h1>'+
- '<div class="otherTitle" dir="auto" lang="'+tr('ar','en')+'">'+tr('شجرة عائلة المعالج','The Maalej Family Tree')+'</div>'+
+ '<h1>'+tr('The Maalej Family Tree','شجرة آل المعالج')+'</h1>'+
+ '<div class="otherTitle" dir="auto" lang="'+tr('ar','en')+'">'+tr('شجرة آل المعالج','The Maalej Family Tree')+'</div>'+
  b('roots',icon('search',22)+'<span>'+tr('Find your roots by name','اكتشف جذورك بالاسم')+'</span>','familyFind')+
  '<div class="entryActions">'+b('focus|',icon('fan',19)+tr('Explore the tree','تصفّح الشجرة'),'solid')+
  b('compare|start',icon('branch',17)+tr('Find a relationship','تتبّع القرابة'),'outlineAction')+'</div>'+

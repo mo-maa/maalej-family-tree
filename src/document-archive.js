@@ -9,6 +9,8 @@ const documentArchive=(()=>{
   gaz:['Al-Ra’id al-Tunisi','الرائد التونسي'],
   ant:['Tunisian National Archives','الأرشيف الوطني التونسي'],
   jd99:['Jeddah · Pilgrimage and waqf','جدّة · الحجّ والأوقاف'],
+  jd89:['Jeddah · North African residents','جدّة · المقيمون من بلاد المغرب'],
+  uq:['Umm al-Qura · Saudi gazette','أمّ القرى · الجريدة الرسمية السعودية'],
   jd86:['Jeddah · Correspondence','جدّة · المراسلات'],
   ot:['Ottoman archive references','مراجع الأرشيف العثماني'],
   tr:['Turkish publications','منشورات تركية'],
@@ -29,14 +31,23 @@ const documentArchive=(()=>{
   said:['Saïd of Sfax','سعيد من صفاقس','ibn-3718 ibn-3719 ibn-3720 ibn-3844 GC1-1598-39 GC1-1598-40'],
   trade:['The Sfax charters','عقود الملاحة بصفاقس','ahm-0123 ahm-0124 ahm-0144 ahm-0156 ahm-0169 ahm-0170'],
   sheikhs:['Sheikhs of Sfax','مشايخ صفاقس','alm-103 ref-5 ant-3495425 ant-3495434 ant-3496374'],
-  medina:['The journey to Medina','السفر إلى المدينة','jd99-0359 jd99-0358 jd99-0325 jd99-0055 ant-3499844 ant-3499876 ant-3499837 ant-3492554 ant-3496374'],
-  waqf:['Endowment registers','دفاتر الأوقاف','jd99-0380 ant-3541987 jd99-0403 jd99-0400 ant-3541995 ant-3545785 ant-3578550 ant-3570024 OT-173-010 jd99-0318']
+  medina:['Medina · key records','المدينة · الوثائق الأساسية','ant-3496374 jd89-0047 uq-382-2 chantre-1932 jd99-0090 jd99-0574 uq-502-2 ant-3492808 uq-686-8 uq-602-2'],
+  passage:['Passenger lists','قوائم الركّاب','uq-221-2 jd99-0055 ant-3499844 ant-3499876 jd99-0090 uq-382-2 chantre-1932 uq-384-2 anom-16h-96 jd99-0574 ant-3492554 ant-3499837'],
+  residence:['Residents of Medina','المقيمون بالمدينة','jd89-0046 jd89-0047 jd99-0359 ant-3541995 uq-502-2 ant-3492808 uq-602-2 uq-686-1 uq-686-8 uq-694-4'],
+  waqf:['Endowment registers','دفاتر الأوقاف','jd99-0380 ant-3541987 jd99-0403 jd99-0400 ant-3541995 ant-3545785 ant-3578550 ant-3570024 OT-173-010 jd99-0318 jd99-0325 jd99-0358 jd99-0359 jd89-0047 jd99-0398 uq-484-5 uq-485-3 uq-502-2']
  };
+ // Interpretive notes are separate from the archive’s reviewed transcriptions.
+ const medinaNotes={
+  'jd99-0574':['A return passenger with a different surname','راكب آخر في قائمة العودة','The first entry on the Phrygie list of 26 April 1933 reads “Djouadou M’hamed ben Ahmed”. The surname differs. This list covers only 21 people given free passage home. It cannot tell us whether either Maalej returned.','يرد في أوّل قائمة باخرة «فريجيا» المؤرّخة في 26 أفريل 1933 اسم «Djouadou M’hamed ben Ahmed». يختلف اللقب عن المعالج. وتقتصر القائمة على 21 شخصًا عادوا مجّانًا فلا نعرف منها إن كان أحد الرجلين قد عاد.'],
+  'jd99-0398':['A receipt for two years of payments','وصل الصرّة عن سنتين','A Saudi receipt dated 13 March 1934 acknowledges 100,000 francs for 1932 and 1933. It records the transfer without naming individual beneficiaries.','يثبت وصل سعودي بتاريخ 13 مارس 1934 تسلّم مائة ألف فرنك عن سنتي 1932 و1933. لم يذكر الوصل أسماء المنتفعين.']
+ };
+ const medinaContext=new Set([trails.residence,trails.passage,trails.medina].flatMap(t=>t[2].split(' ')).concat(['jd99-0398','jd99-0325','jd99-0358','jd99-0403']));
  const groups=Object.values(trails).map(t=>t[2].split(' ')).flat();
  const names=['ibn-3718','alm-103','ant-3495425','ant-3495434','ant-3496374','ant-3557478','ref-5','ref-8','ref-9','ref-10','ibn-3844'];
  const variants=[
   ['maalej','maallej','maalij','maaledj','maalech','maaledge','mualij','moualej','mualaj','معالج','المعالج'],
   ['sfax','esfax','esfaxe','sfaks','safakus','صفاقس'],['medina','medine','المدينة','المدينه'],
+  ['foria','floria','فوريا','فلوريا'],['hamdi','حمدي'],
   ['mecque','mecca','مكة'],['jeddah','djeddah','جدة'],['waqf','wakf','ouaqf','habous','وقف','اوقاف','احباس'],
   ['djouini','الجويني'],['said','سعيد'],['ahmed','ahmad','احمد'],['mohamed','mohammed','muhammad','محمد']
  ];
@@ -106,7 +117,7 @@ const documentArchive=(()=>{
   const list=await load();if(rows)return;
   rows=list.map(r=>{
    const f=r.feature;
-   const first=fold([r.id,r.reference,r.date,r.names,r.note,...(f?f.slice(1):[]),...(r.review||[])].join(' '));
+   const first=fold([r.id,r.reference,r.date,r.names,r.note,...(f?f.slice(1):[]),...(r.review||[]),...(medinaNotes[r.id]||[])].join(' '));
    const weight=names.includes(r.id)?names.indexOf(r.id):f?20+Math.max(0,groups.indexOf(r.id)):r.level==='checked'?100:r.level==='catalogue'?110:r.level==='htr'?140:125;
    return {r,first,weight}
   }).sort((a,b)=>a.weight-b.weight)
@@ -168,32 +179,35 @@ const documentArchive=(()=>{
  const link=(url,label)=>url?'<a class="arcSource" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+label+icon('expand',14)+'</a>':'';
  function card(r,terms){
   const f=r.feature,cat=r.level==='catalogue',g=r.collection;
-  const title=f?tr(f[1],f[2]):r.reference;
+  const note=medinaNotes[r.id];
+  const title=note?tr(note[0],note[1]):f?tr(f[1],f[2]):r.reference;
   const heading=f?'':r.id;
   const thumb=r.plate?'<a class="arcPlate" target="_blank" rel="noopener noreferrer" href="'+esc(r.source)+'"><img src="'+esc(images.x[r.plate])+'" loading="lazy" alt="'+esc(title)+'"></a>':'';
   const notes=[r.names,r.note].filter(Boolean).map(s=>'<p class="arcOriginal" dir="auto">'+mark(s,terms)+'</p>').join('');
   const extra=r.text&&!cat&&(!r.note||terms.length&&terms.some(t=>!fits(fold([r.note,r.names,title].join(' ')),t)&&fits(fold(r.text),t)));
   const caution=r.rejected?tr('Reading ruled out','قراءة مستبعدة'):r.review?tr('Needs review','للمراجعة'):'';
-  const body=f?'<p>'+mark(tr(f[3],f[4]),terms)+'</p>':'';
+  const scope=r.id==='jd99-0574'?tr('Different surname','لقب مختلف'):(r.medinaEvidence||medinaContext.has(r.id)&&!r.review)?tr('Context only','للسياق فقط'):'';
+  const body=note?'<p>'+mark(tr(note[2],note[3]),terms)+'</p>':f?'<p>'+mark(tr(f[3],f[4]),terms)+'</p>':'';
   let warning=r.level==='htr'||(g==='sae'||g==='ahm')?tr('Handwriting recognition can misread names. Check the scan.','قد تُخطئ القراءة الآلية للخطّ اليدوي في الأسماء. راجع الصورة.'):tr('The extracted text may contain errors.','قد يحتوي النص المستخرج على أخطاء.');
-  return '<article class="arcEntry'+(thumb?' illustrated':'')+'" data-entry="'+esc(r.id)+'"><div class="arcMeta"><span>'+labels(collections[g])+'</span><bdi>'+esc(r.date)+'</bdi><span>'+labels(levels[r.level])+'</span>'+(caution?'<span class="auditLabel">'+caution+'</span>':'')+'</div>'+
-   '<div class="arcBody"><div><h2 dir="auto">'+mark(title,terms)+'</h2><div class="arcLocator"><bdi dir="ltr">'+esc(f?r.reference+' · '+r.id:heading)+'</bdi></div>'+body+
+  return '<article class="arcEntry'+(thumb?' illustrated':'')+'" data-entry="'+esc(r.id)+'"><div class="arcMeta"><span>'+labels(collections[g])+'</span><bdi>'+esc(r.date)+'</bdi><span>'+labels(levels[r.level])+'</span>'+(scope?'<span class="arcScope">'+scope+'</span>':'')+(caution?'<span class="auditLabel">'+caution+'</span>':'')+'</div>'+
+   '<div class="arcBody"><div><h2 dir="auto">'+mark(title,terms)+'</h2><div class="arcLocator"><bdi dir="ltr">'+esc(f||note?r.reference+' · '+r.id:heading)+'</bdi></div>'+body+
    (r.review?'<p class="arcQuestion">'+esc(labels(r.review))+'</p>':'')+
    (f&&notes?'<details><summary>'+tr('Source notes and names','ملاحظات المصدر والأسماء')+'</summary>'+notes+'</details>':notes)+
-   (r.limited?'<p class="arcFine">'+tr('Personal correspondence is indexed by reference. Identifying details are omitted.','فُهرست المراسلات الشخصية حسب المرجع وحُجبت التفاصيل التي تحدّد الهوية.')+'</p>':'')+
+   (r.limited&&!note?'<p class="arcFine">'+tr('Personal correspondence is indexed by reference. Identifying details are omitted.','فُهرست المراسلات الشخصية حسب المرجع وحُجبت التفاصيل التي تحدّد الهوية.')+'</p>':'')+
    (cat?'<p class="arcFine">'+tr('The link opens the catalogue. Use the title and file number to find this entry.','يفتح الرابط الفهرس. استعمل العنوان ورقم الملفّ لتحديد التسجيلة.')+'</p>':'')+
    (extra?'<p class="arcExtract" dir="auto">'+excerpt(r.text,terms)+'</p>':'')+
    (r.text&&!cat?'<details class="arcText"><summary>'+tr('Read extracted text','قراءة النصّ المستخرج')+'</summary><p class="arcFine">'+warning+'</p><pre dir="auto">'+mark(r.text,terms)+'</pre></details>':'')+
    '<div class="arcLinks">'+link(r.source,cat?tr('Find in Thèkra','البحث في ذاكرة'):['fr','ot','tr','reference'].includes(g)?tr('Open source','المصدر'):tr('View scan','عرض الوثيقة'))+
    link(r.image,tr('Full image','الصورة الكاملة'))+link(r.related,g==='deed'?tr('Original TIFF','الأصل TIFF'):tr('Printed summary','الملخّص المطبوع'))+
-   proofDesk.row(r.id)+(r.review?b('archiveEvidence|'+r.id,tr('Contribute evidence','إضافة دليل'),'link'):'')+'</div></div>'+thumb+'</div></article>'
+   link(r.chart,tr('View the chart','عرض الرسم البياني'))+proofDesk.row(r.id)+(r.review?b('archiveEvidence|'+r.id,tr('Contribute evidence','إضافة دليل'),'link'):'')+'</div></div>'+thumb+'</div></article>'
  }
 
  function controls(){
   const all=Object.entries(modes).map(([id,l])=>'<button type="button" data-mode="'+id+'" aria-pressed="'+(mode===id&&!trail)+'">'+labels(l)+(id==='review'?' · '+fmt(facts().review):id==='all'?' · '+fmt(facts().total):'')+'</button>').join('');
   const paths=Object.entries(trails).map(([id,t])=>'<button type="button" data-trail="'+id+'" aria-pressed="'+(trail===id)+'">'+labels(t)+'</button>').join('');
   $('#arcFilters').innerHTML='<div class="arcModes">'+all+'</div><div class="arcTrails">'+paths+'</div>';
-  $('#arcSource').value=collection
+  $('#arcSource').value=collection;
+  $('#medinaSummary').innerHTML=['medina','passage','residence'].includes(trail)?medinaFinding(true):''
  }
  function paint(){
   const n=found.length, last=Math.max(1,Math.ceil(n/batch));
@@ -230,7 +244,7 @@ const documentArchive=(()=>{
   main.innerHTML='<div class="library recordLibrary archiveDesk" dir="'+direction()+'">'+
    bookHeading('Sfax · Records','صفاقس · الوثائق','Search the archive','البحث في الأرشيف')+
    '<div class="arcTop">'+b('selectDocs|all',icon('book',16)+tr('All records','كلّ الوثائق'),'link')+
-   '<span>'+tr('1,521 diplomatic scans alongside books, newspapers and catalogues.','1,521 صورة من الأرشيف الدبلوماسي، إلى جانب كتب وجرائد وفهارس.')+'</span></div>'+
+   '<span>'+tr('Diplomatic correspondence, books, newspapers, registers and catalogues.','مراسلات دبلوماسية وكتب وجرائد ودفاتر وفهارس.')+'</span></div>'+
    '<div class="arcForm"><label class="finder">'+icon('search',18)+'<input id="docFinder" type="search" dir="auto" value="'+esc(findDoc)+'" aria-label="'+tr('Search the archive','ابحث في الأرشيف')+'" placeholder="'+tr('Name, place, date or reference','اسم أو مكان أو تاريخ أو مرجع')+'"></label>'+
    '<div class="arcSelect"><select id="arcSource" aria-label="'+tr('Collection','المجموعة')+'"><option value="">'+tr('All collections','كلّ المجموعات')+'</option>'+collectionOptions+'</select>'+icon('down',16)+'</div>'+
    '<button class="link" data-reset>'+tr('Reset','إعادة ضبط')+'</button></div>'+
@@ -238,7 +252,7 @@ const documentArchive=(()=>{
    proofDesk.btn()+'<details class="arcHelp"><summary>'+tr('What counts as a match?','ما الذي تعنيه نتيجة البحث؟')+'</summary><p>'+
    tr('Search includes titles, notes, alternate spellings and machine readings. Try Maalej, Muʿālij or المعالج. A person’s name may appear in several sources or in an explanation of a rejected reading. Each result counts one entry.','يشمل البحث العناوين والملاحظات واختلاف التهجئة والقراءات الآلية. جرّب المعالج أو Maalej أو Muʿālij. قد يظهر الاسم في مصادر عدّة أو في شرح قراءة مستبعدة. تُحسب كل تسجيلة مرّة.')+
    '</p><p>'+tr('A check applies only to the passage described. A review flag marks a question of identity or kinship. File dates cover the documents in a folder. They do not establish when a person held office. Some entries give references only.','يخصّ التدقيق المقطع المذكور وحده. تشير علامة المراجعة إلى سؤال في الهويّة أو القرابة. تخصّ تواريخ الملفّ الوثائق التي يحتويها ولا تحدّد مدّة تولّي المنصب. تقتصر بعض المداخل على المراجع.')+'</p></details>'+
-   '<div class="arcLine"><h2 id="arcCount" tabindex="-1" aria-live="polite"></h2>'+b('contribute',icon('add',15)+tr('Contribute a record','إضافة وثيقة'),'link')+'</div>'+
+   '<div id="medinaSummary"></div><div class="arcLine"><h2 id="arcCount" tabindex="-1" aria-live="polite"></h2>'+b('contribute',icon('add',15)+tr('Contribute a record','إضافة وثيقة'),'link')+'</div>'+
    '<div id="arcResults"></div><div id="arcPages"></div></div>';
   const input=$('#docFinder');
   input.oninput=()=>{findDoc=input.value;page=0;if(mode==='selected')mode='all';update(180)};

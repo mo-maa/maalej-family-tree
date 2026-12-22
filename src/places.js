@@ -197,13 +197,15 @@ function geoTable(){
 }
 function geoRefresh(){geoDraw();geoPreview();geoTable()}
 function geoDownload(){
+ const siteRoot=typeof location!=='undefined'&&/^https?:$/.test(location.protocol)
+  ?location.origin+location.pathname:'https://maalejfamily.themaalej.chatgpt.site/';
  const cells=[['ISO','Country','البلد','Public names','Linked to tree','Unindexed public names','Selected records','Register population','نطاق السجلّ','Period','Result','Surname matches','Register entries','Share of register','Publisher','Source URL','Notes','ملاحظات','Country guide']];
  for(const {c,v} of geoList()){
   const r=c.register;
   cells.push([c.code,c.en,c.ar,v.n,v.linked,v.unindexed,v.records.length,r?.en,r?.ar,r?.period,
    r?({count:'Counted',threshold:'Not listed',listed:'Listed without count'})[r.kind]:'Archive only',
    r?.hits,r?.size,r?.kind==='count'?geoRate(r):'',r?.source,r?.url,r?.description,r?.descriptionAr,
-   'https://maalejfamily.themaalej.chatgpt.site/#places?country='+c.code])
+   siteRoot+'#places?country='+c.code])
  }
  const data=cells.map(row=>row.map(s=>'"'+String(s??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download='Maalej-countries.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)

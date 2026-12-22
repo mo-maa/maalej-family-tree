@@ -100,7 +100,7 @@ const familyHistory=(()=>{
  }
  function introduction(){
   return '<section data-era="origins" class="storyOpening"><div class="storyText"><div class="storyKicker">'+crest()+tr('Family history · Oral traditions','تاريخ العائلة · الروايات الشفوية')+'</div>'+
-   '<h1 id="storyTitle">'+tr('The Maalejs of Sfax','عائلة المعالج في صفاقس')+'</h1>'+
+   '<h1 id="storyTitle">'+tr('The Maalejs of Sfax','آل المعالج في صفاقس')+'</h1>'+
    '<blockquote>'+tr('“My father always told me we were from the Hejaz.”','«أمّا والدي فكان دائمًا يقول لي إنّنا من الحجاز.»')+'</blockquote>'+
    '<p>'+tr('Mohamed Maalej remembered his father’s reply. In the version many elders told, a healer came from Medina in the Hejaz. People called him <em>al-Muʿālij</em>, the healer. The family settled first in El Hamma, in southern Tunisia, then in Sfax.',
     'حفظ محمد المعالج جواب أبيه. وفي الرواية التي تناقلها كثير من الأجداد، قدم من المدينة المنوّرة بالحجاز طبيب لُقّب بالمعالج. ونزلت العائلة أوّلًا بالحامّة في جنوب تونس ثمّ انتقلت إلى صفاقس.')+'</p>'+
@@ -187,7 +187,7 @@ const familyHistory=(()=>{
    (mekni?b('recordPage|'+mekni.index,icon('book',15)+tr('Mekni · Table 37','المكني · الجدول 37'),'link'):'')+notes([9])+'</div></section>'
  }
  function journeys(){
-  const mohamed=relative('d6','Mohamed','محمد'),sheikh=relative('b10','Haj Mohamed','الحاج محمد'),habib=relative('c18','Habib','الحبيب');
+  const mohamed=relative('d6','Mohamed','محمد'),sheikh=relative('b10','Haj Mohamed ben Ahmed','الحاج محمد بن أحمد'),habib=relative('c18','Habib','الحبيب');
   const event=(en,ar,english,arabic)=>'<h3>'+tr(en,ar)+'</h3><p>'+tr(english,arabic)+'</p>';
   return '<section class="familySpread routeSpread" data-era="journeys"><div class="storyText"><h2>'+tr('Three journeys from Sfax','ثلاث رحلات من صفاقس')+'</h2>'+
    event('Around 1900 · Kairouan','نحو 1900 · القيروان','Around the turn of the century, '+mohamed+' of the Mansour branch moved to Kairouan with his mother Fatma. He returned to Sfax on visits. His cousin Mahmoud travelled the other way, keeping the two households in touch.',

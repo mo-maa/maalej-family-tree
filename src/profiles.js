@@ -36,7 +36,7 @@ function profile(id,which='Story'){
  let body='<div class="identity">'+(p.photo||p.portrait?b('media|x'+p.id,avatar(p,'large'),'',tr('View portrait','عرض الصورة')):avatar(p,'large'))+'<div><h2 dir="auto">'+esc(p.id==='b329'&&p.en==='Nabil'?tr(...base.bios.b329.title):name(p))+'</h2><span dir="auto" class="arab">'+esc(other(p))+'</span><small>'+who+(profileDates(p)?' · '+esc(profileDates(p)):'')+'</small></div></div>'+
  '<div class="actions">'+action+b('edit|'+p.id,icon('edit',15)+(base.publicEdition?tr(' Correct',' تصحيح'):tr(' Edit',' تعديل')),'soft')+'</div>'+
  options('tab',['Story','Family','Sources','Notes'],which)+(which==='Notes'?'':proofDesk.profileNote(p));
- if(which==='Story'&&['b10','b3','b6','b598'].includes(id))body+=medinaLink();
+ if(which==='Story'&&['b10','b594','b3','b6','b598'].includes(id))body+=medinaLink();
  const rel=storyBy(p).filter(isTimelineStory),geoLinks=places.map((x,i)=>x.people.includes(id)?b('place|'+i,icon('pin',15)+esc(tr(x.name,x.ar)),'tag'):'').join('');
  let portraitList=artifacts.filter(a=>a.ids.includes(id)&&a.group!=='Pages');
  let descend=b('focus|'+p.id,icon('fan',18)+tr(' Explore '+fmt(p.size-1)+' descendant'+(p.size===2?'':'s'),' عرض الذرّية · '+fmt(p.size-1))+icon('right',14),'branchbtn');

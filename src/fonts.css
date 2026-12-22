@@ -1,0 +1,7 @@
+@font-face{font-family:DM;font-style:normal;font-weight:400;src:url(data:font/woff2;base64,${dm_regular}) format("woff2")}
+@font-face{font-family:DM;font-style:normal;font-weight:500;src:url(data:font/woff2;base64,${dm_medium}) format("woff2")}
+@font-face{font-family:DM;font-style:normal;font-weight:600;src:url(data:font/woff2;base64,${dm_semibold}) format("woff2")}
+@font-face{font-family:Gara;font-style:italic;font-weight:400;src:url(data:font/woff2;base64,${garamond_italic}) format("woff2")}
+@font-face{font-family:Gara;font-style:normal;font-weight:400;src:url(data:font/woff2;base64,${garamond_regular}) format("woff2")}
+@font-face{font-family:Gara;font-style:normal;font-weight:500;src:url(data:font/woff2;base64,${garamond_medium}) format("woff2")}
+@font-face{font-family:Naskh;font-style:normal;font-weight:400;src:url(data:font/woff2;base64,${naskh_regular}) format("woff2")}

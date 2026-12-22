@@ -1,7 +1,7 @@
 function contribute(){
  modal='contribute';
  const label=(action,i,en,ar,style='soft')=>b(action,icon(i,16)+tr(en,ar),style);
- dialog('<div dir="'+direction()+'"><div class="row between"><small>'+tr('The Maalej family','عائلة المعالج')+'</small>'+round('cancel','close','Close')+'</div>'+
+ dialog('<div dir="'+direction()+'"><div class="row between"><small>'+tr('The Maalej family','آل المعالج')+'</small>'+round('cancel','close','Close')+'</div>'+
  '<h2>'+tr('Family updates','تحديث بيانات العائلة')+'</h2>'+
  '<p>'+tr('Record births under either parent, correct a detail or save a memory with its source.','سجّل المواليد تحت اسم الأب أو الأم، أو صحّح معلومة أو احفظ ذكرى مع مصدرها.')+'</p>'+
  '<div class="contribActions">'+label('choose|birth','add','Record a birth','تسجيل مولود','solid')+label('choose|correction','edit','Correct a profile','تصحيح ملف')+label('choose|memory','book','Add a memory','إضافة ذكرى')+'</div>'+

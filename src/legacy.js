@@ -50,7 +50,7 @@ function summary(){
  }).join('');
  const cover=b('page|1','<img alt="'+tr('Open the 2018 book','فتح كتاب 2018')+'" src="'+images.t[1]+'">','summaryCover');
  main.innerHTML='<div class="familySummary" dir="'+direction()+'">'+
-  '<div class="overline">'+oliveSprig()+tr('Sfax &nbsp; · &nbsp; Maalej family','صفاقس &nbsp; · &nbsp; عائلة المعالج')+oliveSprig()+'</div>'+
+  '<div class="overline">'+oliveSprig()+tr('Sfax &nbsp; · &nbsp; Maalej family','صفاقس &nbsp; · &nbsp; آل المعالج')+oliveSprig()+'</div>'+
   '<h1>'+tr('The family in numbers','العائلة بالأرقام')+'</h1>'+
   '<div class="byNumbers">'+totals.map(([v,label])=>'<div><strong dir="ltr">'+fmt(v)+'</strong><span>'+label+'</span></div>').join('')+'</div>'+
   '<div class="summaryPanels"><section class="generationPanel">'+

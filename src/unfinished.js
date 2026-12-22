@@ -109,7 +109,7 @@ async function familyPicture(file){
 }
 function ufModal(title,content){
  modal='familyRequest';
- dialog('<div dir="'+direction()+'" role="dialog" aria-modal="true" aria-labelledby="ufHeading"><div class="row between"><small>'+tr('Maalej family archive','أرشيف عائلة المعالج')+'</small>'+round('cancel','close','Close')+'</div><h2 id="ufHeading" tabindex="-1">'+title+'</h2>'+content+'</div>','ufModal');
+ dialog('<div dir="'+direction()+'" role="dialog" aria-modal="true" aria-labelledby="ufHeading"><div class="row between"><small>'+tr('Maalej family archive','أرشيف آل المعالج')+'</small>'+round('cancel','close','Close')+'</div><h2 id="ufHeading" tabindex="-1">'+title+'</h2>'+content+'</div>','ufModal');
  $('#ufHeading').focus({preventScroll:true});
  veil.querySelector('.ufModal').onkeydown=e=>{
   if(e.key!=='Tab')return;
