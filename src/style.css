@@ -123,3 +123,5 @@ main:has(.essay,.timelineList,.directory,.collection){mask-image:linear-gradient
  html:lang(ar) .devNotice [lang=en],html:not(:lang(ar)) .devNotice [lang=ar]{display:none}
 }
 @media print{.devNotice{display:none}}
+
+.bottomOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
