@@ -14,7 +14,7 @@ function archiveHome(){
  b('compare|start',icon('branch',17)+tr('Find a relationship','تتبّع القرابة'),'outlineAction')+'</div>'+
  b('view|Summary',stats.map(([n,en,ar])=>'<span><strong>'+fmt(n)+'</strong><small>'+tr(en,ar)+'</small></span>').join(''),'familyFacts',tr('Family statistics','إحصائيات العائلة'))+
  '<div class="foundation">'+b('selectDocs|all',icon('book',16)+'<span class="sourceNames">'+tr('Family accounts, books, deeds, civil records and newspapers','روايات العائلة والكتب والعقود وسجلّات الحالة المدنية والصحف')+'</span><span class="sourceHint">'+tr('Explore our sources','تصفّح المصادر')+'</span>','link')+'</div>'+
- '<div class="openWelcome">'+b('contribute',tr('Open source · Everyone can contribute','مشروع مفتوح المصدر · ساهم معنا'),'link')+'</div></div></div>'
+ '<div class="openWelcome">'+b('contribute',tr('Members of the family can contribute','يمكن لأفراد العائلة المساهمة'),'link')+'</div></div></div>'
 }
 function branchPicker(){
  modal='roots';
