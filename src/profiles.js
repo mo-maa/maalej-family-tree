@@ -35,7 +35,7 @@ function profile(id,which='Story'){
  const action=p.relatedTo?b('person|'+p.relatedTo,icon('branch')+' '+esc(name(get(p.relatedTo))),'solid'):b('locate|'+p.id,icon('branch')+tr(' Show in tree',' عرض في الشجرة'),'solid');
  let body='<div class="identity">'+(p.photo||p.portrait?b('media|x'+p.id,avatar(p,'large'),'',tr('View portrait','عرض الصورة')):avatar(p,'large'))+'<div><h2 dir="auto">'+esc(p.id==='b329'&&p.en==='Nabil'?tr(...base.bios.b329.title):name(p))+'</h2><span dir="auto" class="arab">'+esc(other(p))+'</span><small>'+who+(profileDates(p)?' · '+esc(profileDates(p)):'')+'</small></div></div>'+
  '<div class="actions">'+action+b('edit|'+p.id,icon('edit',15)+(base.publicEdition?tr(' Correct',' تصحيح'):tr(' Edit',' تعديل')),'soft')+'</div>'+
- options('tab',['Story','Family','Sources','Notes'],which);
+ options('tab',['Story','Family','Sources','Notes'],which)+(which==='Notes'?'':proofDesk.profileNote(p));
  const rel=storyBy(p).filter(isTimelineStory),geoLinks=places.map((x,i)=>x.people.includes(id)?b('place|'+i,icon('pin',15)+esc(tr(x.name,x.ar)),'tag'):'').join('');
  let portraitList=artifacts.filter(a=>a.ids.includes(id)&&a.group!=='Pages');
  let descend=b('focus|'+p.id,icon('fan',18)+tr(' Explore '+fmt(p.size-1)+' descendant'+(p.size===2?'':'s'),' عرض الذرّية · '+fmt(p.size-1))+icon('right',14),'branchbtn');
@@ -256,7 +256,14 @@ async function download(type){
   let html=document.documentElement.cloneNode(true);for(let c of html.querySelectorAll('body > :not(script)')){c.innerHTML='';c.removeAttribute('style');if(!['MAIN','HEADER','FOOTER'].includes(c.tagName))c.hidden=true}
   html.querySelector('#privateLine')?.remove();
   html.querySelector('#dnaCredit')?.remove();
-  try{html.querySelector('#graphics').textContent=JSON.stringify(await embeddedGraphics())}
+  try{
+   const index=html.querySelector('#pageArchive');
+   if(index?.dataset.file){
+    index.textContent=JSON.stringify(await documentArchive.load()).replace(/<\//g,'<\\/');
+    delete index.dataset.file
+   }
+   html.querySelector('#graphics').textContent=JSON.stringify(await embeddedGraphics())
+  }
   catch{toast(tr('Could not download every scan. Check your connection and try again.','تعذّر تنزيل جميع الصور. تحقّق من الاتصال وحاول مجدّدًا.'));return}
   html.querySelector('#records').textContent=JSON.stringify({...base,people:records}).replace(/<\//g,'<\\/');
   html.querySelector('body > script:last-of-type').textContent=html.querySelector('body > script:last-of-type').textContent.replace(/const lskey='[^']*'/,"const lskey='maalej."+Date.now()+"'");

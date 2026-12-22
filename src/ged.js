@@ -1,7 +1,7 @@
 // FamilySearch GEDCOM 7.0. UTF-8 with a byte-order mark and CRLF line endings.
 // Use id, parent and explicit relatedTo links. Chart objects can contain cycles
 // through kids and family, so never serialize or walk those properties.
-function makeGed(people,sources={}) {
+function makeGed(people,sources={},proof=typeof base==='undefined'?[]:base.proof) {
   const rows = ['\ufeff0 HEAD','1 GEDC','2 VERS 7.0','1 SOUR MAALEJ','2 NAME The Maalej Family','1 LANG en'];
   const clean = s => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ud800-\udfff\ufffe\uffff]/gu,'\ufffd').replace(/\r\n?/g,'\n');
   const flat = s => clean(s).replace(/\s+/g,' ').trim();
@@ -131,6 +131,44 @@ function makeGed(people,sources={}) {
     }
     return count;
   }
+  // GEDCOM FAM can group siblings. Keep each review and its citations on
+  // a separate NOTE so one child's evidence cannot qualify another link.
+  const reviews=Array.isArray(proof)?proof:[];
+  const recorded='Recorded · evidence unassessed / مسجّلة ولم تُقيّم أدلّتها بعد';
+  const statuses={supported:'Supported by evidence / مدعومة بأدلّة',proved:'Proved / مُثبتة'};
+  const kinds={direct:'Direct evidence / دليل مباشر',indirect:'Indirect evidence / دليل غير مباشر',
+    negative:'Negative evidence / دليل سلبي',context:'Context / سياق'};
+  let usedArchive=false;
+  function parentNote(child,parent) {
+    const direct=child.parent===parent.id && !child.privateProfile && !parent.privateProfile;
+    const review=direct && reviews.find(c=>
+      c.relation?.[0]===child.id && c.relation[1]===parent.id &&
+      (c.status==='supported'||c.status==='proved') &&
+      Array.isArray(c.conclusion) && c.conclusion.length===2 && c.conclusion.every(s=>flat(s)) &&
+      Array.isArray(c.sources) && c.sources.length);
+    const lines=['Child / الابن أو الابنة ['+flat(child.id)+'] → parent / الوالد أو الوالدة ['+flat(parent.id)+']',
+      review?statuses[review.status]:recorded];
+    if (review) lines.push(...review.conclusion);
+    textField(1,'NOTE',lines.join('\n'));
+    if (!direct) return;
+    if (review) {
+      for (const source of review.sources) {
+        if (source.archive) {
+          usedArchive=true;
+          rows.push('2 SOUR @ARCHIVE@');
+          textField(3,'PAGE',source.archive);
+        } else if (Number.isSafeInteger(source.page) && source.page>0) {
+          rows.push('2 SOUR @S1@','3 PAGE '+source.page);
+        } else continue;
+        textField(3,'NOTE',kinds[source.evidence]);
+      }
+    } else if (Number.isSafeInteger(child.page) && child.page>0 && child.page===parent.page) {
+      rows.push('2 SOUR @S1@','3 PAGE '+child.page);
+      textField(3,'NOTE','Shared chart page / صفحة مشتركة من المشجّر');
+    } else if (!child.page && child.references?.includes('family') && articles.has('family')) {
+      rows.push('2 SOUR '+articles.get('family').id);
+    }
+  }
   textField(1,'NOTE','A family can group children under just one recorded parent. HUSB is the first parent slot in GEDCOM 7. Older readers may display this person as male. Only an explicit marriage event records a marriage.');
   rows.push('0 @S1@ SOUR','1 AUTH Dr Mohamed Maalej','1 TITL شجرة عائلة المعالج','1 ABBR Maalej family tree','1 PUBL Sfax, second edition, January 2018');
   textField(1,'NOTE','Page numbers refer to the supplied PDF. Arabic names accompany Latin renderings under TRAN. Surnames are supplied only where explicit. Spouses and ambiguous links may appear in notes.');
@@ -212,21 +250,24 @@ function makeGed(people,sources={}) {
     const birth=p=>flat(p.born).match(/^(?:c\.\s*)?([1-9]\d{3})(?:-\d\d-\d\d)?$/)?.[1];
     if (family.children.every(birth)) family.children.sort((a,b)=>birth(a)-birth(b));
     for (const child of family.children) rows.push('1 CHIL '+links.get(child.id));
-    if (family.children.some(p=>p.references?.includes('family')&&!p.page) && articles.has('family')) {
-      rows.push('1 SOUR '+articles.get('family').id);
-    }
+    for (const child of family.children) parentNote(child,byId.get(parent));
   }
   for (const {id,p,target,mother} of related) {
     rows.push('0 '+id+' FAM');
     if (mother) {
       rows.push('1 WIFE '+links.get(p.id),'2 PHRASE Mother','1 CHIL '+links.get(target));
-      textField(1,'NOTE','This record documents the named child’s mother. The child’s paternal family is recorded separately. The source does not establish the parentage of other children.');
-      cites(1,p);
+      parentNote(byId.get(target),p);
+      textField(1,'NOTE','The maternal link applies only to the named child. The paternal family is recorded separately.');
     } else {
       rows.push('1 HUSB '+links.get(target),'1 WIFE '+links.get(p.id),'1 MARR Y');
-      cites(2,p);
-      textField(1,'NOTE','The source identifies this couple as spouses. The children shown elsewhere are not assigned to this marriage.');
+      textField(1,'NOTE','Spousal relationship / صلة زوجية\n'+recorded);
+      textField(1,'NOTE','The children shown elsewhere are not assigned to this marriage.');
     }
+    cites(1,p);
+  }
+  if (usedArchive) {
+    rows.push('0 @ARCHIVE@ SOUR','1 TITL Maalej family archive / أرشيف عائلة المعالج');
+    textField(1,'NOTE','Search the archive by the entry ID in PAGE. / ابحث في الأرشيف بمعرّف الوثيقة الوارد في PAGE.');
   }
   rows.push('0 TRLR','');
   return rows.join('\r\n');

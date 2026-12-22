@@ -11,14 +11,35 @@ ROOT = Path(__file__).resolve().parents[1]
 YEAR = str(datetime.now(timezone.utc).year)
 NAME_AR = r"[ء-غـ-ي\u064b-\u065f\u0670ٱپچڤڨگ -]+"
 FILE_RE = {"members": r"m-[0-9a-f]{12}", "archive": r"[a-z0-9]+(?:-[a-z0-9]+)*"}
-MEMBER = {"id": 14, "parent": 64, "en": 100, "ar": 100, "source": 220}
+# Contributors describe the evidence. Editorial decisions never belong in a proposal.
+EVIDENCE = {"source": 220, "locator": 200, "relationshipEvidence": 500,
+            "deathEvidence": 300, "conflicts": 400}
+MEMBER = {"id": 14, "parent": 64, "en": 100, "ar": 100, **EVIDENCE}
 ARCHIVE = {"title_en": 140, "title_ar": 140, "source": 300, "locator": 220,
            "evidence_en": 800, "evidence_ar": 800}
 PRIVATE = re.compile(
-    r"@|\b(?:dna|adn|ydna|mtdna|haplogroup|23andme|gedmatch|passport|phone|"
-    r"telephone|whatsapp|e-?mail)\b|الحمض النووي|رقم الهاتف|بطاقة التعريف|البريد الإلكتروني",
+    r"@|\b(?:d[. -]?n[. -]?a|adn|genom(?:e|ic|ique)?|genetic\w*|genetique\w*|haplo(?:group|type)\w*|"
+    r"ystr|ydna|mtdna|snp|rs\d{3,}|ancestrydna|23\s*and\s*me|myheritage|ftdna|gedmatch|[acgt]{16,}|"
+    r"phone|cellphone|mobile|whats\s*app|e[- ]?mail|address|adresse|telephone|tel|"
+    r"passport|social security|national id)\b|"
+    r"الحمض\s*النووي|تحليل\s*وراثي|مورثات|جين(?:ات|ي[هة]?)\b|سلال[هة]\s*جيني|هاتف|جوال|عنوان|"
+    r"بريد\s*(?:الالكتروني|الكتروني)|واتساب|واتس\s*اب|بطاق[هة]\s*التعريف|جواز\s*السفر",
     re.I,
 )
+MARKUP = re.compile(
+    r"[<>`{}\\]|(?:https?|ftp|data|javascript|vbscript|mailto|tel|file)\s*:|"
+    r"//|www\.|\b[\w-]+\.(?:[a-z]{2,63}|تونس|مصر|المغرب|الجزائر)\b|"
+    r"&#|&(?:lt|gt|colon|commat);|\bon[a-z]+\s*=|\]\(|\$\(|^[-=+]", re.I,
+)
+# Ignore standalone publication dates before screening for long phone-like numbers.
+DATE = re.compile(r"(?<!\d)[12]\d{3}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?!\d)")
+LONG_NUMBER = re.compile(r"(?:\d[ ./()–—-]*){7}")
+
+
+def folded(text):
+    """Compare normalized text without modifying the submitted spellings."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text)
+                   if not unicodedata.combining(c) and c != "ـ")
 
 
 def require(condition, message):
@@ -56,7 +77,7 @@ def check_url(url):
         public = (
             parsed.scheme == "https" and parsed.hostname and "." in parsed.hostname
             and parsed.username is None and parsed.port in (None, 443)
-            and not any(c.isspace() for c in url) and not PRIVATE.search(unquote(url))
+            and not any(c.isspace() for c in url) and not PRIVATE.search(folded(unquote(url)))
             and unquote(url).isprintable() and "\\" not in unquote(url)
             and not keys.intersection({"token", "access_token", "auth", "key", "signature",
                                        "api_key", "secret", "password", "x-amz-signature"})
@@ -78,9 +99,14 @@ def validate(folder, stem, record):
         if key == "url":
             check_url(text)
         elif key not in {"id", "parent", "born", "died"}:
-            require(not PRIVATE.search(text) and not re.search(
-                r"[<>`{}\\]|(?:https?|ftp|mailto|javascript|data):|www\.|^[-=+]|\]\(", text, re.I),
-                f"{key} — plain public text only / اكتب نصًا علنيًا بلا تنسيق")
+            plain = folded(text)
+            require(not PRIVATE.search(plain) and not MARKUP.search(plain),
+                    f"{key} — plain public text only / اكتب نصًا علنيًا بلا تنسيق")
+            if member and key in EVIDENCE:
+                require(len(text) >= 3 and any(c.isalpha() for c in plain)
+                        and not LONG_NUMBER.search(DATE.sub(" ", plain)),
+                        f"{key} — use at least 3 characters including a letter, without private numbers"
+                        " / اكتب ثلاثة محارف على الأقلّ بينها حرف واترك الأرقام الخاصّة")
     if not member:
         for kind in ("title", "evidence"):
             require(script(record[kind + "_ar"], "ARABIC")
@@ -96,10 +122,6 @@ def validate(folder, stem, record):
     require(script(record["en"], "LATIN") and all(
         c in " .’'ʻʼʿʾ-" or "\u0300" <= c <= "\u036f" or script(c, "LATIN")
         for c in record["en"]), "use Latin letters / اكتب الاسم بالحروف اللاتينية")
-    source = record["source"]
-    require(len(source) >= 3 and any(c.isalpha() for c in source)
-            and not re.search(r"(?:\+?\d[ ./()–—-]*){7}", source),
-            "check the short citation / راجع المرجع المختصر")
     for key in ("born", "died"):
         if key in record:
             require(re.fullmatch("[1-9][0-9]{3}", record[key]) and record[key] <= YEAR,

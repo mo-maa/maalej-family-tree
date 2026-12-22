@@ -87,13 +87,15 @@ function init(){
   const [fragment,params]=location.hash.split('?');
   const route=fragment.replace(/-ar$/,'');
   lang=route==='#ar'||fragment.endsWith('-ar')?'ar':'en';
-  const routes={'#places':'Places','#history':'History','#unfinished':'Unfinished','#gallery':'Artifacts','#restorations':'Artifacts','#people':'People','#abdelkader':'People','#records':'Records','#dna':'DNA','#summary':'Summary','#branch':'Mine','#tree':'Tree'};
+  if(route==='#proof')proofDesk.select(new URLSearchParams(params).get('case'));
+  const routes={'#proof':'Proof','#places':'Places','#history':'History','#unfinished':'Unfinished','#gallery':'Artifacts','#restorations':'Artifacts','#people':'People','#abdelkader':'People','#records':'Records','#dna':'DNA','#summary':'Summary','#branch':'Mine','#tree':'Tree'};
   const clocks={'#2027':'Stories','#births':'Births','#deaths':'Deaths','#stories':'Stories','#timeline':'Stories'};
-  const shelves={'#early-history':'early','#archives':'archives','#sfax-1598':'archives','#habous':'archives','#records':'all','#family-records':'family','#patents':'papers','#hal':'papers','#deeds':'contracts','#marriages':'contracts','#publications':'papers','#books':'reading','#press':'reading'};
+  const shelves={'#archive-search':'index','#early-history':'early','#archives':'archives','#sfax-1598':'archives','#habous':'archives','#records':'all','#family-records':'family','#patents':'papers','#hal':'papers','#deeds':'contracts','#marriages':'contracts','#publications':'papers','#books':'reading','#press':'reading'};
   if(route==='#places')geoActive=geoRow(new URLSearchParams(params).get('country'))?.code||'TN';
   if(shelves[route]){
    routes[route]='Records';
    filterDocs=shelves[route];findDoc=new URLSearchParams(params).get('q')||'';
+   if(filterDocs==='index')documentArchive.fromParams(params);
    recordKind=route==='#sfax-1598'?'sfaxPeriod':route==='#habous'?'habous':route==='#patents'?'patent':route==='#hal'?'hal':route==='#books'?'book':route==='#press'?'press':route==='#marriages'?'marriage':route==='#deeds'?'deed':'';
   }
   if(route==='#roots'||route==='#relationship')return openRoots('',route==='#roots'?'roots':'compare');
@@ -138,7 +140,7 @@ function chrome(){
  let controls=view==='Tree'?(chart!=='Index'&&count?b('menu|depth',icon('layers')+'<span>'+gen+' <span class="long">'+tr('generation'+(gen===1?'':'s'),'أجيال')+'</span></span>'+icon('down',14),'pill','Visible generations'):'')+b('menu|chart',icon(chart==='Index'?'list':chart==='Wheel'?'rotate':'fan')+uiLabel(chart)+icon('down',14),'pill','Tree layout'):'';
  if(view==='Home')controls=b('about',icon('book',16)+tr('About','حول المشروع'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill')+b('menu|download',icon('download',18),'pill circle',tr('Download','تنزيل'));
  else if(view==='Mine')controls=treeActions();
- else if(['Roots','History','Unfinished','Places'].includes(view))controls=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill');
+ else if(['Roots','History','Unfinished','Places','Proof'].includes(view))controls=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill');
  else if(view==='Records'||view==='DNA'||view==='People')controls+=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('menu|download',icon('download',18),'pill circle','Download');
  else if(view==='Summary')controls+=b('menu|download',icon('download')+tr(' Download ',' تنزيل ')+icon('down',14),'pill');
  else if(!(view==='Tree'&&chart==='Index')&&!(view==='Artifacts'&&filter==='Index'))controls+='<div class="pill zoom">'+b('zoom|out',icon('minus'),'','Zoom out')+b('zoom|fit','100%','percent','Reset zoom')+b('zoom|in',icon('add'),'','Zoom in')+'</div>'+b('zoom|fit',icon('fit',19),'pill circle','Fit to screen');
@@ -148,7 +150,7 @@ function setPercent(){let el=$('.percent');if(el)el.textContent=Math.round(100*(
 function render(){
  atlasResize?.disconnect();
  tip.hidden=true;hideMenu();main.className=view.toLowerCase();main.scrollTop=0;main.scrollLeft=0;main.innerHTML='';chrome();
- if(view==='Places')geoView();else if(view==='Roots')rootsView();else if(view==='History')historyView();else if(view==='Unfinished')unfinishedView();else if(view==='Home')archiveHome();else if(view==='People')peopleDirectory();else if(view==='Records')recordLibrary();else if(view==='DNA')dnaView();else if(view==='Mine')personalTree();else if(isGraph())startGraph();else if(view==='Tree')directory();else if(view==='Artifacts')gallery();else if(view==='Timeline')timeline();else summary()
+ if(view==='Proof')proofDesk.render();else if(view==='Places')geoView();else if(view==='Roots')rootsView();else if(view==='History')historyView();else if(view==='Unfinished')unfinishedView();else if(view==='Home')archiveHome();else if(view==='People')peopleDirectory();else if(view==='Records')recordLibrary();else if(view==='DNA')dnaView();else if(view==='Mine')personalTree();else if(isGraph())startGraph();else if(view==='Tree')directory();else if(view==='Artifacts')gallery();else if(view==='Timeline')timeline();else summary()
 }
 function change(v){closePanel();hideModal();closeViewer();scale=1;view=v;render()}
 let menuAnchor;
@@ -220,6 +222,11 @@ function run(op,arg,el){
  case 'figureFilter':chooseField(arg);break;
  case 'showFigure':showFigure(+arg);break;
  case 'facet':chooseRecordKind(arg);break;
+ case 'archive':documentArchive.open(arg);break;
+ case 'archiveEvidence':documentArchive.contribute(arg);break;
+ case 'proofContribute':proofDesk.contribute(arg);break;
+ case 'proof':proofDesk.open(arg);break;
+ case 'proofSource':findDoc=arg;documentArchive.open('query');break;
  case 'selectDocs':setRecords(arg);break;
  case 'authorWorks':setRecords('papers',authorName(get(arg),lang));break;
  case 'guide':saveAttachment('archiveGuide','application/pdf','Sfax-records.pdf');break;
@@ -244,7 +251,7 @@ function run(op,arg,el){
  case 'eulogy':writeEulogy(arg);break;
  case 'order':eventReverse[timeMode]=!eventReverse[timeMode];timeline();break;
  case 'view':if(arg==='Timeline'&&view!=='Timeline')eventQuery='';if(arg==='People'){publicField='all';publicQuery=''}if(arg==='Records'){filterDocs='all';findDoc='';recordKind=''}change(arg);break;
- case 'lang':lang=lang==='ar'?'en':'ar';chrome();if(isGraph())draw();else render();if(selection)profile(selection,tab);if(currentPlace>=0)placeCard(currentPlace);break;
+ case 'lang':lang=lang==='ar'?'en':'ar';if(view==='Proof'&&typeof history!=='undefined'&&location.protocol!=='file:')history.replaceState(null,'',proofDesk.url());chrome();if(isGraph())draw();else render();if(selection)profile(selection,tab);if(currentPlace>=0)placeCard(currentPlace);break;
  case 'menu':popup(arg,el);break;
  case 'zoom':zoom({in:1.35,out:1/1.35,fit:0}[arg]);break;
  case 'depth':depth=+arg;render();break;

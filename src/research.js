@@ -23,10 +23,10 @@ const workOrder={research:0,patent:1,hal:2};
 function sortWorks(a,b){
  return workOrder[workGroup(a)]-workOrder[workGroup(b)]||(b.publication?.year??b.issued)-(a.publication?.year??a.issued)
 }
-const statusLabel=r=>r.section==='contracts'&&r.status==='evidence'&&r.pages&&r.topic==='marriage'?tr('Book reference','ذكر في الكتاب'):tr(...({catalogue:['Catalogue only','فهرس فقط'],bibliography:['Surname match','تطابق اللقب'],lead:['Unconfirmed lead','خيط بحث'],evidence:['Documented','موثّق'],context:['Context','سياق تاريخي']})[r.status]);
+const statusLabel=r=>r.section==='contracts'&&r.status==='evidence'&&r.pages&&r.topic==='marriage'?tr('Book reference','ذكر في الكتاب'):tr(...({catalogue:['Catalogue only','فهرس فقط'],bibliography:['Surname match','تطابق اللقب'],lead:['Unconfirmed lead','خيط بحث'],evidence:['Source cited','مذكور في مصدر'],context:['Context','سياق تاريخي']})[r.status]);
 let filterDocs='all',findDoc='',recordKind='';
 const recordFilters={
- all:[['','All results','كلّ النتائج'],['evidence','Documented','موثّق'],['context','Historical context','سياق تاريخي'],['lead','Open leads','خيوط للبحث'],['catalogue','Catalogues','فهارس'],['bibliography','Surname matches','تطابق اللقب']],
+ all:[['','All results','كلّ النتائج'],['evidence','Source cited','مذكور في مصدر'],['context','Historical context','سياق تاريخي'],['lead','Open leads','خيوط للبحث'],['catalogue','Catalogues','فهارس'],['bibliography','Surname matches','تطابق اللقب']],
  archives:[['','All files','كلّ الملفات'],['sfaxPeriod','Sfax · 1598–1740','صفاقس · 1598–1740'],['habous','Habous','الأحباس']],
  reading:[['','All sources','جميع المصادر'],['book','Books','كتب'],['press','Press coverage','صحافة'],['catalogue','Catalogues','فهارس']],
  contracts:[['','All entries','جميع المداخل'],['deed','Deeds','العقود العقارية'],['marriage','Marriages','الزواج']],
@@ -131,8 +131,9 @@ function collectionGuide(){
  }).join('')+'</nav><p class="collectionHint">'+tr('Some records appear in several collections. Each appears once in the search results below.','ترد بعض الوثائق في أكثر من مجموعة وتظهر مرّة واحدة في نتائج البحث أدناه.')+'</p>'
 }
 function recordLibrary(){
+ if(filterDocs==='index')return documentArchive.render();
  const intro=bookHeading('Sfax · Records','صفاقس · الوثائق',...recordLabels[filterDocs]);
- const f=Object.keys(recordLabels).map(k=>b('selectDocs|'+k,tr(...recordLabels[k]),filterDocs===k?'isActive':'')).join('');
+ const f=Object.keys(recordLabels).map(k=>b('selectDocs|'+k,tr(...recordLabels[k]),filterDocs===k?'isActive':'')).join('')+b('archive|query',tr('Search archive','بحث في الأرشيف'));
  const overview=filterDocs==='all';
  const hint=overview?tr('Search all records by name, year or source','ابحث في الوثائق باسم أو سنة أو مصدر'):filterDocs==='papers'?tr('Search by author, title or year','ابحث باسم المؤلّف أو العنوان أو السنة'):tr('Search by name, date or keyword','ابحث بالاسم أو التاريخ أو الكلمة');
  main.innerHTML='<div class="library recordLibrary'+(overview?' recordHome':'')+'" dir="'+direction()+'">'+intro+
@@ -220,7 +221,9 @@ function renderRecords(){
  const terms=query?query.split(' '):[];
  const candidates=base.evidence.filter(r=>matchLibrary(r)&&matchesRecord(r,terms));
  recordFacets(candidates);
- $('#spot').innerHTML=query?'':spotlight();
+ const access=['all','archives','lead'].includes(filterDocs)?documentArchive.teaser():'';
+ $('#spot').innerHTML='<div class="proofBanner"><span>'+tr('A citation identifies the source. Each family link needs a separate review.','تدلّ الإحالة على المصدر، وتحتاج كلّ صلة عائلية إلى مراجعة مستقلّة.')+'</span>'+proofDesk.btn()+'</div>'+access+(query?'':spotlight());
+ if(access)documentArchive.preview();
  const rows=candidates.filter(r=>matchKind(r,recordKind));
  if(filterDocs==='reading')rows.sort((a,b)=>Number(b.section==='reading')-Number(a.section==='reading')||Number(b.reading==='book')-Number(a.reading==='book'));
  if(filterDocs==='early'||filterDocs==='all'){
@@ -233,7 +236,7 @@ function renderRecords(){
  if(filterDocs==='family')rows.sort((a,b)=>tr(a.title,a.arTitle).localeCompare(tr(b.title,b.arTitle),lang));
  if(filterDocs==='papers')rows.sort(sortWorks);
  if(filterDocs==='all')rows.sort((a,b)=>Number(a.status==='bibliography')-Number(b.status==='bibliography'));
- $('.indexNote').textContent=tr('Results','النتائج')+' · '+fmt(rows.length);
+ $('.indexNote').textContent=(filterDocs==='all'?tr('Library records','وثائق المكتبة'):tr('Results','النتائج'))+' · '+fmt(rows.length);
  $('.evidenceList').innerHTML=rows.map((r,i)=>{
   const linked=r.status==='evidence'?r.ids:[];
   const thumb=r.scan?b('media|x'+r.scan,'<img alt="" src="'+images.x[r.scan]+'">','docImage',tr('Open patent','عرض البراءة')):'';
@@ -250,10 +253,11 @@ function renderRecords(){
   }
   const work=r.publication?'<div class="workTitle" dir="ltr" lang="en">'+esc(r.publication.title)+'</div>':'';
   const heading=filterDocs==='papers'&&!recordKind?'h3':'h2';
-  return label+'<article id="item'+r.index+'" class="evidenceRow '+r.status+'"><div class="fileNum"><small dir="ltr">'+String(r.index+1).padStart(2,'0')+'</small>'+thumb+'</div><div class="fileBody"><div class="fileMeta">'+category+'<strong>'+kind+'</strong><span dir="auto">'+esc(locText(r))+'</span></div><'+heading+' dir="auto">'+esc(tr(r.title,r.arTitle))+'</'+heading+'>'+work+'<p dir="auto">'+esc(tr(r.text,r.ar))+'</p>'+(linked.length?peopleLinks(linked):'')+'<div class="docActions">'+referenceLink(r)+documentAction(r)+'</div></div></article>'
+  return label+'<article id="item'+r.index+'" class="evidenceRow '+r.status+'"><div class="fileNum"><small dir="ltr">'+String(r.index+1).padStart(2,'0')+'</small>'+thumb+'</div><div class="fileBody"><div class="fileMeta">'+category+'<strong>'+kind+'</strong><span dir="auto">'+esc(locText(r))+'</span></div><'+heading+' dir="auto">'+esc(tr(r.title,r.arTitle))+'</'+heading+'>'+work+'<p dir="auto">'+esc(tr(r.text,r.ar))+'</p>'+(linked.length?peopleLinks(linked):'')+'<div class="docActions">'+referenceLink(r)+documentAction(r)+(r.key==='sfax1598'?proofDesk.trail('said'):'')+'</div></div></article>'
  }).join('')||'<p>'+tr('No results. Try another category or a shorter name.','لم نجد نتيجة. جرّب قسمًا آخر أو جزءًا من الاسم.')+'</p>'
 }
 function setRecords(section,query='',kind=''){
+ if((filterDocs==='index'||view==='Proof')&&section==='all'&&typeof history!=='undefined'&&location.protocol!=='file:')history.pushState(null,'','#records'+tr('','-ar'));
  filterDocs=section;findDoc=query;recordKind=kind;change('Records')
 }
 function jumpDocument(i){

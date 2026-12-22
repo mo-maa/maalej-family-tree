@@ -3,8 +3,8 @@ const openQuestions=[
  {key:'father',person:'founder',art:'q71',page:71,records:[2,4],pages:[5,8],
   period:['Sfax · 18th century','صفاقس · القرن الثامن عشر'],
   title:['Where did Ahmed Maalej come from?','من أين جاء جدّنا إحمد المعالج؟'],
-  context:['In 1828, a copyist in the family wrote down three names. He was Mohamed, son of Haj M’hamed, grandson of Ahmed. An 1873 copy of Haj M’hamed’s death record gives us the same father and son. Neither source names Ahmed’s parents or his birthplace.',
-   'سنة 1828 دوّن ناسخ من العائلة اسمه واسم أبيه وجدّه، فكتب محمد بن الحاج امحمد بن إحمد المعالج. وفي نسخة من حجّة وفاة الحاج امحمد استُخرجت سنة 1873 نجد اسم أبيه إحمد مرّة أخرى. ولا يذكر أيّ من المصدرين أبوَي إحمد أو مكان مولده.'],
+  context:['The book’s foreword names the copyist of an 1828 manuscript as Mohamed, son of Haj Mohamed, grandson of Ahmed. We have yet to see that manuscript. An 1873 copy of Haj M’hamed’s death record gives us the same father and son. Neither source names Ahmed’s parents or his birthplace.',
+   'يذكر تقديم الكتاب أن ناسخ مخطوط سنة 1828 هو محمد بن الحاج محمد بن إحمد المعالج. ولم نعاين المخطوط بعد. وفي نسخة من حجّة وفاة الحاج امحمد استُخرجت سنة 1873 نجد اسم أبيه إحمد مرّة أخرى. ولا يذكر أيّ من المصدرين أبوَي إحمد أو مكان مولده.'],
   trail:['Some relatives recall a journey from the Hejaz through El Hamma. Others speak of Yemen. We have yet to find a document that connects Ahmed to either account.',
    'تتوارث بعض الأسر رواية عن القدوم من الحجاز مرورًا بالحامّة، وتروي أخرى أنّ الأصل من اليمن. ما زلنا نبحث عن وثيقة تربط إحمد بإحدى الروايتين.'],
   seek:['Look for an early marriage contract or the deed establishing Haj M’hamed’s endowment. Does it give Ahmed’s father’s name or a place of origin? Maalej and Mualij are both spellings of المعالج.',
@@ -227,7 +227,7 @@ async function ufLoadPacket(event){
 function ufReview(item){
  if(base.publicEdition)return;
  ufModal(tr('Review','مراجعة')+' · '+familyRequestName(item.kind),
-  '<p>'+tr('Verify the source and identity privately. Approval applies only to the private archive. No decision here publishes or changes the website.','تحقّق من المصدر والهويّة بصفة خاصّة. تخصّ الموافقة الأرشيف الخاص فقط. لا يؤدّي أيّ قرار هنا إلى النشر أو تعديل الموقع.')+'</p>'+
+  '<p>'+tr('Verify the source and identity privately. Approval accepts the source into the private archive. Each relationship still needs a separate evidence review. No decision here publishes or changes the website.','تحقّق من المصدر والهويّة بصفة خاصّة. تخصّ الموافقة حفظ المصدر في الأرشيف الخاصّ. وتخضع كلّ صلة نسب لمراجعة مستقلّة. لا يؤدّي أيّ قرار هنا إلى النشر أو تعديل الموقع.')+'</p>'+
   ufReviewDetails(item)+'<label>'+tr('Review note (optional)','ملاحظة المراجعة (اختياري)')+'<textarea id="ufReviewNote" dir="auto" maxlength="1200"></textarea></label>'+
   '<label class="ufTick"><input type="checkbox" id="ufChecked"><span>'+tr('I checked the identity, source and permission for private use.','تحقّقت من الهويّة والمصدر وإذن الاستعمال الخاصّ.')+'</span></label>'+
   '<div class="ufActions"><button type="button" class="soft" id="ufDecline">'+tr('Decline','رفض')+'</button><button type="button" class="solid" id="ufAccept" disabled>'+tr('Approve for private use','قبول للاستعمال الخاصّ')+'</button></div>');

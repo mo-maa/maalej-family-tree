@@ -7,8 +7,9 @@
 #proposal h3{margin-top:20px}
 #proposal p{margin:8px 0 15px;line-height:1.6}
 #proposal label{color:var(--charcoal);min-width:0}
-#proposal input{font-size:16px;font-weight:400;color:var(--ink);border:1px solid var(--stone);background:var(--paper)}
-#proposal input:focus-visible{outline-color:var(--bronze)}
+#proposal textarea{display:block;width:100%;resize:vertical;line-height:1.5;padding:10px;border-radius:9px;margin-top:6px}
+#proposal :is(input,textarea){font-size:16px;font-weight:400;color:var(--ink);border:1px solid var(--stone);background:var(--paper)}
+#proposal :is(input,textarea):focus-visible{outline-color:var(--bronze)}
 .proposalStage{display:flex;align-items:center;gap:7px;margin:18px 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--bronze);font-weight:600}
 #proposalCount,.proposalPath,.proposalRef{font-size:12px;color:var(--subtle);line-height:1.5}
 #proposalCount{margin:13px 0 5px}

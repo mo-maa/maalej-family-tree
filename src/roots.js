@@ -123,7 +123,7 @@ function rootsSingle(p){
  '<div><small>'+tr('Branch','الفرع')+'</small><strong>'+(p.relatedTo?tr('Unrecorded','غير مسجّل'):rootsName(branch))+'</strong></div></div>'+
  '<div class="rfActions">'+(p.relatedTo?'':b('focus|'+branch.id,icon('fan')+tr('Open this branch','عرض الفرع'),'soft'))+
  rootsControl('compare',icon('branch')+tr('Compare with a relative','مقارنة مع قريب'),'solid')+'</div>'+
- '<div class="rfChain">'+line.map((r,i)=>rootsNode(r,tr('Generation ','الجيل ')+(i+1))).join('')+'</div>'+
+ proofDesk.chain([line])+'<div class="rfChain">'+line.map((r,i)=>rootsNode(r,tr('Generation ','الجيل ')+(i+1))).join('')+'</div>'+
  (secondary.length?'<div class="rfRelated"><h3>'+tr('Other recorded links','صلات أخرى موثّقة')+'</h3>'+secondary.join('')+'</div>':'')
 }
 function rootsComparison(p,q){
@@ -132,12 +132,12 @@ function rootsComparison(p,q){
  const {shared,left,right,route,married}=result;
  const marriage=tr('Recorded spouses','زوجان');
  if(!shared){
-  let title=married?marriage:route?tr('A documented connection','صلة موثّقة'):tr('No link recorded yet','لم تتّضح الصلة بعد');
+  let title=married?marriage:route?tr('A recorded connection','صلة مسجّلة'):tr('No link recorded yet','لم تتّضح الصلة بعد');
   const explanation=route?tr('The records connect these people without identifying a common ancestor. Each label shows how the next person is related to the previous one.','تربط السجلّات بين الشخصين من دون أن تذكر جدًّا مشتركًا. تبيّن كلّ تسمية صلة الشخص بمن يسبقه.'):
    tr('These lines begin with different people. A link may still be found in another record.','يبدأ كلّ فرع باسم مختلف، وقد تكشف وثيقة أخرى صلة بين الفرعين.');
   const paths=route?'<div class="rfChain">'+route.map(({node,kind})=>rootsNode(node,kind?tr(...({parent:['Parent','أحد الوالدين'],child:['Child','أحد الأبناء'],partner:['Spouse','الزوج أو الزوجة']})[kind]):'')).join('')+'</div>':
    '<div class="rfPair">'+[p,q].map(a=>'<div class="rfChain">'+rootsChartLine(a).map((r,i)=>rootsNode(r,!i?tr('Earliest name','أقدم اسم'):'' )).join('')+'</div>').join('')+'</div>';
-  return '<div class="rfLead"><h2>'+title+'</h2><p>'+explanation+'</p></div>'+paths
+  return '<div class="rfLead"><h2>'+title+'</h2><p>'+explanation+'</p></div>'+(route?proofDesk.chain([route.map(x=>x.node)]):'')+paths
  }
  const x=left.length-1,y=right.length-1,both=x&&y;
  const label=rootsKin(x,y);
@@ -146,7 +146,7 @@ function rootsComparison(p,q){
    rootsName(shared)+tr(' is the ancestor of ',' من أسلاف ')+rootsName(x?p:q)+'.';
  const fork=both?'<div class="rfPair rfFork">'+[left,right].map(line=>'<div><div class="rfLength">'+rootsName(line.at(-1))+' · '+distance(line.length-1)+'</div><div class="rfChain">'+line.slice(1).map(r=>rootsNode(r)).join('')+'</div></div>').join('')+'</div>':
   '<div class="rfChain">'+(x?left:right).slice(1).map(r=>rootsNode(r)).join('')+'</div>';
- return '<div class="rfLead"><h2>'+(married?marriage+' · ':'')+label+'</h2><p>'+summary+'</p></div>'+
+ return '<div class="rfLead"><h2>'+(married?marriage+' · ':'')+label+'</h2><p>'+summary+'</p></div>'+proofDesk.chain([left,right])+
   '<div class="rfShared">'+rootsNode(shared,both?tr('Nearest recorded common ancestor','أقرب جدّ مشترك مسجّل'):tr('Direct ancestor','أصل النسب'))+'</div>'+fork
 }
 function rootsExample(){

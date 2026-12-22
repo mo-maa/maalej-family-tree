@@ -4,6 +4,8 @@
 
 **Anyone can contribute to the tree or the archive.** This open-source project grew out of Professor Mohamed Maalej’s family history, published in Sfax. Mohammed Nabil Mohammed Maalej initiated the digital edition, bringing the charts in the 2018 second edition together with family accounts, deeds, newspapers and other public sources. On page 77, the author asks future generations to carry this work forward.
 
+Read [Evidence & proof](https://maalejfamily.themaalej.chatgpt.site/#proof) for six examples and the [review policy](EVIDENCE.md) for how decisions are made.
+
 ### Make a contribution
 
 - [Propose a historical member](members/README.md) when a public source identifies the deceased adult and their parent.
@@ -19,7 +21,11 @@ Use Python 3.10+ and Node 18+. The viewer uses native browser APIs. Run these co
 
 ```sh
 python3 tools/validate_contributions.py
+python3 -m unittest discover -s tests
+node tests/check-proposal.cjs
+node tests/check-ged-proof.cjs
 python3 tools/build.py
+node tests/check-archive.cjs dist/index.html
 node tests/check-places.cjs
 python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
@@ -39,6 +45,8 @@ The [MIT license](LICENSE) covers the software and its documentation. It grants 
 ---
 
 ## بالعربية
+
+تصفّح [الأدلّة وإثبات النسب](https://maalejfamily.themaalej.chatgpt.site/#proof-ar) للاطّلاع على ستّ مسائل، وراجع [منهج المراجعة](EVIDENCE.md#العربية).
 
 **المشروع مفتوح المصدر، والمساهمة في الشجرة والأرشيف متاحة للجميع.** أعدّ الأستاذ محمد المعالج كتاب شجرة العائلة بصفاقس. وبادر محمد نبيل محمد المعالج إلى رقمنة مشجّرات الطبعة الثانية لسنة 2018 وجمعها مع روايات العائلة والعقود والصحف ومصادر أخرى، تلبية لدعوة المؤلف إلى الأجيال القادمة في الصفحة 77.
 
