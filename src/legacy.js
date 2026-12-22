@@ -50,7 +50,7 @@ function summary(){
  }).join('');
  const cover=b('page|1','<img alt="'+tr('Open the 2018 book','فتح كتاب 2018')+'" src="'+images.t[1]+'">','summaryCover');
  main.innerHTML='<div class="familySummary" dir="'+direction()+'">'+
-  '<div class="overline">'+oliveSprig()+tr('Sfax &nbsp; · &nbsp; Maalej family','صفاقس &nbsp; · &nbsp; آل المعالج')+oliveSprig()+'</div>'+
+  '<div class="overline">'+oliveSprig()+tr('Sfax &nbsp; · &nbsp; Maalej family','صفاقس &nbsp; · &nbsp; آل معالج')+oliveSprig()+'</div>'+
   '<h1>'+tr('The family in numbers','العائلة بالأرقام')+'</h1>'+
   '<div class="byNumbers">'+totals.map(([v,label])=>'<div><strong dir="ltr">'+fmt(v)+'</strong><span>'+label+'</span></div>').join('')+'</div>'+
   '<div class="summaryPanels"><section class="generationPanel">'+
@@ -79,7 +79,7 @@ function summary(){
    coverageSummary()+'</p></div><div class="futureActions">'+proofDesk.btn('',tr('Read the assessments','اقرأ المراجعات'))+
    b('contribute',icon('add',15)+tr('Contribute a source','قدّم مصدرًا'),'link')+'</div></section>'+
   '<div class="summaryLinks">'+b('about',icon('info',15)+tr('About this edition','حول هذه النسخة'),'link')+
-   b('view|People',icon('book',16)+tr('Notable Maalejs','أعلام المعالج'),'link')+moreProfiles()+'</div></div>';
+   b('view|People',icon('book',16)+tr('Notable Maalejs','أعلام بلقب معالج'),'link')+moreProfiles()+'</div></div>';
  const lineSelect=$('#generationLine');
  function drawGenerations(){
   const root=get(lineSelect.value);

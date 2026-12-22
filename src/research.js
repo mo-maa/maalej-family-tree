@@ -17,7 +17,7 @@ const workKinds={
  article:['Journal article','مقال علمي'],conference:['Conference paper','ورقة مؤتمر'],
  chapter:['Book chapter','فصل في كتاب'],patent:['Patent','براءة اختراع']
 };
-const authorName=(p,l)=>l==='ar'?p.ar+' المعالج':p.en+' Maalej';
+const authorName=(p,l)=>l==='ar'?p.ar+' معالج':p.en+' Maalej';
 const workGroup=r=>r.status==='bibliography'?'hal':r.publication.kind==='patent'?'patent':'research';
 const workOrder={research:0,patent:1,hal:2};
 function sortWorks(a,b){
@@ -161,7 +161,7 @@ function sfaxPanel(){
  return '<article class="sourceIntro sfaxPanel"><h2>'+tr('Sfax between 1598 and 1740','صفاقس بين 1598 و1740')+'</h2>'+
  '<p><strong>'+tr('No family connection has been established between Saïd and Ahmed.','لم تثبت بعد صلة نسب بين سعيد وإحمد.')+'</strong> '+
  tr('Of 318 entries in Tunisia’s National Archives catalogue with a start date in this period, 18 refer to Sfax. None names a Maalej in the description. The catalogue offers no scans of these files.',
- 'وجدنا في فهرس الأرشيف الوطني التونسي 318 تسجيلة تبدأ تواريخها في هذه الفترة، منها 18 تذكر صفاقس. لم نجد لقب المعالج في أوصافها، ولا يتيح الفهرس صورًا لهذه الوثائق.')+'</p>'+
+ 'وجدنا في فهرس الأرشيف الوطني التونسي 318 تسجيلة تبدأ تواريخها في هذه الفترة، منها 18 تذكر صفاقس. لم نجد لقب معالج في أوصافها، ولا يتيح الفهرس صورًا لهذه الوثائق.')+'</p>'+
  '<p>'+tr('The first three files contain five deeds from 1706 to 1730. Look for names in the property boundaries, witness lists and notes on the back. The other files may extend past 1740. Dates and item counts describe each whole file.',
  'تضمّ الملفّات الثلاثة الأولى خمسة رسوم من 1706 إلى 1730. يُبحث عن الأسماء في حدود الأملاك وقائمات الشهود وما كُتب على ظهر كلّ رسم. وقد تتجاوز بقيّة الملفّات سنة 1740. تخصّ التواريخ والأعداد كامل الملفّ.')+'</p>'+
  '<div class="docActions">'+sfaxReport()+dnaSource(researchFile('Sfax-1598-1740.csv'),tr('File index · CSV','فهرس الملفّات · CSV'))+
@@ -170,13 +170,13 @@ function sfaxPanel(){
  dnaSource(catalogue,tr('National Archives','الأرشيف الوطني'))+'</div></article>'
 }
 function spotlight(){
- if(filterDocs==='all')return '<div class="recordsFinding"><p>'+tr('A legal opinion from 1598 names Saïd Maalej of Sfax. No record yet connects him to Ahmed, father of Haj M’hamed.','ذُكر سعيد المعالج في نصّ عن صفاقس سنة 1598. ولم تثبت بعد صلة نسب بينه وبين إحمد والد الحاج امحمد.')+'</p><div class="discoveryLinks">'+
+ if(filterDocs==='all')return '<div class="recordsFinding"><p>'+tr('A legal opinion from 1598 names Saïd Maalej of Sfax. No record yet connects him to Ahmed, father of Haj M’hamed.','ذُكر سعيد معالج في نصّ عن صفاقس سنة 1598. ولم تثبت بعد صلة نسب بينه وبين إحمد والد الحاج امحمد.')+'</p><div class="discoveryLinks">'+
   b('recordPage|'+base.evidence.find(r=>r.key==='sfax1598').index,icon('book',16)+tr('Saïd of Sfax · 1598','سعيد من صفاقس · 1598'),'link')+
   sfaxLink()+b('habous',icon('list',16)+tr('Sfax habous records','وثائق أحباس صفاقس'),'link')+'</div></div>'+collectionGuide();
  if(filterDocs==='reading'){
-  if(recordKind==='press')return '<article class="sourceIntro"><h2>'+tr('A publisher at the book fair','ناشر في معرض الكتاب')+'</h2><p>'+tr('In 2017, Mohamed Salah Maalej called for days set aside for publishing professionals. A year later, his name appeared on the programme as moderator of a day for Tunisian publishers. Follow the two articles to see how his role developed.','في سنة 2017 دعا محمد صالح المعالج إلى تخصيص أيّام لمهنيّي النشر. وبعد سنة ورد اسمه في البرنامج منشّطًا ليوم الناشرين التونسيين. تتبّعوا دوره من خلال المقالين.')+'</p>'+peopleLinks(['a111'])+'</article>';
+  if(recordKind==='press')return '<article class="sourceIntro"><h2>'+tr('A publisher at the book fair','ناشر في معرض الكتاب')+'</h2><p>'+tr('In 2017, Mohamed Salah Maalej called for days set aside for publishing professionals. A year later, his name appeared on the programme as moderator of a day for Tunisian publishers. Follow the two articles to see how his role developed.','في سنة 2017 دعا محمد صالح معالج إلى تخصيص أيّام لمهنيّي النشر. وبعد سنة ورد اسمه في البرنامج منشّطًا ليوم الناشرين التونسيين. تتبّعوا دوره من خلال المقالين.')+'</p>'+peopleLinks(['a111'])+'</article>';
   if(recordKind==='catalogue')return '<article class="sourceIntro"><h2>'+tr('Books to consult in a library','كتب للمراجعة في المكتبة')+'</h2><p>'+tr('These titles concern Sfax families. Their catalogue entries give no view of the pages. A photograph of the index or a page naming the family would help establish what each book says.','تتناول هذه المؤلّفات عائلات صفاقس، ولا تعرض الفهارس صفحاتها. تفيد صورة من الكشّاف أو لصفحة تذكر العائلة في توثيق ما ورد فيها.')+'</p></article>';
-  return '<article class="sourceIntro"><h2>'+tr('Forty Maalej households in 1885','أربعون أسرة من عائلة المعالج سنة 1885')+'</h2><p>'+tr('A Tunisian almanac lists Ahmed Maalej among the town sheikhs of Sfax in 1878–79. A second source names Sheikh Ahmed Maalej at the head of 40 households in 1885. Neither entry gives his father’s name. Compare both with the family account on page 9.','يذكر تقويم تونسي لسنة 1296هـ أحمد المعالج ضمن مشايخ بلد صفاقس. وفي جدول عن سنة 1885 يرِد الشيخ أحمد المعالج على رأس أربعين أسرة. لم يذكر المصدران اسم أبيه. قارنوا ذلك بما جاء في الصفحة 9 من كتاب العائلة.')+'</p><div class="docActions">'+pageLink(9)+dnaSource(base.evidence.find(r=>r.url?.includes("AAlexandrina-036191/page/n169/")).url,tr('Read table 37','اقرأ الجدول 37'))+'</div></article>'
+  return '<article class="sourceIntro"><h2>'+tr('Forty Maalej households in 1885','أربعون أسرة من عائلة معالج سنة 1885')+'</h2><p>'+tr('A Tunisian almanac lists Ahmed Maalej among the town sheikhs of Sfax in 1878–79. A second source names Sheikh Ahmed Maalej at the head of 40 households in 1885. Neither entry gives his father’s name. Compare both with the family account on page 9.','يذكر تقويم تونسي لسنة 1296هـ أحمد معالج ضمن مشايخ بلد صفاقس. وفي جدول عن سنة 1885 يرِد الشيخ أحمد معالج على رأس أربعين أسرة. لم يذكر المصدران اسم أبيه. قارنوا ذلك بما جاء في الصفحة 9 من كتاب العائلة.')+'</p><div class="docActions">'+pageLink(9)+dnaSource(base.evidence.find(r=>r.url?.includes("AAlexandrina-036191/page/n169/")).url,tr('Read table 37','اقرأ الجدول 37'))+'</div></article>'
  }
  if(filterDocs==='contracts'){
   const count=base.evidence.filter(r=>r.pages&&r.topic==='marriage'&&r.section==='contracts').length;
@@ -185,16 +185,16 @@ function spotlight(){
    '<div><small>'+tr('Sfax · 4 March 1952','صفاقس · 4 مارس 1952')+'</small><h2>'+tr('Two branches sign a deed','فرعان يجتمعان في عقد بيع')+'</h2><p>'+tr('Hédi ben Salem sold a farm to Mohamed ben Ibrahim. The scribe named each man’s father and grandfather, giving us a way to find both families in the book.','باع الهادي بن سالم ضيعة لمحمد بن إبراهيم. ودوّن الكاتب اسم والد كلّ منهما وجدّه، ممّا يساعد على تتبّع الفرعين في الكتاب.')+'</p><div class="docActions">'+pageLink(73)+b('scans',icon('list')+tr('Browse 100 Sfax scans','تصفّح 100 وثيقة مصوّرة من صفاقس'),'soft')+'</div></div></article>'
  }
  if(filterDocs==='papers'&&halCountries.some(([key])=>key===recordKind)){
-  return '<p class="libraryHint">'+tr('These works share the Maalej surname. A family connection is unconfirmed. The country filters use the institutions of all coauthors.','تحمل هذه الأعمال لقب المعالج ولم تتأكّد صلة أصحابها بالعائلة. يشمل التصنيف الجغرافي مؤسّسات جميع المؤلّفين المشاركين.')+'</p>'
+  return '<p class="libraryHint">'+tr('These works share the Maalej surname. A family connection is unconfirmed. The country filters use the institutions of all coauthors.','تحمل هذه الأعمال لقب معالج ولم تتأكّد صلة أصحابها بالعائلة. يشمل التصنيف الجغرافي مؤسّسات جميع المؤلّفين المشاركين.')+'</p>'
  }
  if(filterDocs==='early')return '<article class="highDoc">'+b('page|71','<img src="'+images.x.q71+'" alt="'+tr('Copy of Haj M’hamed’s death record','نسخة من وفاة الحاج امحمد')+'"><span>'+icon('expand',15)+tr('Page 71','صفحة 71')+'</span>','manuscript')+
- '<div><small>'+tr('A branch in the Sfax family book','فرع من عائلة المعالج بصفاقس')+'</small><h2>'+tr('Who was Ahmed’s father?','من هو والد إحمد؟')+'</h2><p>'+tr('An 1873 copy of a death record names Haj M’hamed as the son of Ahmed Maalej. Ahmed is the earliest named ancestor in this branch. The book gives two estimates for Ahmed’s birth, 1730 and about 1740.','تسمّي نسخة وفاة نُقلت سنة 1873 الحاج امحمد بن إحمد المعالج. وإحمد هو أقدم جدّ معروف بالاسم في هذا الفرع. يورد الكتاب تقديرين لسنة ولادته، 1730 ونحو 1740.')+'</p><p>'+tr('<strong>No record yet connects Saïd of Sfax in 1598 to Ahmed.</strong> The Sfax catalogue points to five deeds from 1706–1730. A division of Ahmed’s estate or an earlier deed for the orchard could identify his father.','<strong>لم تثبت بعد صلة نسب بين سعيد المعالج المذكور سنة 1598 وإحمد.</strong> وجدنا في الفهرس خمسة رسوم بين 1706 و1730. وقد يذكر رسم قسمة تركة إحمد أو حجّة أقدم للجنان اسم والده.')+'</p><div class="docActions">'+sfaxLink()+sfaxReport()+b('focus|founder',icon('branch')+tr('Ahmed’s descendants','ذرّية إحمد'),'soft')+'</div></div></article>';
+ '<div><small>'+tr('A branch in the Sfax family book','فرع من عائلة معالج بصفاقس')+'</small><h2>'+tr('Who was Ahmed’s father?','من هو والد إحمد؟')+'</h2><p>'+tr('An 1873 copy of a death record names Haj M’hamed as the son of Ahmed Maalej. Ahmed is the earliest named ancestor in this branch. The book gives two estimates for Ahmed’s birth, 1730 and about 1740.','تسمّي نسخة وفاة نُقلت سنة 1873 الحاج امحمد بن إحمد معالج. وإحمد هو أقدم جدّ معروف بالاسم في هذا الفرع. يورد الكتاب تقديرين لسنة ولادته، 1730 ونحو 1740.')+'</p><p>'+tr('<strong>No record yet connects Saïd of Sfax in 1598 to Ahmed.</strong> The Sfax catalogue points to five deeds from 1706–1730. A division of Ahmed’s estate or an earlier deed for the orchard could identify his father.','<strong>لم تثبت بعد صلة نسب بين سعيد معالج المذكور سنة 1598 وإحمد.</strong> وجدنا في الفهرس خمسة رسوم بين 1706 و1730. وقد يذكر رسم قسمة تركة إحمد أو حجّة أقدم للجنان اسم والده.')+'</p><div class="docActions">'+sfaxLink()+sfaxReport()+b('focus|founder',icon('branch')+tr('Ahmed’s descendants','ذرّية إحمد'),'soft')+'</div></div></article>';
  if(filterDocs==='archives'&&recordKind==='sfaxPeriod')return sfaxPanel();
  if(filterDocs==='archives'&&recordKind==='habous'){
   const site=researchFile('');
   return '<article class="sourceIntro"><h2>'+tr('The search for the family orchard','البحث عن جنان العائلة')+'</h2><p>'+
    tr('The family copy points to an orchard, possibly on Téniour road. We checked 118 Sfax applications published on 6 May 1958. None identifies the Maalej endowment. The commission’s files may still contain the older deed showing how Haj M’hamed acquired the land.',
-   'تشير وثيقة العائلة إلى جنان قد يكون على ثنيّة تنيور. راجعنا 118 مطلبًا لولاية صفاقس نُشرت في 6 ماي 1958 ولم نجد بينها ما يثبت صلته بحبس المعالج. وقد تحفظ ملفّات اللجنة رسمًا أقدم يبيّن كيف انتقل الملك إلى الحاج امحمد.')+
+   'تشير وثيقة العائلة إلى جنان قد يكون على ثنيّة تنيور. راجعنا 118 مطلبًا لولاية صفاقس نُشرت في 6 ماي 1958 ولم نجد بينها ما يثبت صلته بحبس معالج. وقد تحفظ ملفّات اللجنة رسمًا أقدم يبيّن كيف انتقل الملك إلى الحاج امحمد.')+
    '</p><div class="docActions">'+pageLink(71)+dnaSource(site+'habous.html'+tr('','#ar'),tr('Search 118 notices and 50 archive leads','ابحث في 118 إعلانًا و50 إحالة أرشيفية'))+
    dnaSource(site+'Maalej-Sfax-habous.pdf',tr('Orchard report & Arabic request · PDF','تقرير الجنان ومطلب البحث · PDF'))+sfaxLink()+'</div></article>'
  }
@@ -244,12 +244,12 @@ function renderRecords(){
   const category=filterDocs==='all'?'<span class="fileSection">'+tr(...recordLabels[r.section])+'</span>':'';
   let label='';
   if(filterDocs==='all'&&r.status==='bibliography'&&(!i||rows[i-1].status!=='bibliography')){
-   label='<h2 class="collectionTitle">'+tr('HAL catalogue','فهرس HAL')+'</h2><p class="libraryHint">'+tr('The authors share the Maalej surname. Their connection to the family is unconfirmed.','يحمل المؤلّفون لقب المعالج، ولم تثبت صلتهم بالعائلة.')+'</p>'
+   label='<h2 class="collectionTitle">'+tr('HAL catalogue','فهرس HAL')+'</h2><p class="libraryHint">'+tr('The authors share the Maalej surname. Their connection to the family is unconfirmed.','يحمل المؤلّفون لقب معالج، ولم تثبت صلتهم بالعائلة.')+'</p>'
   }
   if(filterDocs==='papers'&&!recordKind&&(!i||workGroup(rows[i-1])!==workGroup(r))){
    const group=workGroup(r),[,en,ar]=recordFilters.papers.find(([key])=>key===group);
    label='<h2 class="collectionTitle">'+tr(en,ar)+'</h2>';
-   if(group==='hal')label+='<p class="libraryHint">'+tr('These authors share a surname with the family. Their place in the tree is unconfirmed.','يتشارك هؤلاء المؤلّفون لقب المعالج مع العائلة، ولم تتأكّد صلتهم بالشجرة.')+'</p>'
+   if(group==='hal')label+='<p class="libraryHint">'+tr('These authors share a surname with the family. Their place in the tree is unconfirmed.','يتشارك هؤلاء المؤلّفون لقب معالج مع العائلة، ولم تتأكّد صلتهم بالشجرة.')+'</p>'
   }
   const work=r.publication?'<div class="workTitle" dir="ltr" lang="en">'+esc(r.publication.title)+'</div>':'';
   const heading=filterDocs==='papers'&&!recordKind?'h3':'h2';

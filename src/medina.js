@@ -12,7 +12,7 @@ function medinaFinding(inArchive=false){
  const links=inArchive?medinaLink()+proofDesk.trail('medina'):medinaLink()+documentArchive.btn('medina','Key records','الوثائق الأساسية')+
   documentArchive.btn('passage','Passenger lists','قوائم الركّاب')+documentArchive.btn('residence','Residence & estates','الإقامة والتركات');
  return '<section class="medinaFinding"><div class="medinaKicker">'+tr('Sakiet Ezzit · 1932','ساقية الزيت · 1932')+
-  '<span>'+tr('Journey unconfirmed','الرحلة بانتظار التوثيق')+'</span></div><h2>'+tr('The search for Haj Mohamed ben Ahmed','البحث عن الحاج محمد بن أحمد المعالج')+'</h2><p>'+
+  '<span>'+tr('Journey unconfirmed','الرحلة بانتظار التوثيق')+'</span></div><h2>'+tr('The search for Haj Mohamed ben Ahmed','البحث عن الحاج محمد بن أحمد معالج')+'</h2><p>'+
   tr('The family says the sheikh left for Medina. His son was Haj Mohamed <b>ben Mohamed</b>. We have found no independent confirmation that either man reached Medina.',
   'تروي العائلة أنّ الشيخ رحل إلى المدينة. أمّا ابنه فهو الحاج محمد <b>بن محمد</b>. لم نعثر بعد على وثيقة مستقلّة تثبت وصول أيّ منهما إلى المدينة.')+
   '</p>'+(inArchive?'':'<div class="medinaMilestones">'+[
@@ -40,7 +40,7 @@ function medinaView(){
   '<div class="essayHeader"><div class="eraLabel">'+tr('Sakiet Ezzit · 1932','ساقية الزيت · 1932')+'</div>'+
   '<h1>'+tr('Haj Mohamed’s journey to Medina','رحلة الحاج محمد إلى المدينة المنوّرة')+'</h1>'+
   '<p>'+tr('In 1932, the family remembers, Haj Mohamed ben Ahmed Maalej left Sakiet Ezzit for Medina. We know who took his place in Tunisia. Can a ship’s register or a list kept by a judge tell us what became of him?',
-  'تروي العائلة أنّ الحاج محمد بن أحمد المعالج غادر ساقية الزيت سنة 1932 قاصدًا المدينة المنوّرة. نعرف من خلفه في تونس. فهل نجد في دفتر ركّاب أو كشفٍ أقرّه قاضي المدينة ما يدلّنا على مصيره؟')+'</p></div>'+
+  'تروي العائلة أنّ الحاج محمد بن أحمد معالج غادر ساقية الزيت سنة 1932 قاصدًا المدينة المنوّرة. نعرف من خلفه في تونس. فهل نجد في دفتر ركّاب أو كشفٍ أقرّه قاضي المدينة ما يدلّنا على مصيره؟')+'</p></div>'+
   '<div class="essayBody storyText"><blockquote lang="ar" dir="rtl">«وبعد أن هاجر إلى المدينة المنوّرة سنة 1932، تولّى المشيخة صهره وابن أخته المرحوم الشيخ علي المعالج بساقية الزيت»</blockquote>'+
   (lang==='en'?'<p class="translation">“After he emigrated to Medina in 1932, his son-in-law and sister’s son, the late Sheikh Ali Maalej, took over the office in Sakiet Ezzit.”</p>':'')+
   '<div class="essayCredit">'+tr('Mohamed Maalej, <cite>The Maalej Family Tree</cite>, second edition, Sfax, 2018','محمد المعالج، <cite>شجرة عائلة المعالج</cite>، الطبعة الثانية، صفاقس، 2018')+' · '+pageLink(9)+'</div>'+
@@ -52,17 +52,17 @@ function medinaView(){
   sub('Two men called Haj Mohamed','الأب والابن يحملان الاسم نفسه')+
   '<div class="medinaKin">'+
    '<div><strong>'+tr('Father · the reported traveller','الأب · المسافر في رواية العائلة')+'</strong>'+
-   person('b10','Haj Mohamed ben Ahmed Maalej','الحاج محمد بن أحمد المعالج')+
+   person('b10','Haj Mohamed ben Ahmed Maalej','الحاج محمد بن أحمد معالج')+
    '<span>'+tr('Son of Sheikh Ahmed and grandson of M’hamed the merchant. He held local office in Sakiet Ezzit.','ابن الشيخ إحمد وحفيد التاجر امحمد. تولّى المشيخة في ساقية الزيت.')+'</span></div>'+
    '<div><strong>'+tr('Son · no travel established','الابن · لم يثبت سفره')+'</strong>'+
-   person('b594','Haj Mohamed ben Mohamed Maalej','الحاج محمد بن محمد المعالج')+
+   person('b594','Haj Mohamed ben Mohamed Maalej','الحاج محمد بن محمد معالج')+
    '<span>'+tr('Grandson of Sheikh Ahmed. His own children include Jamel Eddine, Ahmed and Abdessalem.','حفيد الشيخ إحمد. من أبنائه جمال الدين وأحمد وعبد السلام.')+'</span></div></div>'+
-  para('On the chart, both men carry the title <i>Haj</i>. The name immediately after <i>ben</i> separates them. For the elder, look for <span lang="ar" dir="rtl">محمد بن أحمد بن امحمد المعالج</span>. For his son, look for <span lang="ar" dir="rtl">محمد بن محمد بن أحمد المعالج</span>. Even the full name needs a second clue, such as the town or a relative.',
-  'ورد لقب «الحاج» مع الاسمين في المشجّرة. ويفصل بين الرجلين اسم الأب بعد «بن». نبحث عن محمد بن أحمد بن امحمد المعالج للأب، ومحمد بن محمد بن أحمد المعالج للابن، مع مراعاة صيغتَي «إحمد» و«امحمد». وحتى مع تطابق النسب نحتاج إلى قرينة أخرى، كاسم البلدة أو أحد الأقارب.')+
+  para('On the chart, both men carry the title <i>Haj</i>. The name immediately after <i>ben</i> separates them. For the elder, look for <span lang="ar" dir="rtl">محمد بن أحمد بن امحمد معالج</span>. For his son, look for <span lang="ar" dir="rtl">محمد بن محمد بن أحمد معالج</span>. Even the full name needs a second clue, such as the town or a relative.',
+  'ورد لقب «الحاج» مع الاسمين في المشجّرة. ويفصل بين الرجلين اسم الأب بعد «بن». نبحث عن محمد بن أحمد بن امحمد معالج للأب، ومحمد بن محمد بن أحمد معالج للابن، مع مراعاة صيغتَي «إحمد» و«امحمد». وحتى مع تطابق النسب نحتاج إلى قرينة أخرى، كاسم البلدة أو أحد الأقارب.')+
   para('The elder also had four daughters, Habiba, Khadija, Fattouma and '+aycha+'. A power of attorney signed by the younger Mohamed on his father’s behalf could put both men on one page. Who signed, and for whom, would matter as much as the names.',
   'وللأب أربع بنات هنّ حبيبة وخديجة وفطومة و'+aycha+'. وقد يجتمع الاسمان في رسم وكالة إذا ناب الابن عن أبيه. عندئذٍ يهمّنا أن نعرف من أمضى وعمّن ناب بقدر ما يهمّنا ضبط الاسمين.')+
   cites(pp(12,31,34),b('focus|b10',icon('branch',15)+tr('The elder’s branch','ذرّية الأب'),'link'))+
-  photo('b6','Portrait of Sheikh Ali ben Haj Ali Maalej','صورة الشيخ علي بن الحاج علي المعالج','media|xb6',
+  photo('b6','Portrait of Sheikh Ali ben Haj Ali Maalej','صورة الشيخ علي بن الحاج علي معالج','media|xb6',
     tr('Sheikh Ali, Haj Mohamed’s nephew and successor.','الشيخ علي، ابن أخت الحاج محمد وخليفته.')+' '+pageLink(36))+
   para('The family explains the double relationship in the opening sentence. '+ali+' was the son of Haj Mohamed’s sister. He also married his cousin Aïchoucha. The notes on Ali’s chart pair his brothers Ahmed and Habib with her sisters Habiba and Fattouma. Three sisters married three brothers. A marriage contract in any one of these households could preserve the father’s full name or record who acted for him in his absence.',
   'ويفسّر الرسم القرابة المزدوجة الواردة في بداية الرواية. كان '+ali+' ابن أخت الحاج محمد، وتزوّج عيشوشة بنت خاله. وتذكر ملاحظات الرسم أنّ أخويه أحمد والحبيب تزوّجا أختيها حبيبة وفطومة على الترتيب. ثلاث أخوات تزوّجن ثلاثة إخوة. وقد يحفظ عقد زواج في أحد هذه البيوت اسم الأب كاملًا أو يذكر مَن ناب عنه إن كان غائبًا.')+
@@ -74,10 +74,10 @@ function medinaView(){
   'في مصدر معاصر نجد بالفعل اسم «سي أحمد المعالج» رابعًا بين مشايخ صفاقس في تقويم 1296 هـ (1878–1879)، من دون اسم الأب. وفي فهرس الأرشيف الوطني التونسي مثالان آخران على ما قد يلتبس علينا رغم تقارب الأسماء.')+
   cites(pp(5,9),source('alm-103',tr('Almanac · p. 101','التقويم · ص 101')))+
   para('A file for Rubʿ al-Qasr gives all three names, Mohamed ben Ahmed ben Mohamed Maalej. Beside it is a file on Ahmed Maalej’s appointment there. The district differs from Sakiet Ezzit. A transfer order could reconcile the places. Another file, covering 1924–30, names a Mohamed ben Ahmed Maalej among the sheikhs of two religious lodges in Sfax. Here it is the meaning of “sheikh” that changes. Both identifications remain open.',
-  'يورد ملفّ مشيخة ربع القصر الاسم الثلاثي محمد بن أحمد بن محمد المعالج. ويجاوره ملفّ في تسمية أحمد المعالج في الخطّة نفسها. ربع القصر غير ساقية الزيت، وقد يفسّر قرار نقلة اختلاف المكان إن وُجد. وفي ملفّ آخر بين 1924 و1930 نجد محمد بن أحمد المعالج ضمن شيخَي زاويتين في صفاقس. هنا يختلف مدلول كلمة «شيخ». ولا نزال نجهل هل المسافر أحد هذين الرجلين.')+
+  'يورد ملفّ مشيخة ربع القصر الاسم الثلاثي محمد بن أحمد بن محمد معالج. ويجاوره ملفّ في تسمية أحمد معالج في الخطّة نفسها. ربع القصر غير ساقية الزيت، وقد يفسّر قرار نقلة اختلاف المكان إن وُجد. وفي ملفّ آخر بين 1924 و1930 نجد محمد بن أحمد معالج ضمن شيخَي زاويتين في صفاقس. هنا يختلف مدلول كلمة «شيخ». ولا نزال نجهل هل المسافر أحد هذين الرجلين.')+
   cites(source('ant-3495425','FPC A 137/32/1'),source('ant-3495434','FPC A 137/32/2'),record('FPC-D-0150','FPC D 150/3/2'))+
   para('The strongest place to begin is the successor’s file. Its title names Ali ben Haj Ali Maalej and Sakiet Ezzit together. Its 44 papers span 1927–49. The key passage would be a dated appointment naming the man Ali replaced. Even that discovery would establish a change of office in Tunisia. We would still need to follow Haj Mohamed abroad.',
-  'أقوى ما نبدأ به ملفّ الخليفة، إذ يجمع عنوانه بين علي بن الحاج علي المعالج وساقية الزيت. وتمتدّ وثائقه الأربع والأربعون من 1927 إلى 1949. ونبحث بينها عن قرار تسمية مؤرّخ يسمّي سلف علي. وحتى لو وجدناه فسيثبت انتقال المشيخة في تونس، ويبقى علينا تتبّع أثر الحاج محمد خارجها.')+
+  'أقوى ما نبدأ به ملفّ الخليفة، إذ يجمع عنوانه بين علي بن الحاج علي معالج وساقية الزيت. وتمتدّ وثائقه الأربع والأربعون من 1927 إلى 1949. ونبحث بينها عن قرار تسمية مؤرّخ يسمّي سلف علي. وحتى لو وجدناه فسيثبت انتقال المشيخة في تونس، ويبقى علينا تتبّع أثر الحاج محمد خارجها.')+
   cites(source('ant-3496374','FPC A 137/77/3 · 3496374'),proofDesk.trail('sheikhs'))+
   sub('Before he left, a list in Medina','قبل الرحيل بعام، قائمة في المدينة')+
   para('On 30 June 1931, a delegate named Hadj Hamdi wrote to the French chargé d’affaires in Jeddah. He had spent fifteen days in Medina trying to count the North Africans living there. He reported 385 Tunisians among 1,314 people. His account tells us how he found them.',
@@ -142,10 +142,10 @@ function medinaRequest(){
   'إلى إدارة الأرشيف الوطني التونسي',
   'الموضوع: طلب الاطّلاع على وثائق مشيخة ساقية الزيت والسفر إلى الحجاز في مطلع الثلاثينيّات',
   'تحيّة طيّبة وبعد،',
-  'أبحث في سيرة الحاج محمد بن الشيخ أحمد بن محمد المعالج من جهة صفاقس. تذكر رواية عائلية أنّه غادر إلى المدينة المنوّرة سنة 1932 وأنّ علي بن الحاج علي المعالج خلفه في مشيخة ساقية الزيت. الغرض التحقّق من الهويّة والتواريخ، ولا نعلم بعد إن كان السفر في إطار الحجّ.',
-  'والده الشيخ أحمد، أمّا ابنه فهو الحاج محمد بن محمد بن أحمد المعالج. أرجو التمييز بينهما وذكر صفة كلّ شخص في القيد.',
+  'أبحث في سيرة الحاج محمد بن الشيخ أحمد بن محمد معالج من جهة صفاقس. تذكر رواية عائلية أنّه غادر إلى المدينة المنوّرة سنة 1932 وأنّ علي بن الحاج علي معالج خلفه في مشيخة ساقية الزيت. الغرض التحقّق من الهويّة والتواريخ، ولا نعلم بعد إن كان السفر في إطار الحجّ.',
+  'والده الشيخ أحمد، أمّا ابنه فهو الحاج محمد بن محمد بن أحمد معالج. أرجو التمييز بينهما وذكر صفة كلّ شخص في القيد.',
   'هل يمكن إرشادي إلى شروط الاطّلاع والنسخ ومعاليمه، والتحقّق من المراجع التالية في فهرس ذاكرة؟',
-  '١. الملفّ 3496374، FPC A 137/77/3، خصوصًا قرار تسمية علي بن الحاج علي المعالج وأيّ وثيقة تسمّي سلفه وتاريخ مباشرته وسبب الشغور.',
+  '١. الملفّ 3496374، FPC A 137/77/3، خصوصًا قرار تسمية علي بن الحاج علي معالج وأيّ وثيقة تسمّي سلفه وتاريخ مباشرته وسبب الشغور.',
   '٢. الملفّان 3495425 و3495434، FPC A 137/32/1 و137/32/2، للبحث عن النسب الكامل لشيخَي ربع القصر وأيّ قرار نقلة بين ربع القصر وساقية الزيت. لم تثبت مطابقة الاسمين بعد.',
   '٣. الملفّ 3499876، مطالب السفر إلى الحجّ لسنة 1932 ضمن سنوات 1930–1934. هل توجد قوائم للركّاب أو مطالب سفر فردي لأهالي صفاقس وساقية الزيت؟',
   '٤. الملفّ 3492554، استفسارات العائلات عن الحجّاج بين 1928 و1934. والملفّ 3541995، دفتر توزيع الصرّة لسنتي 1933 و1934. هل يرد الاسم مع ذكر الأب أو محلّ الإقامة؟',

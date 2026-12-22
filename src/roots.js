@@ -188,7 +188,7 @@ function rootsView(){
   rootsControl('change:'+i,rootsFace(person)+'<span class="rfWho"><strong>'+rootsName(person)+'</strong><span>'+rootsHint(person)+'</span></span>'+icon('edit',16),'rfChosen','aria-label="'+esc(tr('Change selection for ','تغيير اختيار ')+name(person))+'"'):'').join('')+'</div>':'';
  const intro=compare?tr('Choose two people to trace their closest recorded connection.','اختر شخصين لتتبّع أقرب صلة مسجّلة بينهما.'):tr('Choose a name to follow its line through the generations.','اختر اسمًا لتتبّع نسبه عبر الأجيال.');
  const body=s.slot>=0?rootsPicker():compare?rootsComparison(p,q):rootsSingle(p);
- main.innerHTML='<div class="rfPage" dir="'+direction()+'" lang="'+lang+'">'+bookHeading('Maalej · Sfax','المعالج · صفاقس',...tabs[compare?1:0].slice(1))+
+ main.innerHTML='<div class="rfPage" dir="'+direction()+'" lang="'+lang+'">'+bookHeading('Maalej · Sfax','معالج · صفاقس',...tabs[compare?1:0].slice(1))+
  '<div class="rfTabs">'+tabs.map(([key,en,ar])=>rootsControl(key,tr(en,ar),'','aria-pressed="'+(s.mode===key)+'"')).join('')+'</div>'+
  (!p?'<p class="rfIntro">'+intro+'</p>':'')+picks+body+
  (s.slot<0?'<div class="rfEnd"><p>'+tr('Select a name in the diagram to see its sources. The tree may omit a parent or another family connection.','اختر اسمًا في الرسم للاطّلاع على مصادره. قد يغيب أحد الوالدين أو بعض صلات القرابة عن الشجرة.')+'</p><div class="rfActions">'+rootsControl('reset',tr('Start again','ابدأ من جديد'),'soft')+rootsControl('print',tr('Print chart','اطبع الرسم'),'soft')+'</div></div>':'')+'</div>';

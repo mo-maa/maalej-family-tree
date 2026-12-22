@@ -31,7 +31,7 @@ function evidenceTable(){
  }).join('');
  return '<section class="dnaChapter dnaEvidence" id="findings"><div class="atlasKicker">'+tr('Tunisia in the Maghreb','تونس والمغرب الكبير')+'</div>'+
  '<h2>'+tr('What did researchers find in Tunisia?','ماذا وجد الباحثون في تونس؟')+'</h2><div class="dnaSplit"><div>'+
- '<p>'+tr('In a 2017 study, 33 of 91 men in the Tunisian sample carried E-M183. The study grouped them by country. It gives no separate figure for Sfax or the Maalej family.','في دراسة سنة 2017 حمل 33 رجلًا من أصل 91 من العيّنة التونسية السلالة E-M183. جُمعت البيانات حسب البلد ولم تُنشر نسبة خاصة بصفاقس أو بعائلة المعالج.')+'</p>'+
+ '<p>'+tr('In a 2017 study, 33 of 91 men in the Tunisian sample carried E-M183. The study grouped them by country. It gives no separate figure for Sfax or the Maalej family.','في دراسة سنة 2017 حمل 33 رجلًا من أصل 91 من العيّنة التونسية السلالة E-M183. جُمعت البيانات حسب البلد ولم تُنشر نسبة خاصة بصفاقس أو بعائلة معالج.')+'</p>'+
  '<p>'+tr('Each bar shows the share of one sample. Oran is a city sample in Algeria. The counts cannot tell us what fraction of anyone’s ancestry is North African.','يبيّن كلّ شريط نسبة حاملي العلامة في عيّنة واحدة. وتخصّ عيّنة وهران مدينة في الجزائر. ولا تحدّد هذه الأرقام نسبة أصول أيّ فرد من شمال إفريقيا.')+'</p>'+
  dnaSource(researchPaper,tr('Read the 2017 study','اقرأ دراسة 2017'))+'</div><figure><figcaption>'+tr('E-M183 carriers in each sample','حاملو E-M183 من مجموع أفراد كلّ عيّنة')+'</figcaption><ul>'+rows+'</ul></figure></div>'+
  '<div class="evidenceTriad">'+[

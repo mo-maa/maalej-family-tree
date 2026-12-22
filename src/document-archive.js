@@ -38,7 +38,7 @@ const documentArchive=(()=>{
  };
  // Interpretive notes are separate from the archive’s reviewed transcriptions.
  const medinaNotes={
-  'jd99-0574':['A return passenger with a different surname','راكب آخر في قائمة العودة','The first entry on the Phrygie list of 26 April 1933 reads “Djouadou M’hamed ben Ahmed”. The surname differs. This list covers only 21 people given free passage home. It cannot tell us whether either Maalej returned.','يرد في أوّل قائمة باخرة «فريجيا» المؤرّخة في 26 أفريل 1933 اسم «Djouadou M’hamed ben Ahmed». يختلف اللقب عن المعالج. وتقتصر القائمة على 21 شخصًا عادوا مجّانًا فلا نعرف منها إن كان أحد الرجلين قد عاد.'],
+  'jd99-0574':['A return passenger with a different surname','راكب آخر في قائمة العودة','The first entry on the Phrygie list of 26 April 1933 reads “Djouadou M’hamed ben Ahmed”. The surname differs. This list covers only 21 people given free passage home. It cannot tell us whether either Maalej returned.','يرد في أوّل قائمة باخرة «فريجيا» المؤرّخة في 26 أفريل 1933 اسم «Djouadou M’hamed ben Ahmed». يختلف اللقب عن معالج. وتقتصر القائمة على 21 شخصًا عادوا مجّانًا فلا نعرف منها إن كان أحد الرجلين قد عاد.'],
   'jd99-0398':['A receipt for two years of payments','وصل الصرّة عن سنتين','A Saudi receipt dated 13 March 1934 acknowledges 100,000 francs for 1932 and 1933. It records the transfer without naming individual beneficiaries.','يثبت وصل سعودي بتاريخ 13 مارس 1934 تسلّم مائة ألف فرنك عن سنتي 1932 و1933. لم يذكر الوصل أسماء المنتفعين.']
  };
  const medinaContext=new Set([trails.residence,trails.passage,trails.medina].flatMap(t=>t[2].split(' ')).concat(['jd99-0398','jd99-0325','jd99-0358','jd99-0403']));
@@ -149,6 +149,20 @@ const documentArchive=(()=>{
   const count=fmt(facts().total||0);
   return '<section class="archiveLaunch" aria-label="'+tr('Search archive','البحث في الأرشيف')+'"><div><h2>'+tr('Search the archive','البحث في الأرشيف')+'</h2><p id="archiveBlurb">'+tr(count+' entries from manuscripts, newspapers, registers and catalogues.',count+' مدخلًا من مخطوطات وجرائد ودفاتر وفهارس.')+'</p></div><div class="archiveButtons">'+b('archive|query',icon('search',16)+tr('Search archive','بحث في الأرشيف'),'solid')+b('archive|review',tr('Needs review','للمراجعة')+' · '+fmt(facts().review||0),'link')+'</div></section>'
  }
+ // Only the editorial Arabic title and summary on these cards use the family name.
+ // Keep the original index, extracted text and quotations (including alm-103) intact.
+ const familyFeatures=new Set(['GC1-1598-39','GC1-1598-40','ibn-3718','ant-3496374',
+  'ant-3495434','ant-3495425','ant-3557478','ant-3578550']);
+ function featureText(r,i){
+  const ar=r.feature[i+1];
+  return tr(r.feature[i],familyFeatures.has(r.id)?ar.replace('المعالج','معالج'):ar)
+ }
+ function displayNote(r){
+  if(r.id==='ref-5')return r.note.replace('الشيخ أحمد المعالج','الشيخ أحمد معالج');
+  if(r.id==='ref-8')return r.note.replace('محمد بن محمود المعالج','محمد بن محمود معالج');
+  if(r.collection==='ant')return r.note?.replace('لا يَرِد اسم المعالج في هذه التسجيلة','لا يَرِد اسم معالج في هذه التسجيلة');
+  return r.note
+ }
  function preview(){
   if(timer)clearTimeout(timer);const ticket=++request;
   const q=findDoc,el=$('#archiveBlurb');
@@ -158,8 +172,8 @@ const documentArchive=(()=>{
    try{
     const matches=await search(q,'all','','',ticket);
     if(ticket!==request||!el.isConnected)return;
-    const desc=matches[0]?.feature;
-    el.textContent=tr('Archive results','نتائج الأرشيف')+' · '+fmt(matches.length)+(desc?' · '+tr(desc[1],desc[2]):'')
+    const first=matches[0];
+    el.textContent=tr('Archive results','نتائج الأرشيف')+' · '+fmt(matches.length)+(first?.feature?' · '+featureText(first,1):'')
    }catch{if(ticket===request)el.textContent=tr('Open the archive to retry the search.','افتح الأرشيف لإعادة البحث.')}
   },210)
  }
@@ -180,14 +194,14 @@ const documentArchive=(()=>{
  function card(r,terms){
   const f=r.feature,cat=r.level==='catalogue',g=r.collection;
   const note=medinaNotes[r.id];
-  const title=note?tr(note[0],note[1]):f?tr(f[1],f[2]):r.reference;
+  const title=note?tr(note[0],note[1]):f?featureText(r,1):r.reference;
   const heading=f?'':r.id;
   const thumb=r.plate?'<a class="arcPlate" target="_blank" rel="noopener noreferrer" href="'+esc(r.source)+'"><img src="'+esc(images.x[r.plate])+'" loading="lazy" alt="'+esc(title)+'"></a>':'';
-  const notes=[r.names,r.note].filter(Boolean).map(s=>'<p class="arcOriginal" dir="auto">'+mark(s,terms)+'</p>').join('');
+  const notes=[r.names,displayNote(r)].filter(Boolean).map(s=>'<p class="arcOriginal" dir="auto">'+mark(s,terms)+'</p>').join('');
   const extra=r.text&&!cat&&(!r.note||terms.length&&terms.some(t=>!fits(fold([r.note,r.names,title].join(' ')),t)&&fits(fold(r.text),t)));
   const caution=r.rejected?tr('Reading ruled out','قراءة مستبعدة'):r.review?tr('Needs review','للمراجعة'):'';
   const scope=r.id==='jd99-0574'?tr('Different surname','لقب مختلف'):(r.medinaEvidence||medinaContext.has(r.id)&&!r.review)?tr('Context only','للسياق فقط'):'';
-  const body=note?'<p>'+mark(tr(note[2],note[3]),terms)+'</p>':f?'<p>'+mark(tr(f[3],f[4]),terms)+'</p>':'';
+  const body=note?'<p>'+mark(tr(note[2],note[3]),terms)+'</p>':f?'<p>'+mark(featureText(r,3),terms)+'</p>':'';
   let warning=r.level==='htr'||(g==='sae'||g==='ahm')?tr('Handwriting recognition can misread names. Check the scan.','قد تُخطئ القراءة الآلية للخطّ اليدوي في الأسماء. راجع الصورة.'):tr('The extracted text may contain errors.','قد يحتوي النص المستخرج على أخطاء.');
   return '<article class="arcEntry'+(thumb?' illustrated':'')+'" data-entry="'+esc(r.id)+'"><div class="arcMeta"><span>'+labels(collections[g])+'</span><bdi>'+esc(r.date)+'</bdi><span>'+labels(levels[r.level])+'</span>'+(scope?'<span class="arcScope">'+scope+'</span>':'')+(caution?'<span class="auditLabel">'+caution+'</span>':'')+'</div>'+
    '<div class="arcBody"><div><h2 dir="auto">'+mark(title,terms)+'</h2><div class="arcLocator"><bdi dir="ltr">'+esc(f||note?r.reference+' · '+r.id:heading)+'</bdi></div>'+body+
@@ -250,7 +264,7 @@ const documentArchive=(()=>{
    '<button class="link" data-reset>'+tr('Reset','إعادة ضبط')+'</button></div>'+
    '<nav id="arcFilters" aria-label="'+tr('Browse the archive','تصفّح الأرشيف')+'"></nav>'+
    proofDesk.btn()+'<details class="arcHelp"><summary>'+tr('What counts as a match?','ما الذي تعنيه نتيجة البحث؟')+'</summary><p>'+
-   tr('Search includes titles, notes, alternate spellings and machine readings. Try Maalej, Muʿālij or المعالج. A person’s name may appear in several sources or in an explanation of a rejected reading. Each result counts one entry.','يشمل البحث العناوين والملاحظات واختلاف التهجئة والقراءات الآلية. جرّب المعالج أو Maalej أو Muʿālij. قد يظهر الاسم في مصادر عدّة أو في شرح قراءة مستبعدة. تُحسب كل تسجيلة مرّة.')+
+   tr('Search includes titles, notes, alternate spellings and machine readings. Try Maalej, Muʿālij or معالج. A person’s name may appear in several sources or in an explanation of a rejected reading. Each result counts one entry.','يشمل البحث العناوين والملاحظات واختلاف التهجئة والقراءات الآلية. جرّب معالج أو Maalej أو Muʿālij. قد يظهر الاسم في مصادر عدّة أو في شرح قراءة مستبعدة. تُحسب كل تسجيلة مرّة.')+
    '</p><p>'+tr('A check applies only to the passage described. A review flag marks a question of identity or kinship. File dates cover the documents in a folder. They do not establish when a person held office. Some entries give references only.','يخصّ التدقيق المقطع المذكور وحده. تشير علامة المراجعة إلى سؤال في الهويّة أو القرابة. تخصّ تواريخ الملفّ الوثائق التي يحتويها ولا تحدّد مدّة تولّي المنصب. تقتصر بعض المداخل على المراجع.')+'</p></details>'+
    '<div id="medinaSummary"></div><div class="arcLine"><h2 id="arcCount" tabindex="-1" aria-live="polite"></h2>'+b('contribute',icon('add',15)+tr('Contribute a record','إضافة وثيقة'),'link')+'</div>'+
    '<div id="arcResults"></div><div id="arcPages"></div></div>';
