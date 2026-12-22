@@ -181,10 +181,8 @@ function popup(which,el){
  btn('branches',icon('layers')+tr('Browse branches','تصفّح الفروع'))+
  btn('focus|',icon('fan')+tr('Full tree','الشجرة كاملة'),view==='Tree'&&!focusID)+'<hr>'+
  btn('view|History',icon('clock')+tr('Family history','تاريخ العائلة'),view==='History')+
- btn('view|Unfinished',icon('edit')+tr('The Unfinished Tree','الشجرة التي لم تكتمل'),view==='Unfinished')+
  btn('view|People',icon('book')+tr('Notable Maalejs','أعلام المعالج'))+
  btn('view|Records',icon('book')+tr('Records','الوثائق'))+
- btn('view|DNA',helix()+tr('DNA','الحمض النووي'))+
  btn('restorations',icon('image')+tr('Photo restorations','الصور المرمّمة'))+'<hr>'+
  btn('contribute',icon('add')+tr('Contribute','شارك'))+
  btn('updates',icon('clock')+tr('Updates','الجديد'))+

@@ -74,10 +74,18 @@ def inspect(browser, width, height, lang):
         "home", "view|History", "view|People", "view|Records"
     ]
     assert find('.bottomOptions [data-go="view|Tree"]').is_visible()
-    for key in ("Unfinished", "DNA"):
-        find("header .brand").click()
-        find(f'#menu [data-go="view|{key}"]').click()
-        assert find("main." + key.lower()).is_visible()
+    find("header .brand").click()
+    menu = find('#menu[data-menu="family"]')
+    assert menu.is_visible()
+    assert menu.locator("button").evaluate_all("buttons=>buttons.map(b=>b.dataset.go)") == [
+        "home", "roots", "compare|start", "branches", "focus|", "view|History",
+        "view|People", "view|Records", "restorations", "contribute", "updates",
+        "about", "privacy", "menu|download"
+    ]
+    page.keyboard.press("Escape")
+    for key in ("unfinished", "dna"):
+        page.goto(f"{ORIGIN}/#{key}{suffix}")
+        find("main." + key).wait_for()
     find('header [data-go="view|History"]').click()
     page.evaluate("document.fonts.ready")
     assert find(".orchard").get_attribute("dir") == ("rtl" if ar else "ltr")
