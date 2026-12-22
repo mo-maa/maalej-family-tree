@@ -3,39 +3,23 @@
  --journey-sea:#245c5b;--journey-ochre:#853f28;
  width:min(1120px,90%);margin:clamp(116px,14vh,160px) auto 160px;color:var(--ink)
 }
-main.history{mask-image:linear-gradient(transparent 0,#000 97px,#000 calc(100% - 105px),transparent)}
+main.history{top:80px;bottom:80px;mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 16px),transparent)}
 .journey :is(button,summary):focus-visible{outline:2px solid var(--journey-sea);outline-offset:4px}
 .journey figure,.journey blockquote{margin:0}
-.journey .storyOpening,.journey .familySpread{
- display:grid;align-items:center;gap:clamp(32px,6vw,84px);
- grid-template-columns:minmax(0,44fr) minmax(0,56fr)
-}
-.journey .familySpread{position:relative;border-top:1px solid var(--stone);margin-top:clamp(38px,4.2vw,70px);padding-top:clamp(38px,4.2vw,70px)}
-.journey .familySpread:before{content:"";position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;background:#aa9065;box-shadow:inset 0 0 0 2px white,0 0 0 1px #ab936a,0 0 0 8px white;transform:rotate(45deg)}
-.journey .familySpread .storyText{grid-column:2;grid-row:1}
-.journey .familySpread>figure{grid-column:1;grid-row:1}
-.journey .routeSpread{grid-template-columns:minmax(0,54fr) minmax(0,46fr)}
-.journey .routeSpread .storyText{grid-column:1}
 .journey .storyKicker{display:flex;align-items:center;gap:11px;font-size:.88rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}
 .journey .storyKicker .crest{width:30px;height:30px}
 .journey h1{font:400 clamp(3rem,5.3vw,5.1rem)/1.01 var(--serif);letter-spacing:-.04em;margin:19px 0}
 .journey h2{font:400 clamp(2.1rem,3.35vw,3.12rem)/1.08 var(--serif);margin:0 0 19px}
 .journey h3{font:500 1.54rem/1.12 var(--serif);margin:23px 0 6px;color:var(--journey-ochre)}
 .journey .storyText p{font-size:1.065rem;line-height:1.68;color:#36362f;margin:0 0 15px;text-wrap:pretty}
-.journey .storyOpening p{font-size:1.15rem}
 .journey .storyText em{color:inherit;font:italic 1.2em/1 var(--serif)}
 .journey .storyName{font:inherit;color:#70492e;display:inline;white-space:normal;text-align:start;text-decoration:underline;text-decoration-color:#93725075;text-underline-offset:3px}
 .journey .storyName:hover{background:transparent;color:#264d40;text-decoration-color:currentColor}
-.journey .storyOpening blockquote{font:italic clamp(1.7rem,2.48vw,2.25rem)/1.18 var(--serif);letter-spacing:-.015em;color:#61492d;margin:23px 0 13px;max-width:26ch}
 .storyPrint .storyEnlarge{width:100%;position:relative;display:block;background:white;box-shadow:0 3px 18px #392c1617,0 0 0 1px #947e5238;padding:7px}
 .storyEnlarge img{width:100%;height:auto}
 .storyEnlarge i{position:absolute;bottom:16px;inset-inline-end:16px;display:grid;place-content:center;background:#fffcf1ed;color:#3d3629;width:35px;height:35px;border-radius:50%;transition:transform .2s}
 .storyEnlarge:hover i{transform:scale(1.1);background:white}
 .journey figcaption{margin:14px auto 0;color:#625f58;font-size:.9rem;line-height:1.55;text-align:center}
-.journey .storyDeed{width:min(100%,340px);justify-self:center}
-.storyDeed .storyEnlarge{width:min(100%,218px);transform:rotate(-2deg);margin:0 auto 22px}
-.storyTree .storyEnlarge{transform:rotate(1.25deg)}
-.storyTree figcaption{margin-top:21px}
 .journey .link{font-size:.9rem;padding:5px;min-height:30px;line-height:1.4;white-space:normal;color:#6c542d;text-align:start}
 .journey figcaption .link{vertical-align:middle;padding:2px 3px;min-height:0;gap:4px;white-space:nowrap}
 .journey details{margin-top:13px;max-width:100%}
@@ -46,11 +30,6 @@ main.history{mask-image:linear-gradient(transparent 0,#000 97px,#000 calc(100% -
 .journey summary:hover{color:var(--journey-sea)}
 .journey .storyNotes>div{display:flex;flex-wrap:wrap;gap:2px 10px}
 .journey .storyNotes p{font-size:.96rem;line-height:1.62;color:var(--muted);margin:10px 0 0}
-.journey .storyChildren{border-block:1px solid var(--stone);padding:6px 0}
-.journey .storyChildren summary{font-weight:500;color:var(--ink);font-size:1rem}
-.storyChildren dl{margin:12px 0;font-size:1rem;line-height:1.68}
-.storyChildren dt{font-weight:500;margin-top:10px}
-.storyChildren dd{margin:0}
 .journeyAtlas{min-width:0}
 .journeyChooser{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;margin-bottom:17px}
 .journeyChooser button{background:none;font-size:1rem;color:var(--muted);padding:9px 6px;border-bottom:2px solid transparent}
@@ -66,12 +45,6 @@ main.history{mask-image:linear-gradient(transparent 0,#000 97px,#000 calc(100% -
 .journeyPin i{width:14px;height:14px;border:1px solid var(--journey-ochre);background:var(--journey-ochre);border-radius:50%;box-shadow:inset 0 0 0 2px white,0 0 0 5px #91402d26}
 .journeyPin span{color:white;background:#723f2e;font:500 .88rem/1.3 DM,Naskh,sans-serif;white-space:nowrap;border-radius:3px;padding:3px 7px}
 .journeyPin.tunis,.journeyPin.kairouan{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 7px))}
-.journey .storyClose{border-top:1px solid var(--stone);margin-top:clamp(36px,5vw,76px);padding:44px 0 20px;text-align:center}
-.journey .storyClose .olives{position:static;transform:none;width:76px;height:auto;color:#6e7351;margin:0 0 12px}
-.journey .storyClose blockquote{font:italic clamp(1.8rem,3.22vw,2.87rem)/1.14 var(--serif);margin:0 auto;max-width:35ch;letter-spacing:-.018em;text-wrap:balance}
-.journey .storyClose p{font-size:.95rem;margin:13px 0 21px;color:#625f58}
-.journey .storyClose>div{display:flex;gap:10px 16px;align-items:center;justify-content:center;flex-wrap:wrap}
-.journey .storyClose button{font-size:.95rem;height:auto;min-height:39px}
 .journey[dir=rtl] :is(h1,h2,h3,blockquote,.storyKicker,.journeySea){letter-spacing:0;font-style:normal;font-family:Naskh,DM;line-height:1.4}
 .journey[dir=rtl] h1{font-size:clamp(2.45rem,4.3vw,4.2rem);margin:14px 0}
 .journey[dir=rtl] h2{font-size:clamp(2rem,3.1vw,2.75rem)}
@@ -79,56 +52,201 @@ main.history{mask-image:linear-gradient(transparent 0,#000 97px,#000 calc(100% -
 .journey[dir=rtl] .storyText p{font:400 1.28rem/1.8 Naskh,DM}
 .journey[dir=rtl] :is(summary,.storyKicker,figcaption,.link,.storyClose p,.storyClose button,.storyNotes p,.journeyChooser button,dl){font:400 1.16rem/1.6 Naskh,DM}
 .journey[dir=rtl] .journeyPin span{font:400 1.08rem/1.25 Naskh}
-.journey[dir=rtl] .storyOpening blockquote{max-width:none}
-.journey[dir=rtl] .storyClose blockquote{max-width:28em}
-@media(max-width:930px){
- .journey .storyOpening,.journey .familySpread{gap:33px}
- .journeyChooser{gap:6px}
- .journey .storyDeed .storyEnlarge{max-width:190px}
- .journeyPin.sakiet span{transform:translateX(5%)}
+
+/* The two plates sit together on the title page, then give way to a reading column. */
+.journey.orchard{width:min(1100px,89%);margin-block:clamp(30px,5vh,55px) 46px;--rule:#d8cfbd;--leaf:#616b4f}
+.journey.orchard [data-era],.orchardBody :is([data-read],h2,.sourceGroup,figure,li,.journeyAtlas){scroll-margin-top:24px}
+.orchard :is([tabindex="-1"],a:focus:not(:focus-visible)){outline:none}
+.orchard a,.orchard .storyName{color:var(--bronze);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em;text-decoration-color:#af936aa3}
+.orchard a:hover,.orchard .storyName:hover{color:#264d40;text-decoration-color:currentColor}
+.orchard a:focus-visible{outline:2px solid var(--journey-sea);outline-offset:3px}
+.orchardHero{display:grid;grid-template-columns:46fr 54fr;align-items:center;gap:4%;padding-block:12px clamp(36px,4vw,56px)}
+.orchardHeading{text-align:center}
+.orchardPlace,.orchardBy{display:flex;align-items:center;justify-content:center;gap:13px;font-size:.9rem;color:var(--bronze)}
+.orchardPlace{text-transform:uppercase;font-weight:500;letter-spacing:.16em;font-size:.8rem}
+.orchardPlace .olives,.orchardEnd .olives{position:static;transform:none;width:53px;height:auto;color:var(--leaf)}
+.orchardPlace .olives:last-child{transform:scaleX(-1)}
+.orchardHeading h1{font-size:clamp(3.2rem,5.45vw,4.95rem);line-height:1.01;letter-spacing:-.038em;text-wrap:balance;margin:20px 0}
+.orchardHeading>p{font:italic 400 clamp(1.48rem,2.3vw,2rem)/1.25 var(--serif);color:var(--bronze);margin:0;text-wrap:balance}
+.orchardBy{margin-top:28px;color:var(--muted);font-size:.91rem;gap:11px}
+.orchardBy span{color:var(--bronze)}
+.orchardPlates>div{position:relative;aspect-ratio:1.6;margin:0 4% 16px 0;direction:ltr}
+.orchardPlates button{display:block;position:absolute;padding:1.15%;background:white;box-shadow:0 1px 4px #452e171a,0 9px 28px #452e171f,0 0 0 1px #9a865e42;cursor:zoom-in}
+.orchardPlates .harvestPlate{width:84%;height:91%;left:1%;top:4%;transform:rotate(-2deg)}
+.orchardPlates .deedPlate{width:30%;padding:.85%;right:0;bottom:0;transform:rotate(6deg)}
+.orchardPlates img{width:100%;height:100%;object-fit:cover}
+.deedPlate img{aspect-ratio:1217/2391}
+.deedPlate i{position:absolute;right:8%;bottom:5%;background:#fffffff2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#4e4027}
+.orchardPlates button:hover{box-shadow:0 4px 26px #36230c35,0 0 0 1px #9a865ea6}
+.orchardPlates figcaption{font-size:.84rem}
+.orchardReading{display:grid;grid-template-columns:minmax(190px,24%) minmax(0,715px);align-items:start;column-gap:clamp(40px,6vw,92px);position:relative;border-top:1px solid var(--rule);padding-top:clamp(36px,4vw,54px)}
+.orchardReading:before{content:'';position:absolute;top:-5px;left:50%;height:9px;width:112px;transform:translateX(-50%);background:var(--tile) center/36px 9px;box-shadow:0 0 0 12px white}
+.orchardIndex{border-inline-end:1px solid var(--rule);padding-inline-end:14px}
+.orchardIndex h2,.orchard .folio,.orchard .deedColumns{font:500 .81rem/1.5 DM,Naskh;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);margin:0 0 13px}
+.orchardIndex a{display:flex;align-items:baseline;gap:14px;text-decoration:none;font-size:.94rem;line-height:1.35;color:#484239;padding:8px 0}
+.orchardIndex a span{color:var(--bronze);font:400 .8rem DM;font-variant-numeric:tabular-nums}
+.orchardIndex a:hover,.orchardIndex a[aria-current]{color:#7c4b24;text-decoration:underline}
+@media(min-width:921px) and (min-height:730px){
+ .orchardIndex{position:sticky;top:27px}
+ .orchardIndex a{padding-block:clamp(5px,1vh,10px)}
+}
+.orchardBody{min-width:0;color:#342f28}
+.orchardBody p,.orchardLeads{font:400 clamp(1.3rem,1.69vw,1.46rem)/1.56 var(--serif);margin:0 0 1em;text-wrap:pretty}
+.orchardBody strong{font-weight:500}
+.orchardLead p:first-child:first-letter{float:left;font:400 4.44em/.79 var(--serif);margin:.06em .095em 0 0;color:var(--bronze)}
+.orchardChapter{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule);padding-top:23px}
+.orchard .folio{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;letter-spacing:.09em}
+.orchard .folio span{display:inline-flex;align-items:center;gap:12px}
+.orchard .folio span:after{content:'';height:5px;width:5px;transform:rotate(45deg);background:#af936a}
+.orchard .folio a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.86rem;letter-spacing:0;text-transform:none}
+.orchard .folio svg{transform:rotate(180deg)}
+.orchard[dir=rtl] .folio a{font-size:1.08rem}
+.orchardIndex button{display:none}
+@media(min-width:921px) and (min-height:730px){
+ .orchard .folio a{display:none}
+ .orchard[dir=rtl] .orchardIndex a{padding-block:5px}
+}
+.orchardBody h2{text-wrap:balance;color:var(--ink);margin-bottom:22px;letter-spacing:-.022em}
+.orchardBody h3{color:var(--ink);font-size:1.7rem;text-wrap:balance;margin:0 0 14px}
+.orchardBody .readingNote{border-inline-start:2px solid #baa889;padding-inline-start:20px;color:#39524a;font:400 1.05rem/1.65 DM,Naskh;margin-top:24px}
+.orchardTools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:22px 0;font:400 .95rem/1.5 DM,Naskh}
+.orchardTools :is(button,a){height:auto;white-space:normal;text-align:start}
+.orchardTools .link{padding-inline:0}
+.orchardBody .storyPrint,.orchardExcerpt,.orchard .journeyAtlas{width:min(100%,530px);margin:34px auto}
+.orchardBody .deedInset{width:30%;float:inline-end;margin:4px 0 20px;margin-inline-start:30px;transform:rotate(1.2deg)}
+.orchardExcerpt img{width:100%;height:auto;mix-blend-mode:multiply}
+.orchardExcerpt blockquote{font:400 2.1rem/1.6 Naskh;margin:22px auto 0;text-align:center;color:var(--journey-sea)}
+.orchard .orchardChart,.orchard .claimTree{clear:both;margin:32px 0;padding:26px clamp(16px,3vw,32px);border-block:1px solid var(--rule);background:#faf8f3}
+.orchard .orchardChart h3,.orchard .claimTree h3{text-align:center;margin:0 0 23px}
+.orchardChart ol{padding:0;list-style:none;margin:0}
+.orchardChart li{display:grid;grid-template-columns:7.2em 1fr 2em;align-items:center;gap:10px;min-height:32px;font:400 .93rem/1.3 DM,Naskh;break-inside:avoid}
+.samplesChart li{grid-template-columns:8.3em 1fr 4.2em 5.4em}
+.orchardChart li :is(bdi,small){text-align:end;font:inherit;font-variant-numeric:tabular-nums}
+.orchardChart li small{font-size:.86em;color:#645c4e}
+.orchardChart li>i,.orchardChart li>i>i{display:block;height:8px;background:#e9e3d7}
+.orchardChart li>i>i{background:#aa9267}
+.orchardChart li.isFamily{font-weight:600;color:var(--journey-sea)}
+.orchardChart li.isFamily>i>i{background:var(--journey-sea)}
+.householdChart ol{columns:2;column-gap:35px}
+.householdChart li{grid-template-columns:6.5em 1fr 1.5em}
+.orchardChart figcaption,.claimTree figcaption{max-width:52ch;margin-top:22px}
+.claimTree ul{list-style:none;padding:0;margin:0}
+.claimTree ul ul{padding-inline-start:clamp(13px,2.1vw,28px);margin-inline-start:9px;border-inline-start:1px solid #c4b390}
+.claimTree li{position:relative;padding-top:7px}
+.claimTree ul ul>li:before{content:'';position:absolute;inset-inline-start:calc(-1 * clamp(13px,2.1vw,28px));top:25px;border-top:1px solid #c4b390;width:clamp(13px,2.1vw,28px)}
+.claimTree ul ul>li:last-child:after{content:'';position:absolute;inset-inline-start:calc(-1px - clamp(13px,2.1vw,28px));top:26px;bottom:0;border-inline-start:1px solid #faf8f3}
+.claimTree li>div{padding:4px 12px;font:500 1.22rem/1.3 var(--serif)}
+.claimTree small{font:400 .89rem/1.45 DM,Naskh;color:#585347;display:block;margin:2px 0}
+.claimTree li .inClaim{background:#e1ecef;border-inline-start:2px solid #386084}
+.orchard .inClaim :is(.storyName,small){color:#224b70}
+.claimTree .orchardTools{justify-content:center;margin-bottom:0}
+.orchard .claimTree p{font-size:1.22rem;margin:21px 0;text-align:center;color:#224b70}
+.traditionList{margin:30px auto;border-bottom:1px solid var(--rule)}
+.traditionList>div{border-top:1px solid var(--rule);padding:22px 0}
+.traditionList h3{color:#52442c;font-size:1.55rem}
+.traditionList dl{margin:0;display:grid;grid-template-columns:10em 1fr;gap:9px 20px;font-size:.99rem;line-height:1.6}
+.traditionList dt{color:var(--bronze);font-weight:500}
+.traditionList dd{margin:0}
+.orchardBody :is(.orchardLeads,.sourceGroup ul){padding-inline-start:1.25em}
+.orchardLeads li,.sourceGroup li{margin:0 0 .7em}
+.orchardBody li::marker{color:var(--bronze)}
+.orchard .orchardEnd{color:#615033;text-align:center;font:italic 400 1.82rem/1.37 var(--serif);margin:36px auto 24px;text-wrap:balance}
+.orchardEnd .olives{display:block;margin:16px auto}
+.orchardEnd+.orchardTools{justify-content:center}
+.sourceGroup{margin:30px 0;font:400 1rem/1.68 DM,Naskh;overflow-wrap:anywhere}
+.sourceGroup h3{color:var(--bronze)}
+.sourceGroup em{font:italic 1.2rem var(--serif)}
+.deedColumns,.deedPair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.orchard .deedColumns{margin-top:33px;text-align:center}
+.deedPair{border-top:1px solid var(--rule);padding:22px 0}
+.deedPair [lang=en]{font:400 1.23rem/1.52 var(--serif)}
+.deedPair [lang=ar]{font:400 1.28rem/1.8 Naskh}
+.deedPair strong{display:block;color:var(--bronze);margin-bottom:5px}
+.orchard[dir=rtl] .orchardPlace,.orchard[dir=rtl] .orchardBy,.orchard[dir=rtl] .folio,.orchard[dir=rtl] .deedColumns,.orchard[dir=rtl] .orchardIndex h2{font:400 1.13rem/1.5 Naskh;letter-spacing:0}
+.orchard[dir=rtl] .orchardBy bdi{font:400 .95rem DM}
+.orchard[dir=rtl] h1{font-size:clamp(2.7rem,4.1vw,3.85rem)}
+.orchard[dir=rtl] .orchardHeading>p,.orchard[dir=rtl] .orchardEnd{font:400 1.75rem/1.6 Naskh}
+.orchard[dir=rtl] .orchardLead p:first-child:first-letter{float:none;font:inherit;margin:0;color:inherit}
+.orchard[dir=rtl] :is(.orchardBody p,.orchardLeads){font:400 1.42rem/1.93 Naskh,DM}
+.orchard[dir=rtl] :is(.readingNote,.sourceGroup,.traditionList dl,.claimTree small,.orchardTools){font:400 1.19rem/1.75 Naskh,DM}
+.orchard[dir=rtl] :is(.orchardIndex a,.orchardChart li,.claimTree li>div){font:400 1.17rem/1.63 Naskh,DM}
+.orchard[dir=rtl] .orchardChart li bdi{font:500 .93rem DM}
+.orchard[dir=rtl] .orchardChart li{grid-template-columns:5.2em 1fr 1.5em}
+.orchard[dir=rtl] .samplesChart li{grid-template-columns:7.5em 1fr 3.2em 4.2em}
+.orchard[dir=rtl] .orchardTools .link{font-size:1.12rem}
+.orchard[dir=rtl] .orchardIndex a{line-height:1.3}
+
+@media(max-width:920px){
+ .orchardHero{gap:2%}
+ .orchardReading{display:block}
+ .orchardBody{max-width:696px;margin:auto}
+ .orchardIndex{border-inline-end:0;border-bottom:1px solid var(--rule);padding:0 0 20px;margin:0 auto 30px;max-width:696px}
+ .orchardIndex>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px}
+ .orchardIndex h2{display:none}
+ .orchardIndex button{display:flex;width:100%;justify-content:space-between;font:500 .95rem DM,Naskh;color:var(--bronze);padding:10px 0}
+ .orchard[dir=rtl] .orchardIndex button{font:400 1.2rem Naskh}
+ .orchardIndex button[aria-expanded=true] svg{transform:rotate(180deg)}
+ .orchardIndex button[aria-expanded=false]+div{display:none}
+ .orchardReading{padding-top:14px}
+ .orchardIndex{padding-bottom:10px;margin-bottom:24px}
 }
 @media(max-width:759px){
- main.history{mask-image:linear-gradient(transparent 61px,#000 115px,#000 calc(100% - 110px),transparent calc(100% - 27px))}
+ main.history{top:103px;bottom:calc(108px + env(safe-area-inset-bottom))}
  .journey{width:min(89%,560px);margin:135px auto 165px}
- .journey .storyOpening,.journey .familySpread{display:flex;flex-direction:column;align-items:stretch;gap:22px}
- .journey h1{font-size:clamp(2.67rem,10vw,3.65rem);margin:15px 0}
- .journey .storyOpening p,.journey .storyText p{font-size:1.035rem}
- .journey .storyOpening blockquote{font-size:1.78rem}
- .journey .storyDeed{display:flex;align-items:center;gap:20px;width:100%}
- .journey .storyDeed .storyEnlarge{flex:0 0 103px;margin:0;padding:5px}
- .storyDeed figcaption{margin:0;text-align:start}
- .journey .storyClose{padding-top:28px}
- .journey .storyClose .link{min-height:32px}
+ .journey.orchard{width:min(89%,620px);margin-block:16px 46px}
+ .journey.orchard [data-era],.orchardBody :is([data-read],h2,.sourceGroup,figure,li,.journeyAtlas){scroll-margin-top:22px}
+ .orchardHero{display:block;padding:10px 0 30px}
+ .orchardHeading h1{font-size:clamp(2.7rem,10.8vw,3.85rem);margin:13px 0}
+ .orchardHeading>p{font-size:1.45rem}
+ .orchard[dir=rtl] .orchardHeading>p{font-size:1.4rem}
+ .orchard[dir=rtl] h1{font-size:clamp(2.1rem,8.4vw,3.1rem)}
+ .orchardBy{margin-top:14px;font-size:.84rem}
+ .orchard .orchardPlates{margin:20px auto 0;width:min(96%,425px)}
+ .orchardPlates figcaption{font-size:.79rem}
+ .orchard[dir=rtl] .orchardPlates figcaption{font-size:1rem}
+
+ .orchardIndex>div{grid-template-columns:repeat(2,1fr);gap:0 14px}
+ .orchardIndex a{gap:7px;font-size:.88rem;min-height:40px;align-items:center}
+ .orchardIndex a span{font-size:.72rem}
+ .orchard[dir=rtl] .orchardIndex a{font-size:1.02rem}
+ .orchardBody h2{font-size:2.15rem}
+ .orchardBody .deedInset{width:34%;margin-inline-start:18px}
+ .orchardBody .storyPrint figcaption{font-size:.82rem}
+ .orchard[dir=rtl] .storyPrint figcaption{font-size:1rem}
+ .orchard .orchardEnd{font-size:1.55rem}
+ .orchardBody p,.orchardLeads{font-size:1.22rem}
+ .orchard[dir=rtl] :is(.orchardBody p,.orchardLeads){font-size:1.29rem}
+ .orchardChart li{min-height:36px}
+ .journeyPin.sakiet span{transform:translateX(5%)}
+ .journeyChooser{gap:6px}
+}
+@media(max-width:610px){
+ .orchard .samplesChart li,.orchard[dir=rtl] .samplesChart li{grid-template-columns:1fr auto auto;gap:3px 8px;margin:0 0 13px}
+ .samplesChart li>i{grid-row:2;grid-column:1/-1}
+ .householdChart ol{columns:1}
+ .traditionList dl{display:block}
+ .traditionList dt{margin-top:11px}
+ .orchard .deedColumns{display:none}
+ .deedPair{grid-template-columns:1fr;gap:15px}
+ .deedPair [lang=ar]{background:#faf8f3;padding:15px}
 }
 @media(max-width:390px){
  .journeySea{font-size:.87rem}
  .journeyPin span{font-size:.82rem;padding:2px 5px}
  .journeyPin.sakiet span{transform:translateX(10%)}
- .journey .storyClose>div{gap:9px}
- .journey .storyClose button{padding-inline:12px}
 }
 @media print{
  main.history{mask-image:none}
- .journey{margin:0;width:100%}
- .journey .storyOpening,.journey .familySpread,.storyClose{break-inside:avoid}
- .journey .storyEnlarge i,.journeyChooser,.journey .storyClose>div{display:none}
+ .journey,.journey.orchard{margin:0;width:100%}
+ .orchardReading{display:block}
+ .orchardIndex,.orchardTools,.journey .storyEnlarge i,.journeyChooser,.orchard .folio a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.86rem;letter-spacing:0;text-transform:none}
+.orchard .folio svg{transform:rotate(180deg)}
+.orchard[dir=rtl] .folio a{font-size:1.08rem}
+.orchardIndex button{display:none}
+@media(min-width:921px) and (min-height:730px){
+ .orchard .folio a{display:none}
+ .orchard[dir=rtl] .orchardIndex a{padding-block:5px}
 }
-
-.journey .historySource{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);align-items:center;gap:clamp(26px,5vw,64px);padding:clamp(22px,4vw,48px);margin-top:clamp(30px,5vw,65px);background:#f8f5ed;border-block:1px solid var(--stone)}
-.historyQuote{text-align:center;color:#725535;font-size:.94rem}
-.journey .historyQuote blockquote{font:400 clamp(1.95rem,3.1vw,2.65rem)/1.7 Naskh,serif;color:#325654}
-.historyQuote blockquote:after,.historyQuote blockquote:before{content:'';display:block;width:112px;height:7px;background:var(--tile) center/28px 7px;opacity:.66;margin:16px auto}
-.journey .historySource h2{font-size:clamp(1.95rem,3vw,2.72rem)}
-.journey[dir=rtl] .historyQuote span{font:1.16rem/1.5 Naskh,serif}
-.journey .historySource .storyText strong{font-weight:500;color:#694a28}
-.journey .landSpread .storyText>.link{margin-bottom:12px;padding-inline:0}
-@media(max-width:759px){.journey .historySource{grid-template-columns:1fr;gap:24px;padding:18px 20px 24px}.journey .historyQuote blockquote{font-size:1.85rem}.journey .historyQuote blockquote:before{margin-top:5px}}
-.historyQuote .saidExcerpt{display:block;width:100%;max-width:445px;height:auto;margin:20px auto 15px;border:7px solid #fff;box-shadow:0 3px 15px #624c2720;mix-blend-mode:multiply}
-.journey .historySearch{grid-column:1/-1;border-top:1px solid var(--stone);padding-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px)}
-.historySource:has(.historySearch){row-gap:26px}
-.journey .historySearch h3{margin:0;font:400 1.68rem/1.2 var(--serif);color:#325654}
-.journey .historySearch p{font-size:1rem;line-height:1.65;margin:9px 0}
-.journey[dir=rtl] .historySearch h3{font:400 1.6rem/1.4 Naskh,serif}
-.journey[dir=rtl] .historySearch p{font:400 1.2rem/1.7 Naskh,serif}
-.journey .historySearch .link{white-space:normal;text-align:start;height:auto}
-@media(max-width:759px){.journey .historySearch{grid-template-columns:1fr;gap:19px}}
+ main.history{inset:0}
+ .orchardHero,.deedPair,.storyPrint,.orchardExcerpt,.orchardChart,.traditionList>div{break-inside:avoid}
+}

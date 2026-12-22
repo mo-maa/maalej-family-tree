@@ -70,6 +70,41 @@ def inspect(browser, width, height, lang):
     if ar:
         find("header .lang").click()
     assert "آل المعالج" in find(".frontPage").inner_text()
+    assert find(".homeOptions button").evaluate_all("buttons=>buttons.map(b=>b.dataset.go)") == [
+        "home", "view|History", "view|People", "view|Records"
+    ]
+    assert find('.bottomOptions [data-go="view|Tree"]').is_visible()
+    for key in ("Unfinished", "DNA"):
+        find("header .brand").click()
+        find(f'#menu [data-go="view|{key}"]').click()
+        assert find("main." + key.lower()).is_visible()
+    find('header [data-go="view|History"]').click()
+    page.evaluate("document.fonts.ready")
+    assert find(".orchard").get_attribute("dir") == ("rtl" if ar else "ltr")
+    assert find("#storyTitle").inner_text() == (
+        "الجنان على ثنيّة تنيور" if ar else "The Orchard on the Téniour Road")
+    assert find(".samplesChart li").count() == 6
+    assert find(".householdChart li").count() == 20
+    assert sum(map(int, find(".householdChart li bdi").all_text_contents())) == 401
+    assert find(".claimTree .inClaim").count() == 2
+    assert find(".traditionList>div").count() == 6
+    assert find(".sourceGroup li").count() == 21
+    assert find(".deedPair [lang=ar]").count() == find(".deedPair [lang=en]").count() == 7
+    assert find(f'.orchard a[href="#dna{suffix}"]').count() == 1
+    assert "(ref" not in find(".orchard").inner_text()
+    fits()
+    if find(".orchardIndex button").is_visible():
+        find(".orchardIndex button").click()
+    find('.orchardIndex [data-go="chapter|journeys"]').click()
+    assert page.url.endswith(f"#history{suffix}?chapter=journeys")
+    assert 80 <= find('[data-era="journeys"]').bounding_box()["y"] < 150
+    find('[data-journey="medina"]').click()
+    assert find(".journeyPin.medina").is_visible()
+    find('.orchard [data-go="chapter|appendix"]').first.click()
+    assert 80 <= find('[data-era="appendix"]').bounding_box()["y"] < 150
+    find('.orchard [data-era="appendix"] [data-go="media|q71"]').click()
+    assert find("#viewer").is_visible()
+    page.keyboard.press("Escape")
     find('header [data-go="view|Records"]').click()
     records()
     find('.collectionGuide [data-go="selectDocs|family"]').click()
@@ -129,7 +164,7 @@ def inspect(browser, width, height, lang):
     records()
     assert not errors, errors
     ctx.close()
-    print(f"PASS {width} × {height} · {lang} · navigation, records, archive, downloads", flush=True)
+    print(f"PASS {width} × {height} · {lang} · navigation, history, records, archive, downloads", flush=True)
 
 
 if __name__ == "__main__":

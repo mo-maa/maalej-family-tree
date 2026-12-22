@@ -4,7 +4,6 @@ header .homeOptions button{font-size:.91rem;padding-inline:clamp(7px,.8vw,15px)}
 [lang=ar] header .homeOptions button,[lang=ar] #menu button{font:500 1.1rem Naskh,DM;letter-spacing:0}
 header .brand i{font-size:clamp(1.18rem,2vw,1.78rem)}
 header .homeOptions button:focus-visible,button:focus-visible{outline:2px solid #806534;outline-offset:2px}
-header .homeOptions button:last-child{color:#655333}
 #menu .option{min-height:39px}
 #menu .option svg{color:#867152}
 .kinEntry,.privateLinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -52,8 +51,9 @@ header .homeOptions button:last-child{color:#655333}
 }
 @media(min-width:760px) and (max-width:1050px){
  header .upperright .search span,header .brand i{display:none}
- header .homeOptions button{font-size:.86rem;padding-inline:7px}
- header .middle{left:46%}
+ header .middle:not(:has(.homeOptions)){left:46%}
+ header:has(.homeOptions) .brand i{display:block;font-size:1.23rem}
+ header .homeOptions button{padding-inline:10px;font-size:.9rem}
  [lang=ar] header .homeOptions button{font-size:1rem}
 }
 @media(max-width:850px){
@@ -66,8 +66,8 @@ header .homeOptions button:last-child{color:#655333}
 @media(max-width:759px){
  header .middle:has(.homeOptions){max-width:100%;width:100%}
  header .homeOptions{width:100%;justify-content:space-evenly}
- header .homeOptions button{font-size:clamp(.71rem,3vw,.92rem);padding:0 3px;min-width:0}
- [lang=ar] header .homeOptions button{font-size:clamp(.85rem,3.95vw,1.15rem)}
+ header .homeOptions button{font-size:clamp(.82rem,3.5vw,.98rem);padding:0 6px;min-width:0}
+ [lang=ar] header .homeOptions button{font-size:clamp(.98rem,4.6vw,1.15rem)}
  .frontPage .familyFacts small{font-size:.75rem}
  .frontPage .foundation .link{font-size:.79rem}
  .frontPage.inArabic .foundation .link,.frontPage.inArabic .familyFacts small{font-size:.96rem}
@@ -79,8 +79,8 @@ header .homeOptions button:last-child{color:#655333}
  .collection .category button{padding:7px 9px}
 }
 @media(max-width:360px){
- header .homeOptions button{padding-inline:2px;font-size:.68rem}
- [lang=ar] header .homeOptions button{font-size:.81rem}
+ header .homeOptions button{padding-inline:3px;font-size:.79rem}
+ [lang=ar] header .homeOptions button{font-size:.95rem}
 }
 @media(max-width:380px){
  .frontPage .entryActions button{font-size:.75rem;padding:0 10px}

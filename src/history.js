@@ -65,7 +65,7 @@ const familyHistory=(()=>{
  // The story is continuous. Changing the map never hides the text.
  const routes=[
   {id:'kairouan',from:'sakiet',note:['Mohamed and his mother Fatma went to Kairouan around 1900.','رحل محمد وأمّه فاطمة إلى القيروان نحو سنة 1900.']},
-  {id:'medina',from:'sakiet',note:['The family dates Haj Mohamed’s move from Sakiet Ezzit to Medina to 1932.','تؤرّخ العائلة سفر الحاج محمد من ساقية الزيت إلى المدينة المنوّرة بسنة 1932.']},
+  {id:'medina',from:'sakiet',note:['Haj Mohamed ben Ahmed · The accounts give 1927 and 1932. Neither date has been confirmed.','الحاج محمد بن أحمد · تذكر الروايتان سنتي 1927 و1932. لم يُحسم تاريخ الرحلة.']},
   {id:'tunis',from:'sfax',note:['Most of this branch moved to Tunis in the early 1950s. Habib returned to Sfax.','انتقل أغلب أفراد هذا الفرع إلى العاصمة في أوائل الخمسينيّات. وعاد الحبيب إلى صفاقس.']}
  ];
  let selected='kairouan';
@@ -87,7 +87,7 @@ const familyHistory=(()=>{
   const image=images.x['q'+page],title=tr(en,ar);
   if(!image||base.privatePages?.includes(page))return '';
   return '<figure class="storyPrint '+cl+'">'+b('media|q'+page,
-   '<img '+(page===38?'fetchpriority="high"':'loading="lazy"')+' src="'+image+'" alt="'+esc(title)+'"><i>'+icon('expand',16)+'</i>',
+   '<img loading="lazy" style="aspect-ratio:'+({71:'1217/2391',38:'1641/1077',16:'1641/1269'})[page]+'" src="'+image+'" alt="'+esc(title)+'"><i>'+icon('expand',16)+'</i>',
    'storyEnlarge',tr('Enlarge','تكبير')+' · '+title)+'<figcaption>'+title+' '+pageLink(page)+'</figcaption></figure>'
  }
  function notes(pages,extra=''){
@@ -98,138 +98,234 @@ const familyHistory=(()=>{
   const p=get(id),label=tr(en,ar);
   return p&&!p.privateProfile?b('person|'+id,esc(label),'storyName',tr('Open profile','عرض الملفّ')+' · '+label):esc(label)
  }
- function introduction(){
-  return '<section data-era="origins" class="storyOpening"><div class="storyText"><div class="storyKicker">'+crest()+tr('Family history · Oral traditions','تاريخ العائلة · الروايات الشفوية')+'</div>'+
-   '<h1 id="storyTitle">'+tr('The Maalejs of Sfax','آل المعالج في صفاقس')+'</h1>'+
-   '<blockquote>'+tr('“My father always told me we were from the Hejaz.”','«أمّا والدي فكان دائمًا يقول لي إنّنا من الحجاز.»')+'</blockquote>'+
-   '<p>'+tr('Mohamed Maalej remembered his father’s reply. In the version many elders told, a healer came from Medina in the Hejaz. People called him <em>al-Muʿālij</em>, the healer. The family settled first in El Hamma, in southern Tunisia, then in Sfax.',
-    'حفظ محمد المعالج جواب أبيه. وفي الرواية التي تناقلها كثير من الأجداد، قدم من المدينة المنوّرة بالحجاز طبيب لُقّب بالمعالج. ونزلت العائلة أوّلًا بالحامّة في جنوب تونس ثمّ انتقلت إلى صفاقس.')+'</p>'+
-   '<p>'+tr('Abdelkader Maalej favoured another account. He believed the family came from Yemen with the migration of the Banu Hilal. The resemblance between a name in the oral tradition, al-Maali, and al-Mualla near Aden led Mohamed to wonder whether the two stories could fit together.',
-    'ورجّح عبد القادر المعالج رواية أخرى، مفادها أنّ العائلة قدمت من اليمن مع الزحف الهلالي. ولاحظ محمد الشبه بين اسم «المعالي» في إحدى الروايات واسم «المعلّا» قرب عدن، فتساءل عمّا إذا كان للروايتين أصل مشترك.')+'</p>'+
-   '<p>'+tr('No deed yet connects a named ancestor to either journey. Maalej and Muʿālij are two ways to write the same Arabic surname, المعالج.',
-   'لم نعثر بعد على وثيقة تربط جدًّا معلوم الاسم بأيّ من الرحلتين. وMaalej وMuʿālij طريقتان لكتابة لقب المعالج بالحروف اللاتينية.')+'</p>'+
-   notes([5,8,10],'<p>'+tr('The foreword and the account of the family’s origins preserve two different judgments. The map of Aden illustrates one suggestion about the name.','يعرض التقديم وفصل أصل العائلة رأيين مختلفين. وتوضّح خريطة عدن إحدى فرضيات تفسير الاسم.')+'</p>')+'</div>'+
-   scan(38,'The walls of Sfax, reproduced from a 1956 publication.','أسوار صفاقس، نقلًا عن كتاب صدر سنة 1956.','storyWall')+'</section>'+
-   '<nav class="chapterRow" aria-label="'+tr('Jump to a period','انتقل إلى فترة')+'">'+[
-    ['early','1598 · The first mention','1598 · أوّل ذكر'],['family','1700s · Ahmed’s line','القرن 18 · فرع إحمد'],
-    ['office','1878 · The sheikhs','1878 · المشايخ'],['journeys','1900–1950s · Journeys','1900–الخمسينيّات · الرحلات'],['archive','2002–2027 · The tree','2002–2027 · الشجرة']
-   ].map(([key,en,ar])=>b('chapter|'+key,tr(en,ar),'link')).join('')+'</nav>'
+ const text=orchardText;
+ const chapters=[
+  ['introduction','Introduction','مقدّمة'],
+  ['origins','What the elders said','روايات الكبار'],
+  ['lineage','The paternal line','السلالة الأبويّة'],
+  ['early','Saïd of Sfax, 1598','سعيد المعالج سنة 1598'],
+  ['family','Ahmed and the orchard','أحمد والجنان'],
+  ['office','Forty households','أربعون أسرة'],
+  ['journeys','The road to Medina','الطريق إلى المدينة'],
+  ['archive','Drawing the tree','رسم الشجرة'],
+  ['accounts','Weighing the accounts','موازنة الروايات'],
+  ['sources','Sources','المصادر'],
+  ['appendix','The claim of 1873','دعوى سنة 1873']
+ ];
+ function jump(key,label,cls=''){
+  return '<a class="'+cls+'" href="'+sectionURL('History','?chapter='+key)+'" data-go="chapter|'+key+'">'+label+'</a>'
  }
- function children(){
-  const sons=[['a1','Haj Ibrahim','الحاج إبراهيم'],['a100','Saïd','سعيد'],['b1','Haj Ahmed','الحاج إحمد'],['b2','M’hamed the merchant','التاجر امحمد']];
-  const daughters=[['fatouma','Fatouma','فطومة'],['amna','Amna','آمنة']];
-  const list=group=>group.map(r=>relative(...r)).join(tr(', ','، '));
-  return '<details class="storyChildren"><summary>'+tr('Haj M’hamed’s six children','أبناء الحاج امحمد الستّة')+'</summary><dl>'+
-   '<dt>'+tr('With Khadija Maalej','من خديجة المعالج')+'</dt><dd>'+list(sons)+'</dd>'+
-   '<dt>'+tr('With Aouicha Ayadi','من عويشة العيّادي')+'</dt><dd>'+list(daughters)+'</dd></dl>'+
-   b('focus|root1',icon('branch',16)+tr('Explore this branch','تصفّح هذا الفرع'),'link')+'</details>'
+ function contents(){
+  const label=tr('Contents','المحتويات');
+  const list=chapters.map(([key,en,ar],n)=>jump(key,'<span>'+String(n+1).padStart(2,'0')+'</span>'+tr(en,ar))).join('');
+  return '<nav class="orchardIndex" aria-label="'+label+'" data-era="contents">'+
+   '<h2>'+label+'</h2><button type="button" aria-controls="orchardChapters" aria-expanded="false">'+
+   label+icon('down',16)+'</button><div id="orchardChapters">'+list+'</div></nav>'
  }
- function earlierName(){
-  const citation=base.evidence.find(r=>r.key==='sfax1598');
-  return '<section class="historySource" data-era="early"><div class="historyQuote">'+
-   '<blockquote dir="rtl" lang="ar">«سعيد المعالج من صفاقس»</blockquote>'+
-   '<a href="'+esc(citation.url)+'" target="_blank" rel="noopener noreferrer"><img class="saidExcerpt" loading="lazy" src="'+images.x.said1598+'" alt="'+tr('Open the printed passage naming Saïd on page 307','اقرأ نصّ السؤال الذي يذكر سعيدًا في الصفحة 307')+'"></a>'+
-   '<span>'+tr('Ibn ʿAẓẓūm, <cite>Kitāb al-Ajwiba</cite> · Vol. 10, p. 307','ابن عظّوم، كتاب الأجوبة · ج 10، ص 307')+'</span></div>'+
-   '<div class="storyText"><h2>'+tr('Saïd of Sfax, 1598','سعيد من صفاقس سنة 1598')+'</h2>'+
-   '<p>'+tr('In April 1598, Ibrahim al-Anshali asked Ibn ʿAẓẓūm about his son Atiyya. The governor had heard a complaint about payment for a sheep in Souk al-Attarine. The question names “Saïd Maalej of Sfax” as “his wife’s brother”. It is unclear whose wife is meant. The passage gives no name for Saïd’s father or children.',
-    'في أفريل 1598، سأل إبراهيم الأنشلي الفقيه ابن عظّوم في شأن ابنه عطيّة بعدما سمع القائد بسوق العطّارين شكوى بشأن ثمن شاة. وورد في السؤال «مع أخي زوجته سعيد المعالج من صفاقس». ولا يتّضح إلى من يعود الضمير. ولم يذكر النصّ اسم أخت سعيد ولا اسم أبيه أو أحد من أبنائه.')+'</p>'+
-   '<p>'+tr('<strong>We have yet to establish a family connection between Saïd and Ahmed.</strong>',
-    '<strong>لم تثبت بعد صلة نسب بين سعيد وإحمد والد الحاج امحمد.</strong>')+'</p>'+
-   '<div class="docActions">'+b('recordPage|'+citation.index,icon('book',16)+tr('The 1598 record','وثيقة سنة 1598'),'soft')+
-   dnaSource(citation.url,tr('Read page 307','اقرأ الصفحة 307'))+'</div>'+
-   '<div class="citationGroup">'+documentArchive.flag()+documentArchive.btn('said',...archiveTrails.said)+proofDesk.trail('said')+'</div></div>'+
-   '<div class="historySearch"><div><h3>'+tr('A clue in the marriage records','خيط في رسوم الزواج')+'</h3><p>'+
-   tr('A marriage or inheritance deed naming Saïd’s sister could identify their parents. On Ahmed’s side, the family book asks us to look for three names in other branches around 1700–1730. They are Abdellatif, Mohamed the Qur’an reciter and Ahmed himself.',
-   'قد يكشف عقد زواج أخت سعيد أو رسم تركة الأسرة اسم أبيهما. وفي فرع إحمد، دعا مؤلّف الشجرة إلى البحث في الفروع الأخرى بين 1700 و1730 عن ثلاثة أسماء، هي عبد اللطيف والقارئ محمد وإحمد نفسه.')+
-   '</p>'+pageLink(40)+'</div><div><h3>'+tr('Five deeds to read next','خمسة رسوم تستحقّ البحث')+'</h3><p>'+
-   tr('The Tunisian National Archives catalogue lists five endowment deeds from 1706–1730 in three of the 18 Sfax files. The descriptions give no Maalej name. The deeds could name neighbours, heirs or witnesses.',
-   'يُحصي فهرس الأرشيف الوطني خمسة رسوم وقف بين 1706 و1730 في ثلاثة من أصل 18 ملفًّا تخصّ صفاقس. لا يرد لقب المعالج في الفهرس، وقد تذكر الرسوم نفسها أسماء جيران أو ورثة أو شهود.')+
-   '</p>'+sfaxLink()+'<details><summary>'+tr('1739 · Sfax in the port registers','1739 · صفاقس في دفاتر الملاحة')+'</summary><p>'+tr('Five charters in the French consular register at Tunis mention Sfax, sometimes written Esfaxe. They show the city’s trading connections. None names a Maalej.','تذكر خمسة عقود في سجلّ القنصلية الفرنسية بتونس صفاقس، وترد أحيانًا بصيغة Esfaxe. تشهد العقود على صلات المدينة التجارية، ولا تسمّي أحدًا من عائلة المعالج.')+'</p>'+documentArchive.btn('trade',...archiveTrails.trade)+'</details></div></div></section>'
+ // Only the essay’s text, emphasis and numbered source references are allowed.
+ function inline(copy){
+  const profile=copy.includes('{contributor}')&&!discreet&&$('#dnaCredit')?.textContent;
+  const person=profile?get(JSON.parse(profile).profile):null;
+  const author=person&&!person.privateProfile?tr(person.en,person.ar):tr('a family member','أحد أفراد العائلة');
+  return esc(copy)
+   .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')
+   .replace(/\[([^\]]+)\]\(person:([a-z0-9]+)\)/g,(_,label,id)=>relative(id,label,label))
+   .replace(/\[([^\]]+)\]\((ref\d+)\)/g,(_,label,ref)=>{
+    const url=text.links[ref];
+    if(url?.startsWith('page:'))return b('page|'+url.slice(5),label,'storyName');
+    if(url?.startsWith('#')){
+     const [hash,params]=url.split('?');
+     const to=hash+tr('',hash==='#'?'ar':'-ar')+(params?'?'+params:'');
+     return '<a href="'+esc(to)+'">'+label+'</a>'
+    }
+    if(!url?.startsWith('https://'))return label;
+    return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+   }).replace('{contributor}','<bdi>'+esc(author)+'</bdi>')
  }
- function land(){
-  const son=relative('root1','Haj M’hamed','الحاج امحمد'),father=relative('founder','Ahmed Maalej','إحمد المعالج');
-  return '<section class="familySpread landSpread" data-era="family"><div class="storyText">'+
-   '<div class="eraLabel">'+tr('18th century · Sfax','القرن الثامن عشر · صفاقس')+'</div><h2>'+tr('A question about an inheritance','سؤال عن الميراث')+'</h2>'+
-   '<p>'+tr('“Did you inherit a share of the family endowment?” For generations that question helped relatives in Sfax place one another. A share pointed towards the descendants of '+son+', known as <em>al-Muhabbis</em>, the man who set property aside for his family.',
-   '«هل لك ميراث من الحُبس؟» بهذا السؤال كان أفراد العائلة في صفاقس يستدلّون على قرابة بعضهم من بعض. فمن كان له نصيب في الحُبس يُحتمل أن يكون من ذرّية '+son+'، الذي عُرف بالمحبّس لأنّه حبّس أملاكًا على عائلته.')+'</p>'+
-   '<p>'+tr('His father, '+father+', is the earliest named ancestor in this line. The book puts Ahmed’s birth around 1730 in one passage and 1740 in the chart. We have no record of his birthplace or parents.',
-   'وأبوه '+father+' أقدم جدّ نعرف اسمه في هذا الفرع. يقدّر الكتاب مولده بنحو 1730 في النصّ ونحو 1740 في الرسم. ولا نملك قيدًا يحدّد موطنه أو يسمّي والدَيه.')+'</p>'+
-   children()+
-   '<h3>'+tr('Around 1800 · Other branches','نحو 1800 · فروع أخرى')+'</h3><p>'+
-   tr('Another Ahmed appears as the father of the brothers Salem and Ali. The charts also trace lines to Mansour and Hammouda. The documents needed to join these branches to Haj M’hamed’s line have yet to surface.',
-   'يظهر إحمد آخر أبًا للأخوين سالم وعلي. وتتّبع الرسوم أيضًا نسل منصور وحمّودة. وما زلنا نبحث عن الوثائق التي تصل هذه الفروع بفرع الحاج امحمد.')+'</p>'+
-   notes([8,11,12,40,41])+'</div>'+
-   scan(16,'Each fork in the painted tree leads to another household.','تفاصيل من مشجّرة العائلة المرسومة باليد.','storyTree')+'</section>'+
-   '<section class="familySpread routeSpread" data-era="documents"><div class="storyText"><div class="eraLabel">1828 – 1873</div>'+
-   '<h2>'+tr('Three names in the margin','ثلاثة أسماء في حاشية')+'</h2>'+
-   '<p>'+tr('In a commentary on metaphor, Abdelkader Maalej found a family name. His foreword identifies the copyist in January 1828 as Mohamed, son of Haj Mohamed, son of Ahmed Maalej. The manuscript itself has yet to be examined. Its last lines could help distinguish the copyist from his namesakes.',
-   'عثر عبد القادر المعالج في حاشية كتاب في علوم الاستعارة على اسم من العائلة. يذكر في التقديم أنّ الناسخ في جانفي 1828 هو محمد بن الحاج محمد بن إحمد المعالج. ونحتاج إلى معاينة خاتمة المخطوط لتمييز الناسخ ممّن يحملون اسمه.')+'</p>'+
-   '<h3>'+tr('1873 · A copy of a death record','1873 · نسخة حجّة وفاة')+'</h3><p>'+
-   tr('The copy names Haj M’hamed as the son of Ahmed. By the time it was issued in 1873, two of his sons, Haj Ibrahim and Haj Ahmed, had also died. Haj M’hamed’s own death date remains unknown.',
-   'تسمّي النسخة الحاج امحمد بن إحمد. وعند استخراجها سنة 1873 كان ابناه الحاج إبراهيم والحاج إحمد قد توفّيا أيضًا. أمّا تاريخ وفاة الحاج امحمد نفسه فمجهول.')+'</p>'+
-   '<p>'+tr('The text describes an orchard, possibly on the Téniour road. In Sakiet Ezzit the family remembered a country house, a <em>borj</em>, on land now occupied by El Ons. Only a comparison of boundaries and neighbours can tell us whether the orchard was there.',
-   'يصف النصّ جنانًا قد يكون على ثنيّة تنيور. وفي ساقية الزيت تتذكّر العائلة برجًا على أرض أُقيم عليها اليوم حيّ الأنس. ولنعرف إن كان الجنان هناك نحتاج إلى مقارنة الحدود وأسماء الجيران.')+'</p>'+
-   '<div class="citationGroup">'+proofDesk.trail('ahmed')+b('recordPage|'+base.evidence.find(r=>r.key==='teniour').index,icon('book',16)+tr('Orchard records','وثائق الجنان'),'link')+'</div>'+
-   notes([5,8,9,12,71])+'</div>'+scan(71,'The copy made in 1873. The first lines name father and son.','نسخة سنة 1873. يرد اسم الأب والابن في الأسطر الأولى.','storyDeed')+'</section>'
+ const line=pair=>inline(tr(...pair));
+ function paras(section,first=1,end){
+  return text[section].slice(first,end).map((p,i)=>'<p data-read="'+section+'-'+(first+i)+'">'+line(p)+'</p>').join('')
  }
- function office(){
-  const mekni=base.evidence.find(r=>r.url?.includes('AAlexandrina-036191/page/n169/')||r.locator?.includes('AAlexandrina-036191/page/n169/'));
-  return '<section class="archiveStrip" data-era="office"><div class="storyText"><div class="eraLabel">1878 – 1879</div><h2>'+tr('A name in the almanac','اسم في تقويم الدولة')+'</h2>'+
-   '<img loading="lazy" src="'+images.x.sheikhs+'" alt="'+tr('Si Ahmed Maalej in the list of Sfax sheikhs','سي أحمد المعالج ضمن مشايخ صفاقس')+'"><p>'+
-   tr('The state almanac for 1296 AH lists Si Ahmed Maalej fourth among the sheikhs of Sfax. The entry gives his office but omits his father’s name. The family remembered a Sheikh Ahmed, son of M’hamed the merchant. Was this the same man?',
-   'يَرِد «سي أحمد المعالج» رابعًا بين مشايخ صفاقس في تقويم سنة 1296 هـ. يحدّد النصّ خطّته ولا يسمّي أباه. وتتذكّر العائلة شيخًا يُدعى إحمد بن التاجر امحمد. فهل هو صاحب الاسم الوارد في التقويم؟')+'</p>'+
-   '<div class="citationGroup">'+documentArchive.flag()+documentArchive.btn('sheikhs',...archiveTrails.sheikhs)+'</div></div>'+
-   '<div class="storyText"><div class="eraLabel">1885 – 1890</div><h2>'+tr('Forty households','أربعون عائلة')+'</h2><p>'+
-   tr('Historian Abdelwahed Mekni counted forty Maalej households in Sfax using records compiled in 1885 and revised in 1890. His table gives a sense of how widely the name was shared in the city. It gives us no way to place all forty households on one tree.',
-   'أحصى المؤرّخ عبد الواحد المكني أربعين أسرة تحمل لقب المعالج في صفاقس اعتمادًا على دفاتر أُعدّت سنة 1885 ونُقّحت سنة 1890. يبيّن العدد مدى انتشار اللقب في المدينة، أمّا تحديد صلات القرابة بين هذه الأسر فيحتاج إلى وثائق أخرى.')+'</p><p>'+
-   tr('The original folios could show which men lived near one another. Comparing those names with marriage contracts and estate inventories may let us recognise a household in more than one record.',
-   'قد تكشف أوراق الدفتر الأصلي أسماء المتجاورين. وبمقارنتها بعقود الزواج ورسوم التركات يمكن تتبّع الأسرة الواحدة في أكثر من وثيقة.')+'</p>'+
-   (mekni?b('recordPage|'+mekni.index,icon('book',15)+tr('Mekni · Table 37','المكني · الجدول 37'),'link'):'')+notes([9])+'</div></section>'
+ function section(key,content){
+  const n=chapters.findIndex(([id])=>key===id)+1;
+  return '<section class="orchardChapter" data-era="'+key+'" aria-labelledby="orchard-'+key+'">'+
+   '<div class="folio"><span>'+String(n).padStart(2,'0')+'</span>'+jump('contents',tr('Contents','المحتويات')+icon('down',14))+'</div>'+
+   '<h2 id="orchard-'+key+'">'+line(text[key][0])+'</h2>'+content+'</section>'
  }
- function journeys(){
-  const mohamed=relative('d6','Mohamed','محمد'),sheikh=relative('b10','Haj Mohamed ben Ahmed','الحاج محمد بن أحمد'),habib=relative('c18','Habib','الحبيب');
-  const event=(en,ar,english,arabic)=>'<h3>'+tr(en,ar)+'</h3><p>'+tr(english,arabic)+'</p>';
-  return '<section class="familySpread routeSpread" data-era="journeys"><div class="storyText"><h2>'+tr('Three journeys from Sfax','ثلاث رحلات من صفاقس')+'</h2>'+
-   event('Around 1900 · Kairouan','نحو 1900 · القيروان','Around the turn of the century, '+mohamed+' of the Mansour branch moved to Kairouan with his mother Fatma. He returned to Sfax on visits. His cousin Mahmoud travelled the other way, keeping the two households in touch.',
-   'قرابة مطلع القرن العشرين انتقل '+mohamed+' من فرع منصور إلى القيروان مع أمّه فاطمة. وظلّ يتردّد على صفاقس ويزوره قريبه محمود في القيروان، فاستمرّ التواصل بين البيتين.')+
-   event('1932 · Medina','1932 · المدينة المنوّرة','According to the family history, '+sheikh+' left for Medina. He had held a local office in Tunisia. His nephew and son-in-law Ali succeeded him in Sakiet Ezzit. The records of the office preserve Ali’s name. The search for Haj Mohamed’s arrival in the Hejaz is still open.',
-   'يروي كتاب العائلة أنّ '+sheikh+' هاجر إلى المدينة المنوّرة. وكان يتولّى المشيخة في تونس، فخلفه في ساقية الزيت ابن أخته وصهره علي. حفظت وثائق المشيخة اسم علي، وما زلنا نبحث عمّا يوثّق وصول الحاج محمد إلى الحجاز.')+
-   medinaLink()+
-   event('Early 1950s · Tunis','أوائل الخمسينيّات · تونس العاصمة','Most of Mohamed ben Salem’s branch settled in Tunis. '+habib+' returned to Sfax, where he owned a leather bag factory.',
-   'استقرّ أغلب أفراد فرع محمد بن سالم في تونس العاصمة. وعاد '+habib+' إلى صفاقس حيث كان يملك مصنعًا للحقائب الجلدية.')+
-   notes([9,31,32,34,41,47,53,54],'<p>'+tr('The accounts put the Kairouan move on either side of 1900. The map joins reported endpoints. The routes themselves remain unknown. Coastlines from Natural Earth.',
-   'تختلف الروايات في تحديد الانتقال إلى القيروان بين أواخر القرن التاسع عشر وأوائل القرن العشرين. تصل الخريطة بين الأماكن المذكورة دون تحديد الطريق الفعلي. مصدر السواحل Natural Earth.')+'</p>'+
-   '<div class="citationGroup">'+documentArchive.btn('medina',...archiveTrails.medina)+documentArchive.btn('waqf',...archiveTrails.waqf)+'</div>')+
-   '</div>'+mapPanel()+'</section>'
+ function opening(){
+  const photo=tr('Olive harvest, colorized from page 52','جني الزيتون، تلوين لصورة من الصفحة 52');
+  const deed=tr('The orchard claim, 1873 · Page 71','دعوى الجنان سنة 1873 · الصفحة 71');
+  return '<div class="orchardHero" data-era="top"><div class="orchardHeading">'+
+   '<div class="orchardPlace">'+oliveSprig()+tr('Sfax &nbsp; · &nbsp; Tunisia','صفاقس &nbsp; · &nbsp; تونس')+oliveSprig()+'</div>'+
+   '<h1 id="storyTitle">'+tr('The Orchard on the Téniour Road','الجنان على ثنيّة تنيور')+'</h1>'+
+   '<p>'+tr('A history of the Maalej of Sfax','من تاريخ آل المعالج في صفاقس')+'</p>'+
+   '<div class="orchardBy"><bdi dir="ltr">@Ameen</bdi><span>·</span><time datetime="2026-12-22">'+tr('December 22, 2026','22 ديسمبر 2026')+'</time></div>'+
+   '</div><figure class="orchardPlates"><div>'+
+   b('media|q52','<img fetchpriority="high" src="'+(images.x.colour3||images.x.q52)+'" alt="'+photo+'">','harvestPlate',tr('Open original photograph','عرض الصورة الأصليّة'))+
+   b('media|q71','<img fetchpriority="high" src="'+images.x.q71+'" alt="'+deed+'"><i>'+icon('expand',15)+'</i>','deedPlate',tr('Enlarge the 1873 claim','تكبير وثيقة سنة 1873'))+
+   '</div><figcaption>'+tr('Olive harvest, colorized','جني الزيتون، صورة ملوّنة')+' · '+jump('appendix',tr('Read the 1873 claim','اقرأ دعوى سنة 1873'))+'</figcaption></figure></div>'
  }
- function reunion(){
-  const doctor=relative('a6','Dr Mohsen Maalej','الدكتور محسن المعالج'),shopkeeper=relative('a107','Abdelmajid Maalej','عبد المجيد المعالج');
-  return '<section class="familySpread reunionSpread" data-era="archive"><div class="storyText"><div class="eraLabel">2002 – 2018</div><h2>'+tr('Names on slips of paper','أسماء على قصاصات ورق')+'</h2>'+
-   '<p>'+tr('Some younger Maalejs in Kairouan had never heard of their family’s ties to Sfax.',
-    'نشأ بعض شبّان المعالج في القيروان وهم لا يعرفون أنّ أصل عائلتهم من صفاقس.')+'</p>'+
-   '<p>'+tr('When a patient shared his surname, '+doctor+' would ask about their relatives after the consultation. He wrote their names on slips of paper for his brother Mohamed. That’s how Mohamed learned of the Kairouan branch.',
-    'كان '+doctor+'، إذا جاءه مريض يحمل لقب المعالج، يسأله بعد العلاج عن أهله. وكان يدوّن أسماءهم على قصاصات ورق يسلّمها إلى أخيه محمد الذي كان يُعدّ شجرة العائلة. وهكذا سمع محمد لأوّل مرّة بفرع القيروان.')+'</p>'+
-   '<p>'+tr('In 2002, Mohamed visited '+shopkeeper+' at his shop on Rue de la Grande Mosquée in Sfax. Soon, Abdelmajid was sending names to Mohamed in Tunis. The first edition of the family tree appeared in 2007. Relatives then came forward with whole branches to add to the 2018 edition.',
-    'وفي سنة 2002، زار محمد '+shopkeeper+' في حانوته بنهج الجامع الكبير بصفاقس. وبدأ عبد المجيد يراسله بما يجمعه من أسماء. وبعد صدور الطبعة الأولى سنة 2007، دلّهما الأقارب على فروع كاملة أُضيفت إلى طبعة 2018.')+'</p>'+
-   notes([1,6,7,9,11,40,75],'<p>'+tr('Mohamed kept the names people used at home. On page 7 he explains why a woman known as Douja appears as Douja, without changing it to Khadija.', 'حافظ محمد على الأسماء التي ينادي بها أهل البيت أصحابها. وفي الصفحة السابعة يوضح أنّه إذا وجد اسم «دوجة» كتبه كما هو، من دون أن يغيّره إلى «خديجة».')+'</p>')+'</div>'+'<figure class="storyPrint bookCover">'+b('page|1','<img loading="lazy" src="'+images.p[1]+'" alt="'+tr('Cover of the second edition','غلاف الطبعة الثانية')+'">','storyEnlarge')+'<figcaption>'+tr('Mohamed Maalej · Second edition, Sfax, 2018','محمد المعالج · الطبعة الثانية، صفاقس، 2018')+'</figcaption></figure>'+'</section>'
+ const tools=(...links)=>'<div class="orchardTools">'+links.join('')+'</div>';
+ const trail=key=>documentArchive.btn(key,...archiveTrails[key]);
+ function graphic(title,rows,caption,cls=''){
+  return '<figure class="orchardChart '+cls+'"><h3>'+title+'</h3><ol>'+rows+'</ol><figcaption>'+caption+'</figcaption></figure>'
  }
- function closing(){
-  return '<section class="storyClose storyText" data-era="digital"><div class="eraLabel">2027</div><h2>'+tr('A family archive online','أرشيف العائلة على الإنترنت')+'</h2><p>'+
-   tr('Mohammed Nabil Mohammed Maalej first heard about the tree from his great-uncle Abdelkader. The 2027 digitization project brings the charts together with deeds, newspapers and family accounts. Relatives can now follow a name back to its source or contribute a missing document.',
-   'تعرّف محمد نبيل محمد المعالج على الشجرة أوّل مرّة من عمّ أبيه عبد القادر. ويجمع مشروع الرقمنة لسنة 2027 بين المشجّرات والعقود والصحف وروايات العائلة. ويمكن اليوم تتبّع الاسم إلى مصدره والمساهمة بوثيقة مفقودة.')+'</p>'+
-   '<div>'+b('roots',icon('search',16)+tr('Find your roots','اكتشف جذورك'),'solid')+
-   b('view|Unfinished',icon('branch',16)+tr('Open questions','أسئلة مفتوحة'),'soft')+
-   b('view|Timeline',icon('clock',16)+tr('Family timeline','التسلسل الزمني'),'link')+'</div></section>'
+ function bar(name,value,width,highlight,ratio=''){
+  return '<li'+(highlight?' class="isFamily"':'')+'><span>'+name+'</span><i aria-hidden="true"><i style="width:'+width+'%"></i></i>'+
+   '<bdi dir="ltr">'+value+'</bdi>'+(ratio?'<small>'+ratio+'</small>':'')+'</li>'
+ }
+ function paternalChart(){
+  const rows=samples.filter(s=>s[0]!=='Iberia').map(([en,ar,,,n,total])=>{
+   const pct=100*n/total;
+   return bar(en==='Oran'?tr('Oran, Algeria','وهران، الجزائر'):tr(en,ar),pct.toFixed(1)+'%',pct,en==='Tunisia',n+tr(' of ',' من ')+total)
+  }).join('');
+  return graphic(tr('E-M183 in six study samples','السلالة E-M183 في ستّ عيّنات'),rows,
+   tr('Share of men carrying the marker in each sample, from west to east. ','نسبة الرجال حاملي العلامة في كلّ عيّنة من الغرب إلى الشرق. ')+
+   '<a href="'+researchPaper+'" target="_blank" rel="noopener noreferrer">'+tr('Solé-Morata et al., 2017 · Table 1','سولي موراتا وآخرون، 2017 · الجدول 1')+'</a>','samplesChart')
+ }
+ function households(){
+  const source=base.evidence.find(r=>r.url?.includes('AAlexandrina-036191/page/n169/')||r.locator?.includes('AAlexandrina-036191/page/n169/'));
+  const list=[
+   ['Kharrat','الخرّاط',50],['Maalej','المعالج',40],['Zouari','الزواري',40],['Kammoun','كمّون',30],['Triki','التريكي',30],
+   ['Ayadi','العيّادي',25],['Damak','دمّق',25],['Fakhfakh','الفخفاخ',25],['Fourati','الفراتي',19],['Cheikhrouhou','شيخ روحه',15],
+   ['Mnif','منيف',15],['Smaoui','السماوي',15],['Chaabouni','الشعبوني',12],['Charfi','الشرفي',10],['Megdiche','مقديش',10],
+   ['Siala','سيالة',10],['Mezghanni','المزغنّي',9],['Sellami','السلامي',8],['Zahhaf','الزحّاف',8],['Zribi','الزريبي',5]
+  ];
+  return graphic(tr('401 households in 20 families of Sfax','401 أسرة من عشرين عائلة صفاقسيّة'),
+   list.map(([en,ar,n])=>bar(tr(en,ar),n,n*2,en==='Maalej')).join(''),
+   tr('The Maalej and Zouari families shared second place. French Residency count of 1885, revised in 1890. ','تقاسم آل المعالج وآل الزواري المرتبة الثانية. إحصاء الإقامة الفرنسيّة لسنة 1885، نُقّح سنة 1890. ')+
+   (source?b('recordPage|'+source.index,tr('Mekni, 1996 · Table 37','المكني، 1996 · الجدول 37'),'storyName'):''),'householdChart')
+ }
+ function diagram(){
+  function node(id,en,ar,notesEn,notesAr,children=''){
+   const party=id==='a2'||id==='a100';
+   const title=id==='daughters'?relative('fatouma','Fatouma','فطومة')+tr(' and ',' و')+relative('amna','Amna','آمنة'):relative(id,en,ar);
+   return '<li><div'+(party?' class="inClaim"':'')+'>'+title+'<small>'+tr(notesEn,notesAr)+'</small></div>'+
+    (children?'<ul>'+children+'</ul>':'')+'</li>'
+  }
+  const family=node('daughters','','','Daughters, excluded from the endowment','ابنتاه، لم يشملهما الحبس')+
+   node('b1','Haj Ahmed','الحاج أحمد','Died by early 1845','توفّي بحلول مطلع 1845')+
+   node('a1','Haj Ibrahim','الحاج إبراهيم','Died on pilgrimage in the Hejaz by early 1845','توفّي حاجًّا بالحجاز قبل شهادة 1845',
+    node('a2','Mohamed Taïeb','محمد الطيب','Claimant, great-grandfather of the tree’s author','صاحب الدعوى، الجدّ الأعلى لمؤلّف الشجرة'))+
+   node('a100','Saïd','سعيد','Seller, uncle and stepfather of Mohamed Taïeb','البائع وعمّ محمد الطيب وزوج أمّه')+
+   node('b2','M’hamed the merchant','امحمد التاجر','Possible copyist of the 1828 manuscript','لعلّه ناسخ مخطوط سنة 1828',
+    node('b13','Mohamed','محمد','Line of Sheikhs Ali and Salah','من نسله الشيخان علي وصالح')+
+    node('b3','Sheikh Ahmed','الشيخ أحمد','Possibly the sheikh of 1878. Father of Haj Mohamed ben Ahmed.','لعلّه شيخ سنة 1878، والد الحاج محمد بن أحمد.'));
+  const trunk=node('founder','Ahmed Maalej','أحمد المعالج','Born around 1730 or 1740','وُلد نحو 1730 أو 1740',
+   node('root1','Haj M’hamed','الحاج امحمد','The endower, husband of Khadija Maalej and Aouicha Ayadi. Died by early 1845.','المحبّس، زوج خديجة المعالج وعويشة العيّادي. توفّي بحلول مطلع 1845.',family));
+  return '<figure class="claimTree"><h3>'+tr('Four generations, one orchard','أربعة أجيال وجنان واحد')+'</h3>'+
+   '<ul>'+trunk+'</ul><p>'+tr('In 1873 Mohamed Taïeb challenged Saïd’s sale. The margin appears to record a dismissal in 1876.','اعترض محمد الطيب على بيع عمّه سعيد سنة 1873. ويبدو أنّ الهامش يسجّل إسقاط الدعوى سنة 1876.')+'</p>'+
+   '<figcaption>'+tr('The two parties appear in blue. Selected descendants from the family book.','طرفا الدعوى باللون الأزرق. فروع مختارة من كتاب العائلة.')+
+   tools(pageLink(8),pageLink(12),pageLink(71),b('focus|root1',icon('branch',16)+tr('Explore this branch','تصفّح هذا الفرع'),'link'))+'</figcaption></figure>'
+ }
+ function accounts(){
+  const [labels,...rows]=text.traditions.map(pair=>tr(...pair));
+  const list=rows.map(([title,...cells])=>'<div><h3>'+esc(title)+'</h3><dl>'+cells.map((s,i)=>
+   '<dt>'+esc(labels[i+1])+'</dt><dd>'+esc(s)+'</dd>').join('')+'</dl></div>').join('');
+  return section('accounts',paras('accounts',1,2)+'<div class="traditionList">'+list+'</div>'+paras('accounts',2)+
+   '<ul class="orchardLeads">'+text.leads.map(pair=>'<li>'+line(pair)+'</li>').join('')+'</ul>'+
+   '<blockquote class="orchardEnd">'+oliveSprig()+line(text.ending[0])+'</blockquote>'+
+   tools(b('roots',icon('search',16)+tr('Find your roots','اكتشف جذورك'),'soft'),b('view|Unfinished',icon('branch',16)+tr('Open questions','أسئلة مفتوحة'),'link'),
+    b('view|Timeline',icon('clock',16)+tr('Family timeline','التسلسل الزمني'),'link')))
+ }
+ function sources(){
+  return section('sources',paras('sources')+text.bibliography.map(([label,...sources])=>
+   '<div class="sourceGroup"><h3>'+line(label)+'</h3><ul>'+sources.map(pair=>'<li>'+line(pair)+'</li>').join('')+'</ul></div>').join(''))
+ }
+ function appendix(){
+  const titles=['الورثة','التحبيس','المستحقّون','التحصين','البيع','الطلب','الهامش'];
+  const entries=text.deed.map(([en,ar],i)=>{
+   const english='<div lang="en" dir="ltr">'+inline(en)+'</div>';
+   const arabic='<div lang="ar" dir="rtl"><strong>'+titles[i]+'</strong> '+esc(ar)+'</div>';
+   return '<div class="deedPair" data-read="deed-'+i+'">'+tr(english+arabic,arabic+english)+'</div>'
+  });
+  return section('appendix',paras('appendix')+
+   tools(b('media|q71',icon('expand',16)+tr('Enlarge the original scan','تكبير صورة الوثيقة'),'soft'),pageLink(71),proofDesk.trail('death-copy'))+
+   '<div class="deedColumns"><div>'+tr('English translation','النصّ العربي كما قُرئ')+'</div><div>'+tr('Arabic as read','الترجمة الإنجليزيّة')+'</div></div>'+
+   entries.join('')+tools(jump('top',tr('Back to the title','العودة إلى العنوان')),b('contribute',icon('add',16)+tr('Contribute a correction','اقترح تصحيحًا'),'link')))
+ }
+ function evidence(){
+  const row=base.evidence.find(r=>r.key==='sfax1598');
+  return '<figure class="orchardExcerpt"><a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer">'+
+   '<img loading="lazy" width="1620" height="317" src="'+images.x.said1598+'" alt="'+tr('Saïd Maalej of Sfax in the printed text','سعيد المعالج من صفاقس في النصّ المطبوع')+'"></a>'+
+   '<blockquote lang="ar" dir="rtl">«سعيد المعالج من صفاقس»</blockquote><figcaption>'+
+   tr('Ibn ʿAẓẓūm, <cite>Kitāb al-Ajwiba</cite> · Vol. 10, p. 307','ابن عظّوم، كتاب الأجوبة · ج 10، ص 307')+'</figcaption></figure>'+
+   tools(b('recordPage|'+row.index,icon('book',16)+tr('The 1598 record','وثيقة سنة 1598'),'link'),trail('said'),proofDesk.trail('said'))
+ }
+ function chaptersBody(){
+  const orchard=base.evidence.find(r=>r.key==='teniour');
+  return '<div class="orchardBody">'+
+   '<div class="orchardLead" data-era="introduction">'+paras('opening',0)+'</div>'+
+   section('origins',paras('origins')+notes([5,8,10]))+
+   section('lineage',paras('lineage',1,2)+paternalChart()+paras('lineage',2))+
+   section('early',paras('early',1,3)+evidence()+paras('early',3)+
+    '<p class="readingNote">'+tr('No document yet links Saïd of Sfax to Ahmed, the earliest named ancestor of this branch.','لم تثبت بعد صلة نسب بين سعيد المعالج من صفاقس وأحمد، أقدم جدّ معروف بالاسم في هذا الفرع.')+'</p>'+
+    tools(sfaxLink(),trail('trade'),pageLink(40)))+
+   section('family',paras('family',1,3)+'<div data-era="documents">'+
+    scan(71,'The claim and its marginal note.','نصّ الدعوى وما كُتب بهامشها.','deedInset')+paras('family',3,6)+'</div>'+
+    diagram()+paras('family',6)+tools(jump('appendix',tr('Compare the Arabic and English texts','قارن النصّ العربي بالترجمة الإنجليزيّة')),
+     proofDesk.trail('ahmed'),orchard?b('recordPage|'+orchard.index,icon('book',15)+tr('Orchard records','وثائق الجنان'),'link'):'')+notes([5,8,9,12,71,72]))+
+   section('office',paras('office',1,3)+
+    '<figure class="orchardExcerpt"><img loading="lazy" width="1020" height="381" src="'+images.x.sheikhs+'" alt="'+tr('Si Ahmed Maalej among the sheikhs of Sfax','سي أحمد المعالج ضمن مشايخ صفاقس')+'"><figcaption>'+
+    tr('State almanac · 1296 AH, page 101','تقويم الدولة · 1296 هـ، ص 101')+'</figcaption></figure>'+
+    tools(documentArchive.flag(),trail('sheikhs'))+paras('office',3,4)+scan(38,'The walls of Sfax in a 1956 publication.','أسوار صفاقس في مؤلّف صدر سنة 1956.','wallInset')+
+    paras('office',4,5)+households()+paras('office',5)+notes([9,40,41]))+
+   section('journeys',paras('journeys',1,3)+
+    '<p class="readingNote">'+tr('The traveler in these accounts is Haj Mohamed ben Ahmed. His son was Haj Mohamed ben Mohamed. No passenger list or residence record has yet confirmed the father’s arrival in Medina.',
+    'المسافر في هاتين الروايتين هو الحاج محمد بن أحمد. أمّا ابنه فهو الحاج محمد بن محمد. ولم نجد بعد في قوائم الركّاب أو سجلات الإقامة ما يثبت وصول الأب إلى المدينة المنوّرة.')+'</p>'+
+    tools(medinaLink(),trail('medina'),trail('waqf'))+paras('journeys',3,5)+mapPanel()+paras('journeys',5)+
+    notes([9,31,32,34,41,47,53,54],'<p>'+tr('The map joins reported endpoints. The routes are unknown. Coastlines from Natural Earth.','تصل الخريطة بين نقطة الانطلاق والوجهة بحسب الروايات. المسالك مجهولة. خطوط السواحل من Natural Earth.')+'</p>'))+
+   section('archive',paras('archive',1,2)+scan(16,'The painted family tree.','مشجّرة العائلة المرسومة باليد.','treeInset')+
+    '<div data-era="digital">'+paras('archive',2)+'</div>'+notes([1,6,7,9,11,40,75]))+
+   accounts()+sources()+appendix()+'</div>'
  }
  return function renderHistory(){
-  main.innerHTML='<article class="journey" dir="'+direction()+'" lang="'+lang+'" aria-labelledby="storyTitle">'+introduction()+earlierName()+land()+office()+journeys()+reunion()+closing()+'</article>';
-  $('.journeyChooser').onclick=selectRoute
+  main.innerHTML='<article class="journey orchard" dir="'+direction()+'" lang="'+lang+'" aria-labelledby="storyTitle">'+opening()+
+   '<div class="orchardReading">'+contents()+chaptersBody()+'</div></article>';
+  $('.journeyChooser').onclick=selectRoute;
+  const toggle=$('.orchardIndex button');
+  toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+  const links=$$('.orchardIndex a');
+  const sections=$$('.orchardLead,.orchardChapter');
+  let current=-1;
+  main.onscroll=()=>{
+   const next=sections.findIndex(el=>el.getBoundingClientRect().bottom>142);
+   if(current===next)return;
+   links[current]?.removeAttribute('aria-current');
+   links[next]?.setAttribute('aria-current','location');
+   current=next
+  };
+  // Only intercept simple chapter clicks. A reader can still open or copy a link.
+  $('.orchard').onclick=e=>{
+   const link=e.target.closest('a[data-go^="chapter|"]');
+   if(!link)return;
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return e.stopPropagation();
+   e.preventDefault()
+  }
  }
 })();
 function historyView(){familyHistory()}
 function openChapter(key){
- if(!/^(origins|early|family|documents|office|journeys|archive|digital)$/.test(key))return;
- if(view!=='History'){rememberSection('History','?chapter='+key);change('History')}
- const item=$('[data-era="'+key+'"]');
- item?.scrollIntoView?.({block:'start'})
+ if(!/^(top|contents|introduction|origins|lineage|early|family|documents|office|journeys|archive|digital|accounts|sources|appendix)$/.test(key))return;
+ if(view!=='History')change('History');
+ const target=$('[data-era="'+key+'"]');
+ if(!target)return;
+ if(key==='contents')$('.orchardIndex button').setAttribute('aria-expanded','true');
+ if(key==='top')main.scrollTop=0;
+ if(key!=='top')target.scrollIntoView?.({block:'start'});
+ target.setAttribute('tabindex','-1');
+ target.focus?.({preventScroll:true})
+}
+// When switching languages in the middle of the essay, keep the same passage.
+function translateHistory(){
+ const selector='.orchard [data-read],.orchardChapter h2,.sourceGroup,.traditionList>div,.orchardLeads li,.orchardBody figure,.journeyAtlas';
+ const marks=$$(selector);
+ const index=main.scrollTop&&$('.orchardBody').getBoundingClientRect().top<=150?marks.findIndex(el=>el.getBoundingClientRect().bottom>150):-1;
+ lang=lang==='ar'?'en':'ar';
+ if(location.protocol!=='file:')history.replaceState(null,'',sectionURL('History',location.hash.includes('?chapter=')?'?'+location.hash.split('?')[1]:''));
+ render();
+ if(index>=0){
+  const next=$$(selector)[index];
+  next?.scrollIntoView({block:'start'})
+ }
 }

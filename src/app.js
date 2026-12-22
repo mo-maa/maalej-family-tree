@@ -104,7 +104,15 @@ function init(){
   if(clocks[route]){timeMode=clocks[route];eventQuery=new URLSearchParams(params).get('q')||''}
   if(route==='#2027')eventReverse.Stories=true;
   change(clocks[route]?'Timeline':routes[route]||initial);
-  if(route==='#history'&&params)openChapter(new URLSearchParams(params).get('chapter'));
+  if(route==='#history'&&params){
+   const link=location.hash;
+   const chapter=new URLSearchParams(params).get('chapter');
+   openChapter(chapter);
+   // On a cold load, the final font metrics may move later chapters.
+   if(document.fonts.status==='loading')document.fonts.ready.then(()=>{
+    if(view==='History'&&location.hash===link)openChapter(chapter)
+   })
+  }
   if(route==='#updates')familyUpdates();
   if(route==='#propose')run('proposal');
   if(route==='#privacy')privacySettings();
@@ -150,6 +158,7 @@ function chrome(){
 function setPercent(){let el=$('.percent');if(el)el.textContent=Math.round(100*(isGraph()?cam.k:scale))+'%'}
 function render(){
  atlasResize?.disconnect();
+ main.onscroll=null;
  tip.hidden=true;hideMenu();main.className=view.toLowerCase();main.scrollTop=0;main.scrollLeft=0;main.innerHTML='';chrome();
  if(view==='Medina')medinaView();else if(view==='Proof')proofDesk.render();else if(view==='Places')geoView();else if(view==='Roots')rootsView();else if(view==='History')historyView();else if(view==='Unfinished')unfinishedView();else if(view==='Home')archiveHome();else if(view==='People')peopleDirectory();else if(view==='Records')recordLibrary();else if(view==='DNA')dnaView();else if(view==='Mine')personalTree();else if(isGraph())startGraph();else if(view==='Tree')directory();else if(view==='Artifacts')gallery();else if(view==='Timeline')timeline();else summary()
 }
@@ -228,7 +237,7 @@ function run(op,arg,el){
  case 'medina':readMedina();break;
  case 'medinaRequest':medinaRequest();break;
  case 'medinaClue':openContribution('evidence','b10','medina');break;
- case 'chapter':openChapter(arg);break;
+ case 'chapter':rememberSection('History',arg==='top'?'':'?chapter='+arg);openChapter(arg);break;
  case 'proofContribute':proofDesk.contribute(arg);break;
  case 'proof':proofDesk.open(arg);break;
  case 'proofSource':findDoc=arg;documentArchive.open('query');break;
@@ -256,7 +265,7 @@ function run(op,arg,el){
  case 'eulogy':writeEulogy(arg);break;
  case 'order':eventReverse[timeMode]=!eventReverse[timeMode];timeline();break;
  case 'view':if(view==='Medina'||view==='History'||arg==='History')rememberSection(arg);if(arg==='Timeline'&&view!=='Timeline')eventQuery='';if(arg==='People'){publicField='all';publicQuery=''}if(arg==='Records'){filterDocs='all';findDoc='';recordKind=''}change(arg);break;
- case 'lang':lang=lang==='ar'?'en':'ar';if((view==='Proof'||view==='Medina')&&typeof history!=='undefined'&&location.protocol!=='file:')history.replaceState(null,'',view==='Proof'?proofDesk.url():'#medina'+tr('','-ar'));chrome();if(isGraph())draw();else render();if(selection)profile(selection,tab);if(currentPlace>=0)placeCard(currentPlace);break;
+ case 'lang':if(view==='History'){translateHistory();break}lang=lang==='ar'?'en':'ar';if((view==='Proof'||view==='Medina')&&typeof history!=='undefined'&&location.protocol!=='file:')history.replaceState(null,'',view==='Proof'?proofDesk.url():'#medina'+tr('','-ar'));chrome();if(isGraph())draw();else render();if(selection)profile(selection,tab);if(currentPlace>=0)placeCard(currentPlace);break;
  case 'menu':popup(arg,el);break;
  case 'zoom':zoom({in:1.35,out:1/1.35,fit:0}[arg]);break;
  case 'depth':depth=+arg;render();break;
