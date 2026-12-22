@@ -1,5 +1,5 @@
 /* The country index uses the same type, bronze and linen as the family overview. */
-main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97px,#000 calc(100% - 105px),transparent calc(100% - 28px))}
+main.places{background:#fff;overflow-y:auto;scroll-padding-block:112px 145px;mask-image:linear-gradient(transparent 12px,#000 97px,#000 calc(100% - 105px),transparent calc(100% - 28px))}
 .geoShell,.geoFile,.geoOpen,.geoStats{font-size:1.15rem;line-height:1.55;--sea:#245e60;--sand:#eee9df}
 .geoShell{width:min(1150px,92%);margin:clamp(108px,12vh,165px) auto 166px}
 .geoShell h1,.geoShell h2,.geoStats h2,.geoOpen h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.025em;margin:0}
@@ -9,7 +9,7 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
 .geoShell p,.geoStats p,.geoFile p,.geoOpen p{color:var(--subtle);font-size:1.15rem;line-height:1.6;margin:8px 0 14px}
 .geoShell .geoIntro{max-width:63ch;text-align:center;margin:12px auto 26px;text-wrap:balance}
 .geoMeasured{display:grid;justify-items:center;gap:6px;margin:15px auto 8px;text-align:center;line-height:1.38;text-wrap:balance}
-.geoMeasured>div,.geoTools>span{font-size:1rem;color:var(--bronze);font-weight:500}
+.geoMeasured>div{font-size:1rem;color:var(--bronze);font-weight:500}
 .geoMeasured strong{color:var(--sea);font:500 1.86rem/1.14 var(--serif);font-variant-numeric:lining-nums}
 .geoMeasured strong.numeric{font-size:2.26rem}
 .geoMeasured strong span{display:inline-block;vertical-align:middle;font-weight:500;line-height:1.45;font-size:1rem;padding:3px 8px;background:#ebf3f0;border-radius:7px}
@@ -29,14 +29,14 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
 .geoTools button[aria-pressed=false]:hover{background:var(--linen)}
 .geoGlobe{width:100%;display:block;overflow:hidden}
 .geoLand{fill:#dedacf;stroke:#fff;stroke-width:.72}
-.geoShell .g0{--shade:#dfdacf}.geoShell .g1{--shade:#98b9ad}.geoShell .g2{--shade:#5a9391}.geoShell .g3{--shade:#28686c}.geoShell .g4{--shade:#a75c34}.geoShell .g5{--shade:#dfdacf}
+.geoShell .g0{--shade:#ae9b83}.geoShell .g1{--shade:#90b9b3}.geoShell .g2{--shade:#235e60}
 .geoGlobe [data-go]{cursor:pointer;fill:var(--shade)}
 .geoGlobe [data-go]:hover{fill:#b57132}
 .geoPin circle{stroke:#fff;stroke-width:1.8}
 .geoPin .target{fill:transparent;stroke:none}
 .geoPin .halo{fill:#ffffff65;stroke:#573722;stroke-width:2}
-.geoPin.geoCurrent{fill:#ad602d}
-.geoPin.g0:not(.geoCurrent) circle:last-child,.geoPin.g5:not(.geoCurrent) circle:last-child{stroke:#74634d;fill:white;stroke-width:1.25}
+.geoPin.geoCurrent circle.halo{stroke:#ad602d;fill:#fcf9ed88;stroke-width:2.4}
+.geoPin.g0 circle:last-child{stroke:#74634d;stroke-width:1.25}
 .geoLegend{font-size:1rem;justify-content:center;column-gap:17px;color:var(--subtle)}
 .geoLegend span{gap:6px}
 .geoLegend i,#geoTable i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--shade);flex:none}
@@ -44,21 +44,33 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
 .geoCountryName{border-bottom:1px solid var(--stone);padding-bottom:14px;gap:1px 12px}
 .geoCountryName h2{font-size:clamp(2.15rem,2.8vw,3.2rem);text-wrap:balance}
 .geoCountryName span{font:1.65rem var(--serif);color:var(--bronze)}
-.geoTotals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;margin:18px 0 12px}
+.geoTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-block:1px solid var(--stone);padding:14px 0;margin:14px 0 19px}
 .geoTotals>div{display:flex;align-items:center;flex-direction:column;justify-content:space-between;min-width:0;gap:4px}
 .geoTotals>div+div{border-inline-start:1px solid var(--stone)}
 .geoTotals span,.geoShell small,.geoFile small,.geoOpen small,.geoStats small{font-size:1rem;line-height:1.42;color:#5f5b54}
-.geoTotals strong{font:500 2.45rem/1.05 var(--serif);font-variant-numeric:lining-nums}
+.geoTotals strong{font:500 2rem/1.05 var(--serif);font-variant-numeric:lining-nums}
 .geoOpen a,.geoSources a,.countryFile a,.countryFile .geoSubject,.geoNumber,.geoOpen button.link{color:var(--sea)}
 
-.geoTotals{grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--stone);padding:14px 0;margin:14px 0 19px}
-.geoTotals strong{font-size:2rem}
-#geoPreview>small{display:block;text-align:center;text-wrap:balance}
-#geoPreview>.solid{margin-bottom:12px}
+.geoTools select{max-width:100%;min-height:40px;padding:5px 12px;border-radius:20px;background:#fff;border:1px solid #dedbcf;font-size:1.04rem;cursor:pointer}
+.geoFeature{margin:14px 0 4px;min-width:0;overflow-wrap:anywhere}
+.geoFeature h3{margin:0;font-size:1.12rem;font-weight:600;color:var(--sea)}
+.geoFeature p{margin:4px 0 6px}
+.geoFeature :is(.link,a),.geoHistory .link{font-size:1.02rem;line-height:1.45;white-space:normal;color:var(--sea);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.geoFeature .link,.geoHistory .link{padding-block:6px}
+.geoHistory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:30px auto 32px}
+.geoHistory article{position:relative;display:flex;flex-direction:column;border-top:1px solid var(--champagne);padding-top:14px}
+.geoHistory article:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--bronze);position:absolute;top:-4px;inset-inline-start:0}
+.geoHistory h2{font-size:clamp(1.8rem,2.4vw,2.2rem)}
+.geoHistory small{color:var(--bronze);font-variant-numeric:lining-nums;margin-bottom:6px}
+.geoHistory article>div,.geoEnd{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:auto}
+.geoEnd{justify-content:center;margin-block:30px 12px;gap:14px}
+.geoShell :is(.solid,.soft),.countryFile :is(.solid,.soft){white-space:normal;overflow-wrap:anywhere}
+.geoShell :is(button,select,.geoFilters,summary),.geoFile summary{scroll-margin-block:18px}
+.geoShell[dir=rtl] :is(.geoTools select,.geoFeature h3,.geoFeature a),.geoFile:lang(ar) summary{font-size:1.22rem}
 .geoShell :is(.solid,.soft),.geoStats .solid,.countryFile :is(.soft,.solid){font-size:1.05rem;padding-inline:18px;min-height:43px}
 .geoHeading{margin-top:38px}
 .geoFilters{justify-content:space-between;gap:10px 17px;margin:19px 0 14px}
-.geoFilters label{font-size:1rem;cursor:pointer;gap:7px}
+.geoFilters label{font-size:1rem;cursor:pointer;gap:7px;flex:none;margin:0;min-height:40px}
 .geoFilters label:first-child{border:1px solid var(--champagne);border-radius:24px;padding:8px 16px;flex:1 1 220px;max-width:390px;flex-wrap:nowrap;cursor:text}
 .geoFilters label:focus-within{outline:2px solid var(--sea)}
 .geoFilters input[type=search]{flex:1;background:transparent;min-width:0;width:100%;border:none;padding:2px;font:inherit;outline:none}
@@ -73,7 +85,9 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
 #geoTable thead button{font-size:1rem;color:var(--bronze)}
 #geoTable th button:hover,.geoOpen button:hover,.geoSubject:hover{text-decoration:underline}
 #geoTable tr.selected,#geoTable tbody tr:hover{background:#f0f6f4}
-#geoTable small{display:block}
+#geoTable small{display:block;font-size:.96rem;font-weight:400;color:var(--muted)}
+#geoTable th[scope=row] button{white-space:normal;justify-content:start;min-height:36px}
+#geoTable th[scope=row] small{margin-top:2px;line-height:1.3}
 .sortMark{border-inline:4px solid transparent;border-top:5px solid currentColor}
 .sortMark.reverse{transform:rotate(180deg)}
 .geoNumber{font-weight:500;font-size:1rem;gap:8px;padding:6px 12px;border-radius:20px;background:#e9f1ef}
@@ -98,11 +112,12 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
 .geoTowns{margin:0 0 24px}
 .geoRecords{margin:12px 0 22px}
 .geoRecords article{border-top:1px solid var(--stone);display:grid;grid-template-columns:100px 1fr;gap:10px;padding:14px 0;font-size:1.12rem}
+.geoRecords article>div{min-width:0;overflow-wrap:anywhere}
 .geoRecords article>span{direction:ltr;color:var(--bronze);font-weight:500;font-variant-numeric:tabular-nums}
 .geoRecords article p{margin:2px 0}
-.countryFile details{margin-top:10px;border-top:1px solid var(--stone)}
+.countryFile details{margin-top:6px;border-top:1px solid var(--stone)}
 .countryFile summary{cursor:pointer;font-size:1.1rem;font-weight:600;padding:14px 0}
-.geoSubject{width:100%;flex-wrap:nowrap;text-align:start;border-top:1px solid var(--stone);text-decoration:none;padding:11px 4px;justify-content:space-between;line-height:1.5;font-size:1.12rem}
+.geoSubject{white-space:normal;overflow-wrap:anywhere;width:100%;flex-wrap:nowrap;text-align:start;border-top:1px solid var(--stone);text-decoration:none;padding:11px 4px;justify-content:space-between;line-height:1.5;font-size:1.12rem}
 .geoSubject small{display:block}
 .geoSubject svg{flex:none}
 .geoFoot{margin-top:10px;text-align:center}
@@ -114,8 +129,8 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
 @media(max-width:990px){
  .geoHero{grid-template-columns:1fr}
  #geoPreview{border-inline-start:none;border-top:1px solid var(--stone);max-width:none;text-align:center;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}
- .geoCountryName,#geoPreview>small{grid-column:1/-1;justify-content:center}
- #geoPreview .geoMeasured{grid-column:1/2;grid-row:2}
+ .geoCountryName{grid-column:1/-1;justify-content:center}
+ #geoPreview .geoFeature{grid-column:1/2;grid-row:2}
  #geoPreview .geoTotals{grid-column:2/3;grid-row:2;border:0}
  #geoPreview>.solid{grid-column:1/-1;width:min(310px,100%);margin:10px auto}
  #geoTable :is(td,th){padding-inline:10px}
@@ -125,13 +140,23 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
  main.places{mask-image:none}
  .geoShell{margin:134px auto 162px}
  #geoPreview{display:flex;padding:18px 13px}
- #geoPreview .geoTotals,#geoPreview .geoMeasured{width:100%;max-width:440px}
+ #geoPreview .geoTotals,#geoPreview .geoFeature{width:100%;max-width:440px}
  #geoPreview .geoTotals{border-block:1px solid var(--stone);margin:9px 0 4px}
  .geoTools,.geoLegend{justify-content:center}
  #geoMap{padding:15px 5px}
  .geoTools button{font-size:1rem}
  .geoLegend,.geoLegend span{gap:6px}
- .geoLegend span:first-child{width:100%;justify-content:center}
+ .geoLegend{gap:6px 13px;padding-inline:5px}
+ .geoHistory{grid-template-columns:1fr;gap:18px;margin:24px auto}
+ .geoHistory article{padding-top:12px}
+ .geoHistory p{margin:6px 0 3px}
+ .geoHistory .link,.geoFeature .link{min-height:40px}
+ .geoFilters label:not(:first-child){flex-wrap:nowrap}
+ .geoFilters label:first-child{flex-basis:100%}
+ .geoFilters input[type=search]{font-size:max(16px,1em)}
+ .geoShell[dir=rtl] .geoLegend span{font-size:1.08rem}
+ #geoTable thead button{white-space:normal;line-height:1.2}
+ #geoTable th[scope=row] small{display:none}
  .geoFilters label:first-child{max-width:none}
  .geoFilters{font-size:1rem}
  #geoTable table{font-size:1rem}
@@ -152,5 +177,14 @@ main.places{background:#fff;mask-image:linear-gradient(transparent 12px,#000 97p
  .openWelcome{flex-direction:column;gap:0}
  .geoShell h1{font-size:2.65rem}
  .geoHeading .soft{font-size:.94rem;padding-inline:10px}
+ .geoTools select{min-width:76%}
+ .geoFilters{gap:2px 12px}
+ .geoFilters label:not(:first-child){font-size:1rem}
+ #geoTable :is(th,td){padding-inline:6px}
+ #geoTable tr>:nth-child(4){display:none}
+ #geoTable .geoNumber{padding:9px}
+ #geoTable th:first-child{width:34%}
+ .geoTotals span{overflow-wrap:anywhere}
+ .geoShell[dir=rtl] #geoTable :is(button,span){font-size:1.08rem}
 }
 

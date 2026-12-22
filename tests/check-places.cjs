@@ -39,15 +39,28 @@ for(const r of worldIndex.records){
  assert(!r.profile||get(r.profile)&&!get(r.profile).privateProfile);
 }
 for(lang of ['en','ar']){
- $('#geoFind').value='';$('#geoHigh').checked=false;geoActive='TN';geoZoom='world';view='Places';geoView();
+ $('#geoFind').value='';$('#geoLinked').checked=false;$('#geoHigh').checked=false;geoActive='TN';geoZoom='world';view='Places';geoView();
  assert(archiveHome.toString().includes('view|Places'));
  assert(browseTabs().includes('view|Places'));
- assert(main.innerHTML.includes('geoPreview'));assert($('#geoMap').innerHTML.includes('<path'));assert($('#geoPreview').innerHTML.includes('6 / 1,301'));
- assert.equal(geoList().length,19);
+ assert(main.innerHTML.includes('geoPreview')&&main.innerHTML.includes('geoHistory'));
+ assert(main.innerHTML.includes('data-go="medina"')&&main.innerHTML.includes(tr('Kairouan','القيروان')));
+ assert($('#geoMap').innerHTML.includes('<path')&&$('#geoMap').innerHTML.includes('geoChoose'));
+ assert($('#geoPreview').innerHTML.includes(tr('Great Mosque Street','نهج الجامع الكبير')));
+ assert($('#geoPreview').innerHTML.includes('geoStory|0'));
+ assert(![main.innerHTML,$('#geoTable').innerHTML,$('#geoPreview').innerHTML].join('').includes(geoScope(geoRow('TN'))));
+ assert(!$('#geoPreview').innerHTML.includes('6 / 1,301'));
+ assert.equal(geoList().length,19);assert.equal(geoList()[0].c.code,'TN');
+ $('#geoLinked').checked=true;$('#geoLinked').onchange();
+ assert.equal(geoList().map(x=>x.c.code).sort().join(','),'AE,DE,EG,FR,SA,TN,US');
+ $('#geoLinked').checked=false;
  $('#geoHigh').checked=true;$('#geoHigh').onchange();
  assert.equal(geoList().map(x=>x.c.code).sort().join(','),'CA,CH,EE,FR,GB,SA,TN,US');
  for(const {c} of geoList())assert($('#geoTable').innerHTML.includes(esc(c.register.url)));
- $('#geoHigh').checked=false;
+ assert(!$('#geoMeaning').hidden&&$('#geoTable').innerHTML.includes('6 / 1,301'));
+ $('#geoLinked').checked=true;$('#geoLinked').onchange();
+ assert.equal(geoList().map(x=>x.c.code).sort().join(','),'FR,SA,TN,US');
+ $('#geoLinked').checked=false;$('#geoHigh').checked=false;$('#geoHigh').onchange();
+ assert($('#geoMeaning').hidden&&!$('#geoTable').innerHTML.includes(geoScope(geoRow('TN'))));
  for(const k of ['name','indexed','unindexed','records','scope','public'])run('geoSort',k);
  $('#geoFind').value='ألمانيا';$('#geoFind').oninput();assert.equal(geoList()[0].c.code,'DE');
  $('#geoFind').value='Burnaby';$('#geoFind').oninput();assert.equal(geoList()[0].c.code,'CA');
@@ -55,14 +68,23 @@ for(lang of ['en','ar']){
  for(const c of all){
   const v=geoPeople(c);assert.equal(v.linked+v.unindexed,v.n);
   run('geoCountry',c.code);assert(veil.innerHTML.includes(geoLabel(c)));assert(!veil.innerHTML.includes('undefined'));
-  assert(veil.innerHTML.includes(geoScope(c)));
-  if(c.register)assert(veil.innerHTML.includes(esc(c.register.url))&&veil.innerHTML.includes(geoResult(c)));
+  assert(!$('#geoPreview').innerHTML.includes('undefined'));
+  if(c.register){
+   assert(veil.innerHTML.includes(geoScope(c))&&veil.innerHTML.includes(esc(c.register.url))&&veil.innerHTML.includes(geoResult(c)));
+   assert(veil.innerHTML.includes('<details class="geoRegister">'));
+   assert(!$('#geoPreview').innerHTML.includes(esc(c.register.url)))
+  }
+  if(c.sites.length)for(const i of c.sites){
+   assert(places[i].translation&&veil.innerHTML.includes('geoStory|'+i));
+  }
   assert(v.n||v.records.length||c.register);
   for(const r of v.records)assert(veil.innerHTML.includes(esc(r.url)));
   for(const x of v.items){if(x.profile)assert(get(x.profile)&&!get(x.profile).privateProfile)}
   hideModal()
  }
  run('geoZoom','near');assert($('#geoMap').innerHTML.includes('408 55'));
+ $('#geoChoose').onchange({target:{value:'CA'}});
+ assert.equal(geoActive,'CA');assert.equal(geoZoom,'world');assert($('#geoPreview').innerHTML.includes(geoLabel(geoRow('CA'))));
  geoOrder='public';geoDesc=true;geoDownload();
  assert(geoStats().includes('26'));
  openContribution();assert(veil.innerHTML.includes('CONTRIBUTING.md'));hideModal();

@@ -19,7 +19,8 @@
     "restorations.css",
     "places.css",
     "document-archive.css",
-    "proof.css"
+    "proof.css",
+    "medina.css"
   ],
   "scripts": [
     "app.js",
@@ -48,6 +49,7 @@
     "restorations.js",
     "places.js",
     "document-archive.js",
-    "proof.js"
+    "proof.js",
+    "medina.js"
   ]
 }

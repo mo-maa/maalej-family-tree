@@ -21,7 +21,7 @@ for(const row of list){
  if(row.limited)assert(!row.names&&!row.text&&!row.image)
 }
 let calls=0,error;
-const test={console:{log:console.log,error:e=>error=e},assert,URLSearchParams,Path2D:class{},Image:class{},
+const test={archiveIds:[...ids],console:{log:console.log,error:e=>error=e},assert,URLSearchParams,Path2D:class{},Image:class{},
  setTimeout,clearTimeout,document:{activeElement:element(),querySelector:node,querySelectorAll:()=>[],addEventListener(){},fonts:{ready:{then(){}}}},
  location:{hash:'#records',protocol:'https:'},innerWidth:1366,innerHeight:800,
  history:{replaceState(a,b,url){test.location.hash=url},pushState(a,b,url){test.location.hash=url}},
@@ -35,7 +35,7 @@ vm.runInNewContext(js+String.raw`
  let visit;
  globalThis.window={addEventListener:(evt,fn)=>{if(evt==='hashchange')visit=fn}};
  restorePortraits=()=>{};
- change=screen=>{view=screen;if(screen==='Proof')return proofDesk.render();assert.equal(screen,'Records');recordLibrary()};
+ change=screen=>{view=screen;if(screen==='Medina')return medinaView();if(screen==='History')return historyView();if(screen==='Proof')return proofDesk.render();assert.equal(screen,'Records');recordLibrary()};
  init();
  assert($('#spot').innerHTML.includes('archive|query'));noFetch();
  const jump=async hash=>{location.hash=hash;visit();await wait()};
@@ -43,6 +43,20 @@ vm.runInNewContext(js+String.raw`
  const entries=()=>Array.from(results().matchAll(/data-entry="([^"]+)"/g),m=>m[1]);
  const click=async d=>{$('.archiveDesk').onclick({target:{closest:()=>({dataset:d})}});await wait()};
  for(const affix of ['','-ar']){
+  location.hash='#medina'+affix;visit();assert.equal(view,'Medina');
+  assert.equal(lang,affix?'ar':'en');
+  assert(!main.innerHTML.includes('undefined'));
+  for(const term of ['FPC D 150/3/2','FPC A 137/32/2','FPC A 137/77/3','هاجر','medinaRequest','medinaClue','1877','1932','1929','1937','archive|medina','proof|medina','page|9','page|34'])assert(main.innerHTML.includes(term),term);
+  for(const [_,act,id] of main.innerHTML.matchAll(/data-go="(proofSource|person|media|recordPage|page)\|([^"]+)"/g)){
+    if(act==='person')assert(get(id)&&!get(id).privateProfile);
+    if(act==='media')assert(artifacts.some(a=>a.key===id));
+    if(act==='recordPage')assert(base.evidence[id]);
+    if(act==='page')assert(images.p[id]);
+    if(act==='proofSource')assert(archiveIds.includes(id),id)
+  }
+  run('chapter','journeys');assert.equal(view,'History');
+  assert(main.innerHTML.includes('data-go="medina"'));
+  run('medina');assert.equal(view,'Medina');assert.equal(location.hash,'#medina'+affix);
   assert.equal(base.proof.length,6);
   for(const c of base.proof){
    location.hash='#proof'+affix+'?case='+c.key;visit();

@@ -1,8 +1,8 @@
 # Maalej Family Tree · شجرة عائلة المعالج
 
-[Explore the tree](https://maalejfamily.themaalej.chatgpt.site/#tree) · [Places](https://maalejfamily.themaalej.chatgpt.site/#places) · [Records](https://maalejfamily.themaalej.chatgpt.site/#records) · [الموقع بالعربية](https://maalejfamily.themaalej.chatgpt.site/#ar)
+[Family history](https://maalejfamily.themaalej.chatgpt.site/#history) · [The journey to Medina](https://maalejfamily.themaalej.chatgpt.site/#medina) · [Explore the tree](https://maalejfamily.themaalej.chatgpt.site/#tree) · [Places](https://maalejfamily.themaalej.chatgpt.site/#places) · [Records](https://maalejfamily.themaalej.chatgpt.site/#records) · [الموقع بالعربية](https://maalejfamily.themaalej.chatgpt.site/#ar)
 
-**Anyone can contribute to the tree or the archive.** This open-source project grew out of Professor Mohamed Maalej’s family history, published in Sfax. Mohammed Nabil Mohammed Maalej initiated the digital edition, bringing the charts in the 2018 second edition together with family accounts, deeds, newspapers and other public sources. On page 77, the author asks future generations to carry this work forward.
+**Anyone can contribute to the tree or the archive.** This open-source project grew out of Professor Mohamed Maalej’s family history, published in Sfax. Mohammed Nabil Mohammed Maalej initiated the digital edition, bringing the charts in the 2018 second edition together with family accounts, deeds, newspapers and other public sources.
 
 Read [Evidence & proof](https://maalejfamily.themaalej.chatgpt.site/#proof) for six examples and the [review policy](EVIDENCE.md) for how decisions are made.
 
@@ -46,9 +46,11 @@ The [MIT license](LICENSE) covers the software and its documentation. It grants 
 
 ## بالعربية
 
+[تاريخ العائلة](https://maalejfamily.themaalej.chatgpt.site/#history-ar) · [رحلة الحاج محمد إلى المدينة المنوّرة](https://maalejfamily.themaalej.chatgpt.site/#medina-ar)
+
 تصفّح [الأدلّة وإثبات النسب](https://maalejfamily.themaalej.chatgpt.site/#proof-ar) للاطّلاع على ستّ مسائل، وراجع [منهج المراجعة](EVIDENCE.md#العربية).
 
-**المشروع مفتوح المصدر، والمساهمة في الشجرة والأرشيف متاحة للجميع.** أعدّ الأستاذ محمد المعالج كتاب شجرة العائلة بصفاقس. وبادر محمد نبيل محمد المعالج إلى رقمنة مشجّرات الطبعة الثانية لسنة 2018 وجمعها مع روايات العائلة والعقود والصحف ومصادر أخرى، تلبية لدعوة المؤلف إلى الأجيال القادمة في الصفحة 77.
+**المشروع مفتوح المصدر، والمساهمة في الشجرة والأرشيف متاحة للجميع.** أعدّ الأستاذ محمد المعالج كتاب شجرة العائلة بصفاقس. وبادر محمد نبيل محمد المعالج إلى رقمنة مشجّرات الطبعة الثانية لسنة 2018 وجمعها مع روايات العائلة والعقود والصحف ومصادر أخرى.
 
 - [اقترح إضافة شخص متوفّى](members/README.md) عندما يثبت مصدر علنيّ هويته ووفاته ونسبه.
 - [أضف وثيقة للأرشيف](archive/README.md) حتى إن لم تتّضح صلتها بفرع معيّن.

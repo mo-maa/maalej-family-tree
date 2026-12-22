@@ -13,8 +13,8 @@ function archiveHome(){
  '<div class="entryActions">'+b('focus|',icon('fan',19)+tr('Explore the tree','تصفّح الشجرة'),'solid')+
  b('compare|start',icon('branch',17)+tr('Find a relationship','تتبّع القرابة'),'outlineAction')+'</div>'+
  b('view|Summary',stats.map(([n,en,ar])=>'<span><strong>'+fmt(n)+'</strong><small>'+tr(en,ar)+'</small></span>').join(''),'familyFacts',tr('Family statistics','إحصائيات العائلة'))+
- '<div class="foundation">'+b('about',icon('book',16)+'<span class="sourceNames">'+tr('Family accounts, books, deeds, civil records and newspapers','روايات العائلة والكتب والعقود وسجلّات الحالة المدنية والصحف')+'</span><span class="sourceHint">'+tr('Explore our sources','تصفّح المصادر')+'</span>','link')+'</div>'+
- '<div class="openWelcome">'+b('view|Places',icon('pin',15)+tr('Maalej worldwide','المعالج في العالم'),'link')+'<span>·</span>'+b('contribute',tr('Open source · Everyone can contribute','مشروع مفتوح المصدر · ساهم معنا'),'link')+'</div></div></div>'
+ '<div class="foundation">'+b('selectDocs|all',icon('book',16)+'<span class="sourceNames">'+tr('Family accounts, books, deeds, civil records and newspapers','روايات العائلة والكتب والعقود وسجلّات الحالة المدنية والصحف')+'</span><span class="sourceHint">'+tr('Explore our sources','تصفّح المصادر')+'</span>','link')+'</div>'+
+ '<div class="openWelcome">'+b('view|Places',icon('pin',15)+tr('Family places','أماكن العائلة'),'link')+'<span>·</span>'+b('contribute',tr('Open source · Everyone can contribute','مشروع مفتوح المصدر · ساهم معنا'),'link')+'</div></div></div>'
 }
 function branchPicker(){
  modal='roots';
