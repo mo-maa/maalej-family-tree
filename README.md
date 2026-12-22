@@ -28,7 +28,7 @@ Open [Places locally](http://127.0.0.1:3000/#places). The build reads the releas
 
 ### Country research
 
-[Country data](data/country-index.json) keeps the [Mondonomo Maalej estimates](https://mondonomo.ai/surname/maalej) apart from [Forebears’ 2014 figures, captured in 2016](https://web.archive.org/web/20160531002910/http://forebears.io:80/surnames/maalej). The [Maâlej spelling](https://mondonomo.ai/surname/ma%C3%A2lej) overlaps with Maalej. Missing estimates stay blank. The British Forebears figure covers England only. Geography uses a simplified Equal Earth projection of [Natural Earth’s public-domain country boundaries](https://www.naturalearthdata.com/).
+[Country data](data/country-index.json) gives one source for each register check. [Sources and methods](REGISTERS.md) explain how to repeat the counts. The map shows the number of public names in the archive per country. Its boundaries use a simplified Equal Earth projection of [Natural Earth data](https://www.naturalearthdata.com/).
 
 The [country records](data/country-records.json) include public appointments, academic work and archival descriptions. A country link can be a professional or historical event. An unindexed name has no confirmed tree link in the reviewed material. Summing countries would count some people more than once. Surname frequency cannot tell us how many residents are missing from the tree.
 
@@ -47,6 +47,6 @@ The [MIT license](LICENSE) covers the software and its documentation. It grants 
 - [راجع دليل المساهمة](CONTRIBUTING.md) وأنشئ نسخة من المشروع ثم افتح طلب دمج إلى الفرع الرئيسي. يراجع محمد المعالج المقترحات قبل إدراجها في الموقع.
 - [جهّز ملفًا خاصًا](https://maalejfamily.themaalej.chatgpt.site/#contribute-ar) لأخبار الأحياء والأطفال والصور والتصحيحات الشخصية، وأرسله بصفة خاصّة. لا ترفع معلومات عائلية خاصة أو بيانات جينية إلى المستودع العام.
 
-تعرض [صفحة الأماكن](https://maalejfamily.themaalej.chatgpt.site/#places-ar) تقديرات انتشار اللقب ومصادرها. تعني عبارة «دون ربط» أن صلة الشخص الوارد في الوثائق بالشجرة لم تتأكّد. قد يرد اسم الشخص في أكثر من بلد بسبب الدراسة أو العمل أو المشاركة في مؤتمر. لا يُستنتج عدد أفراد العائلة غير المدرجين من هذه التقديرات.
+تعرض [صفحة الأماكن](https://maalejfamily.themaalej.chatgpt.site/#places-ar) الأسماء الموثّقة في الأرشيف حسب البلد و[نتائج البحث في السجلّات الأصلية](REGISTERS.md). تعني عبارة «دون ربط» أن صلة الشخص الوارد في الوثائق بالشجرة لم تتأكّد. قد يرد اسم الشخص في أكثر من بلد بسبب الدراسة أو العمل أو المشاركة في مؤتمر. لا يُستنتج عدد أفراد العائلة غير المدرجين من هذه الأعداد.
 
 ترخيص MIT للبرمجيات ووثائقها. تبقى حقوق الكتب والصور والسجلّات والمواد المنشورة لأصحابها.

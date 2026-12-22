@@ -1,11 +1,289 @@
 {
-  "sources": {
-    "main": "https://mondonomo.ai/surname/maalej",
-    "variant": "https://mondonomo.ai/surname/ma%C3%A2lej",
-    "forebears": "https://web.archive.org/web/20160531002910/http://forebears.io:80/surnames/maalej",
-    "method": "https://mondonomo.ai/methodology"
-  },
   "countries": [
+    {
+      "code": "AE",
+      "en": "United Arab Emirates",
+      "ar": "الإمارات العربية المتحدة",
+      "xy": [
+        639.8,
+        154.8
+      ],
+      "members": [
+        1,
+        13,
+        31
+      ],
+      "sites": [
+        16
+      ]
+    },
+    {
+      "code": "AU",
+      "en": "Australia",
+      "ar": "أستراليا",
+      "xy": [
+        842.5,
+        328.6
+      ],
+      "members": [],
+      "sites": []
+    },
+    {
+      "code": "BE",
+      "en": "Belgium",
+      "ar": "بلجيكا",
+      "xy": [
+        510.1,
+        70.7
+      ],
+      "members": [],
+      "sites": []
+    },
+    {
+      "code": "CA",
+      "en": "Canada",
+      "ar": "كندا",
+      "xy": [
+        277.9,
+        56.2
+      ],
+      "members": [],
+      "sites": [],
+      "register": {
+        "kind": "threshold",
+        "period": "2006",
+        "source": "Institut de la statistique du Québec",
+        "url": "https://statistique.quebec.ca/fr/produit/tableau/les-5-000-premiers-noms-de-famille-par-ordre-alphabetique-l-m-quebec",
+        "en": "Québec’s top 5,000 surnames",
+        "ar": "أكثر 5,000 لقب شيوعًا في كيبيك",
+        "description": "Neither spelling appears in the L–M list for Québec. The table covers only the province’s most common surnames.",
+        "descriptionAr": "لم تظهر أي من الكتابتين في قائمة الحرفين L وM في كيبيك. يقتصر الجدول على أكثر الألقاب شيوعًا في المقاطعة."
+      }
+    },
+    {
+      "code": "CH",
+      "en": "Switzerland",
+      "ar": "سويسرا",
+      "xy": [
+        518.6,
+        81.6
+      ],
+      "members": [],
+      "sites": [],
+      "register": {
+        "kind": "threshold",
+        "period": "2025",
+        "source": "STATPOP · OFS",
+        "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36752508/master",
+        "en": "Permanent residents",
+        "ar": "السكان الدائمون",
+        "description": "The national worksheet for 31 December has no matching surname row. The smallest published count is three. A missing row gives no exact count.",
+        "descriptionAr": "لم يظهر اللقب في الجدول الوطني للسكان الدائمين في 31 ديسمبر. أصغر عدد منشور هو ثلاثة، وغياب اللقب لا يحدّد عدده الفعلي."
+      }
+    },
+    {
+      "code": "DE",
+      "en": "Germany",
+      "ar": "ألمانيا",
+      "xy": [
+        523.0,
+        69.6
+      ],
+      "members": [
+        29
+      ],
+      "sites": [
+        9
+      ]
+    },
+    {
+      "code": "DZ",
+      "en": "Algeria",
+      "ar": "الجزائر",
+      "xy": [
+        507.3,
+        141.2
+      ],
+      "members": [],
+      "sites": []
+    },
+    {
+      "code": "EE",
+      "en": "Estonia",
+      "ar": "إستونيا",
+      "xy": [
+        552.3,
+        49.7
+      ],
+      "members": [],
+      "sites": [],
+      "register": {
+        "kind": "listed",
+        "period": "2026",
+        "source": "SMIT",
+        "url": "https://opendata.smit.ee/etl/rahvastik/nimedrahvastikuregistris.csv",
+        "en": "Population register names",
+        "ar": "أسماء سجلّ السكان",
+        "description": "The December list includes MAALEJ. It combines given names and surnames and supplies no counts, so the number of surname holders remains unknown.",
+        "descriptionAr": "ترد كتابة MAALEJ في قائمة ديسمبر التي تجمع الأسماء والألقاب من دون تمييز أو أعداد، فلا نعرف كم شخصًا يحمل اللقب."
+      }
+    },
+    {
+      "code": "EG",
+      "en": "Egypt",
+      "ar": "مصر",
+      "xy": [
+        577.4,
+        144.6
+      ],
+      "members": [
+        3
+      ],
+      "sites": [
+        17
+      ]
+    },
+    {
+      "code": "FR",
+      "en": "France",
+      "ar": "فرنسا",
+      "xy": [
+        504.6,
+        83.9
+      ],
+      "members": [
+        8,
+        10,
+        21,
+        25
+      ],
+      "sites": [
+        8
+      ],
+      "register": {
+        "kind": "count",
+        "period": "2021–2025",
+        "source": "INSEE",
+        "url": "https://www.data.gouv.fr/datasets/fichier-des-personnes-decedees/",
+        "en": "Death register entries",
+        "ar": "قيود الوفيات",
+        "description": "One entry carries the surname in the five annual death files. These files include some deaths abroad. The years refer to the files, and a death may be recorded later.",
+        "descriptionAr": "ورد اللقب مرة واحدة في ملفات الوفيات السنوية الخمسة. تشمل الملفات بعض الوفيات في الخارج، وقد تختلف سنة تسجيل الوفاة عن سنة وقوعها.",
+        "hits": 1,
+        "size": 3320918
+      }
+    },
+    {
+      "code": "GB",
+      "en": "United Kingdom",
+      "ar": "المملكة المتحدة",
+      "xy": [
+        493.6,
+        61.5
+      ],
+      "members": [],
+      "sites": [],
+      "register": {
+        "kind": "threshold",
+        "period": "1996–2025",
+        "source": "ONS",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/adhocs/3674babysurnamesbirthsregisteredineachyearenglandandwales1996to2025",
+        "en": "Births in England and Wales",
+        "ar": "مواليد إنجلترا وويلز",
+        "description": "Neither spelling appears in the published annual birth tables. The statistics office withholds counts of one or two for each spelling in a year. Scotland and Northern Ireland are outside this series.",
+        "descriptionAr": "لم تظهر أي من الكتابتين في جداول المواليد السنوية المنشورة. يحجب مكتب الإحصاء كل كتابة وردت مرة أو مرتين في السنة. لا تشمل الجداول اسكتلندا وأيرلندا الشمالية."
+      }
+    },
+    {
+      "code": "IT",
+      "en": "Italy",
+      "ar": "إيطاليا",
+      "xy": [
+        529.5,
+        95.9
+      ],
+      "members": [],
+      "sites": []
+    },
+    {
+      "code": "JO",
+      "en": "Jordan",
+      "ar": "الأردن",
+      "xy": [
+        590.2,
+        131.1
+      ],
+      "members": [
+        13
+      ],
+      "sites": []
+    },
+    {
+      "code": "QA",
+      "en": "Qatar",
+      "ar": "قطر",
+      "xy": [
+        630.7,
+        150.3
+      ],
+      "members": [],
+      "sites": []
+    },
+    {
+      "code": "RU",
+      "en": "Russia",
+      "ar": "روسيا",
+      "xy": [
+        677.7,
+        43.9
+      ],
+      "members": [],
+      "sites": []
+    },
+    {
+      "code": "SA",
+      "en": "Saudi Arabia",
+      "ar": "السعودية",
+      "xy": [
+        615.4,
+        154.8
+      ],
+      "members": [
+        1,
+        2,
+        7,
+        15
+      ],
+      "sites": [
+        10,
+        13
+      ],
+      "register": {
+        "kind": "count",
+        "period": "2012",
+        "source": "KFUPM",
+        "url": "https://grads.kfupm.edu.sa/en/listing/?page=86&graduation_year=2012",
+        "en": "KFUPM graduates",
+        "ar": "خريجو جامعة الملك فهد",
+        "description": "One surname match on page 86 of King Fahd University of Petroleum and Minerals’ graduating class. We checked all 89 pages for that year.",
+        "descriptionAr": "ورد اللقب مرة واحدة في الصفحة 86 من دليل خريجي جامعة الملك فهد للبترول والمعادن. شمل البحث الصفحات الـ89 للدفعة كاملة.",
+        "hits": 1,
+        "size": 1413
+      }
+    },
+    {
+      "code": "SG",
+      "en": "Singapore",
+      "ar": "سنغافورة",
+      "xy": [
+        777.8,
+        235.3
+      ],
+      "members": [
+        31
+      ],
+      "sites": []
+    },
     {
       "code": "TN",
       "en": "Tunisia",
@@ -60,63 +338,18 @@
         7,
         11
       ],
-      "estimate": 3400,
-      "oneIn": 3600,
-      "historic": 7166,
-      "historicOneIn": 1519,
-      "rank": 249,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": true
-    },
-    {
-      "code": "FR",
-      "en": "France",
-      "ar": "فرنسا",
-      "xy": [
-        504.6,
-        83.9
-      ],
-      "members": [
-        8,
-        10,
-        21,
-        25
-      ],
-      "sites": [
-        8
-      ],
-      "estimate": 130,
-      "oneIn": 543000,
-      "historic": 612,
-      "historicOneIn": 107776,
-      "rank": 15535,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": false
-    },
-    {
-      "code": "DE",
-      "en": "Germany",
-      "ar": "ألمانيا",
-      "xy": [
-        523.0,
-        69.6
-      ],
-      "members": [
-        29
-      ],
-      "sites": [
-        9
-      ],
-      "estimate": 25,
-      "oneIn": 3400000,
-      "historic": 2,
-      "historicOneIn": 40358000,
-      "rank": 118441,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": false
+      "register": {
+        "kind": "count",
+        "period": "2026",
+        "source": "OECT",
+        "url": "https://oect.org.tn/fr/annuaire/resultats/77",
+        "en": "Chartered accountants",
+        "ar": "الخبراء المحاسبون",
+        "description": "Six individual members appear under Maalej in the December directory, entries 913–918. The total covers active individuals and excludes 589 firms.",
+        "descriptionAr": "ظهر اللقب لدى ستة أعضاء في دليل ديسمبر في المراتب 913–918. يشمل المجموع الأعضاء النشطين من الأشخاص الطبيعيين بعد استبعاد 589 شركة.",
+        "hits": 6,
+        "size": 1301
+      }
     },
     {
       "code": "US",
@@ -135,321 +368,16 @@
         14,
         15
       ],
-      "estimate": 11,
-      "oneIn": 30000000,
-      "historic": 11,
-      "historicOneIn": 29115470,
-      "rank": 776270,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": false
-    },
-    {
-      "code": "CA",
-      "en": "Canada",
-      "ar": "كندا",
-      "xy": [
-        277.9,
-        56.2
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": 7,
-      "oneIn": 5900000,
-      "historic": 7,
-      "historicOneIn": 5061075,
-      "rank": 240218,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": false
-    },
-    {
-      "code": "BE",
-      "en": "Belgium",
-      "ar": "بلجيكا",
-      "xy": [
-        510.1,
-        70.7
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": 5,
-      "oneIn": 2300000,
-      "historic": 2,
-      "historicOneIn": 5601033,
-      "rank": 65594,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": true
-    },
-    {
-      "code": "EE",
-      "en": "Estonia",
-      "ar": "إستونيا",
-      "xy": [
-        552.3,
-        49.7
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": 2,
-      "oneIn": 616000,
-      "historic": null,
-      "historicOneIn": null,
-      "rank": null,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": true
-    },
-    {
-      "code": "GB",
-      "en": "United Kingdom",
-      "ar": "المملكة المتحدة",
-      "xy": [
-        493.6,
-        61.5
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": 1,
-      "oneIn": 48000000,
-      "historic": 1,
-      "historicOneIn": 54000000,
-      "rank": 289511,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": false
-    },
-    {
-      "code": "AU",
-      "en": "Australia",
-      "ar": "أستراليا",
-      "xy": [
-        842.5,
-        328.6
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": null,
-      "historicOneIn": null,
-      "rank": null,
-      "inSurvey": true,
-      "recorded": true,
-      "accented": false
-    },
-    {
-      "code": "SA",
-      "en": "Saudi Arabia",
-      "ar": "السعودية",
-      "xy": [
-        615.4,
-        154.8
-      ],
-      "members": [
-        1,
-        2,
-        7,
-        15
-      ],
-      "sites": [
-        10,
-        13
-      ],
-      "estimate": null,
-      "oneIn": null,
-      "historic": 231,
-      "historicOneIn": 129845,
-      "rank": 13453,
-      "inSurvey": true,
-      "recorded": false,
-      "accented": true
-    },
-    {
-      "code": "QA",
-      "en": "Qatar",
-      "ar": "قطر",
-      "xy": [
-        630.7,
-        150.3
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": 2,
-      "historicOneIn": 1087018,
-      "rank": 13552,
-      "inSurvey": true,
-      "recorded": false,
-      "accented": true
-    },
-    {
-      "code": "AE",
-      "en": "United Arab Emirates",
-      "ar": "الإمارات العربية المتحدة",
-      "xy": [
-        639.8,
-        154.8
-      ],
-      "members": [
-        1,
-        13,
-        31
-      ],
-      "sites": [
-        16
-      ],
-      "estimate": null,
-      "oneIn": null,
-      "historic": 2,
-      "historicOneIn": 4723000,
-      "rank": 52939,
-      "inSurvey": true,
-      "recorded": false,
-      "accented": true
-    },
-    {
-      "code": "RU",
-      "en": "Russia",
-      "ar": "روسيا",
-      "xy": [
-        677.7,
-        43.9
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": 1,
-      "historicOneIn": 146068400,
-      "rank": 897276,
-      "inSurvey": true,
-      "recorded": false,
-      "accented": false
-    },
-    {
-      "code": "DZ",
-      "en": "Algeria",
-      "ar": "الجزائر",
-      "xy": [
-        507.3,
-        141.2
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": 1,
-      "historicOneIn": 38700000,
-      "rank": 28746,
-      "inSurvey": true,
-      "recorded": false,
-      "accented": false
-    },
-    {
-      "code": "EG",
-      "en": "Egypt",
-      "ar": "مصر",
-      "xy": [
-        577.4,
-        144.6
-      ],
-      "members": [
-        3
-      ],
-      "sites": [
-        17
-      ],
-      "estimate": null,
-      "oneIn": null,
-      "historic": null,
-      "historicOneIn": null,
-      "rank": null,
-      "inSurvey": false,
-      "recorded": false,
-      "accented": false
-    },
-    {
-      "code": "JO",
-      "en": "Jordan",
-      "ar": "الأردن",
-      "xy": [
-        590.2,
-        131.1
-      ],
-      "members": [
-        13
-      ],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": null,
-      "historicOneIn": null,
-      "rank": null,
-      "inSurvey": false,
-      "recorded": false,
-      "accented": false
-    },
-    {
-      "code": "IT",
-      "en": "Italy",
-      "ar": "إيطاليا",
-      "xy": [
-        529.5,
-        95.9
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": null,
-      "historicOneIn": null,
-      "rank": null,
-      "inSurvey": false,
-      "recorded": false,
-      "accented": false
-    },
-    {
-      "code": "CH",
-      "en": "Switzerland",
-      "ar": "سويسرا",
-      "xy": [
-        518.6,
-        81.6
-      ],
-      "members": [],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": null,
-      "historicOneIn": null,
-      "rank": null,
-      "inSurvey": false,
-      "recorded": false,
-      "accented": false
-    },
-    {
-      "code": "SG",
-      "en": "Singapore",
-      "ar": "سنغافورة",
-      "xy": [
-        777.8,
-        235.3
-      ],
-      "members": [
-        31
-      ],
-      "sites": [],
-      "estimate": null,
-      "oneIn": null,
-      "historic": null,
-      "historicOneIn": null,
-      "rank": null,
-      "inSurvey": false,
-      "recorded": false,
-      "accented": false
+      "register": {
+        "kind": "threshold",
+        "period": "2020",
+        "source": "U.S. Census Bureau",
+        "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+        "en": "Census surnames",
+        "ar": "ألقاب التعداد السكاني",
+        "description": "The national table publishes surnames recorded at least 100 times. Maalej has no published row. Its exact count is unknown.",
+        "descriptionAr": "ينشر التعداد الوطني الألقاب الواردة 100 مرة على الأقل. لم يظهر اللقب في الجدول المنشور، ولا نعرف العدد الدقيق."
+      }
     }
   ],
   "peopleKeys": [

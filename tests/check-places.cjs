@@ -14,14 +14,23 @@ vm.runInNewContext(script+String.raw`
 indexPeople();
 assert.equal(worldIndex.countries.length,19);
 const all=worldIndex.countries;
-assert.equal(all.filter(c=>c.inSurvey).length,14);
-assert.equal(all.reduce((n,c)=>n+(c.historic||0),0),8038);
-assert.equal(geoRow('be').estimate,5);
-assert.equal(geoRow('AU').estimate,null);
-assert.equal(geoRow('TN').estimate,3400);
-assert.equal(geoRow('TN').oneIn,3600);
-assert.equal(geoRow('SA').historic,231);
-assert.equal(geoRow('SA').estimate,null);
+assert.equal(worldIndex.records.length,36);
+assert.equal(all.filter(c=>c.register).length,8);
+assert.equal(all.filter(c=>c.register?.kind==='count').length,3);
+assert.equal(geoResult(geoRow('TN')),'6 / 1,301');
+assert.equal(geoResult(geoRow('SA')),'1 / 1,413');
+assert.equal(geoResult(geoRow('FR')),'1 / 3,320,918');
+assert.equal(geoRate(geoRow('FR').register),'0.00003%');
+assert.equal(geoRate(geoRow('TN').register),'0.46%');
+assert.equal(geoRow('EE').register.kind,'listed');
+for(const c of all){
+ assert(!('historic' in c || 'estimate' in c || 'inSurvey' in c));
+ const r=c.register;
+ if(r){
+  assert(r.url.startsWith('https://')&&r.period&&r.source&&r.en&&r.ar&&r.descriptionAr&&r.description);
+  assert(r.kind==='count'?r.hits>0&&r.hits<=r.size:r.hits==null&&r.size==null);
+ }
+}
 assert.equal(new Set(all.flatMap(x=>x.members)).size,base.notables.length);
 assert.equal(geoPeople(geoRow('CA')).unindexed,2);
 assert.equal(geoPeople(geoRow('DE')).items.filter(p=>p.label==='Walid Maalej').length,1);
@@ -30,35 +39,37 @@ for(const r of worldIndex.records){
  assert(!r.profile||get(r.profile)&&!get(r.profile).privateProfile);
 }
 for(lang of ['en','ar']){
- $('#geoFind').value='';$('#geoHigh').checked=false;geoActive='TN';geoSource='main';geoZoom='world';view='Places';geoView();
+ $('#geoFind').value='';$('#geoHigh').checked=false;geoActive='TN';geoZoom='world';view='Places';geoView();
  assert(archiveHome.toString().includes('view|Places'));
  assert(browseTabs().includes('view|Places'));
- assert(main.innerHTML.includes('geoPreview'));assert($('#geoMap').innerHTML.includes('<path'));assert($('#geoPreview').innerHTML.includes('3,400'));
+ assert(main.innerHTML.includes('geoPreview'));assert($('#geoMap').innerHTML.includes('<path'));assert($('#geoPreview').innerHTML.includes('6 / 1,301'));
  assert.equal(geoList().length,19);
  $('#geoHigh').checked=true;$('#geoHigh').onchange();
- assert.equal(geoList().map(x=>x.c.code).sort().join(','),'CA,DE,FR,SA,TN,US');
- for(const r of geoList())assert(r.records>0);
+ assert.equal(geoList().map(x=>x.c.code).sort().join(','),'CA,CH,EE,FR,GB,SA,TN,US');
+ for(const {c} of geoList())assert($('#geoTable').innerHTML.includes(esc(c.register.url)));
  $('#geoHigh').checked=false;
- run('geoSource','forebears');
- assert($('#geoPreview').innerHTML.includes('7,166'));
- for(const k of ['name','indexed','unindexed','records','count','freq'])run('geoSort',k);
+ for(const k of ['name','indexed','unindexed','records','scope','public'])run('geoSort',k);
  $('#geoFind').value='ألمانيا';$('#geoFind').oninput();assert.equal(geoList()[0].c.code,'DE');
  $('#geoFind').value='Burnaby';$('#geoFind').oninput();assert.equal(geoList()[0].c.code,'CA');
  $('#geoFind').value='';$('#geoFind').oninput();
  for(const c of all){
   const v=geoPeople(c);assert.equal(v.linked+v.unindexed,v.n);
   run('geoCountry',c.code);assert(veil.innerHTML.includes(geoLabel(c)));assert(!veil.innerHTML.includes('undefined'));
+  assert(veil.innerHTML.includes(geoScope(c)));
+  if(c.register)assert(veil.innerHTML.includes(esc(c.register.url))&&veil.innerHTML.includes(geoResult(c)));
+  assert(v.n||v.records.length||c.register);
   for(const r of v.records)assert(veil.innerHTML.includes(esc(r.url)));
   for(const x of v.items){if(x.profile)assert(get(x.profile)&&!get(x.profile).privateProfile)}
   hideModal()
  }
  run('geoZoom','near');assert($('#geoMap').innerHTML.includes('408 55'));
- geoDownload();
+ geoOrder='public';geoDesc=true;geoDownload();
  assert(geoStats().includes('26'));
  openContribution();assert(veil.innerHTML.includes('CONTRIBUTING.md'));hideModal();
  run('proposal');assert($('#proposalSearch'));assert(veil.innerHTML.includes('proposalList'));hideModal()
 }
+lang='en';geoDownload();
 console.log(all.map(c=>{let a=geoPeople(c);return [c.code,a.n,a.linked,a.unindexed,a.records.length].join('/')}).join(' '));
 `,ctx);
-download.text().then(s=>{assert.equal(s.split('\r\n').length,20);console.log('Verified English and Arabic country details, evidence, source switching, filtering, CSV and contribution entry points.')});
+download.text().then(s=>{assert.equal(s.split('\r\n').length,20);assert(s.includes('OECT')&&s.includes('"1301"')&&s.includes('Listed without count')&&!s.includes('undefined'));console.log('Verified English and Arabic country details, evidence, register measurements, filtering, CSV and contribution entry points.')});
 

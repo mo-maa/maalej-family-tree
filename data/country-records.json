@@ -363,5 +363,38 @@
     "year": "2026",
     "profile": "",
     "directory": null
+  },
+  {
+    "country": "AU",
+    "name": "Walid Maalej",
+    "title": "Invited paper on software engineering bots in the BotSE programme in Melbourne",
+    "titleAr": "بحث مدعوّ عن استخدام الروبوتات في هندسة البرمجيات ضمن ورشة بوت إس إي في ملبورن",
+    "url": "https://conf.researchr.org/home/icse-2023/botse-2023",
+    "source": "ICSE 2023 · BotSE programme",
+    "year": "2023",
+    "profile": "",
+    "directory": null
+  },
+  {
+    "country": "DZ",
+    "name": "Mahdi Maalej",
+    "title": "Paper on detecting cracks in concrete in the electrical engineering conference proceedings, Constantine",
+    "titleAr": "بحث عن كشف التشققات في الخرسانة ضمن أعمال المؤتمر الدولي للهندسة الكهربائية بقسنطينة",
+    "url": "https://api.crossref.org/works/10.1109/ICAEE53772.2022.9962029",
+    "source": "IEEE · ICAEE proceedings via Crossref",
+    "year": "2022",
+    "profile": "",
+    "directory": null
+  },
+  {
+    "country": "RU",
+    "name": "Salma Maalej",
+    "title": "Study of smartphone contamination in southern Tunisia published in Health Care of the Russian Federation",
+    "titleAr": "دراسة عن تلوّث الهواتف الذكية في جنوب تونس نشرتها مجلة الرعاية الصحية في الاتحاد الروسي",
+    "url": "https://www.rfhealth.ru/jour/article/view/1918?locale=en_US",
+    "source": "Health Care of the Russian Federation · 69(3)",
+    "year": "2025",
+    "profile": "",
+    "directory": null
   }
 ]

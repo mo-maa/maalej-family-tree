@@ -201,7 +201,6 @@ function run(op,arg,el){
  case 'geoCountry':geoSelect(arg,true);break;
  case 'geoMap':geoSelect(arg,false);break;
  case 'geoDetail':geoDetails(geoActive);break;
- case 'geoSource':geoSource=arg;geoRefresh();break;
  case 'geoZoom':geoZoom=arg;geoRefresh();break;
  case 'geoSort':geoOrder===arg?geoDesc=!geoDesc:(geoOrder=arg,geoDesc=arg!=='name');geoTable();break;
  case 'geoCSV':geoDownload();break;
