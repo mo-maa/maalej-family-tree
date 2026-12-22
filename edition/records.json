@@ -21932,6 +21932,7 @@
     }
   ],
   "notables": [
+    
     {
       "profile": "b7",
       "field": "culture",
@@ -22647,7 +22648,8 @@
       "url": "https://link.springer.com/article/10.1007/s12010-008-8317-x",
       "locator": "July 2009 · 158, 200–212 · Online 31 July 2008",
       "profile": ""
-    }
+    },
+    {"profile": "b330", "field": "public", "en": "Salma Maalej", "ar": "سلمى معالج", "role": "Former member of Tunisia's Assembly of the Representatives of the People", "roleAr": "نائبة سابقة بمجلس نواب الشعب التونسي", "text": "Salma Maalej was sworn in as a deputy on 26 March 2020. Marsad lists her on the Democratic Current list in Ben Arous and in the Democratic Bloc from March 2020.", "arText": "أدت سلمى معالج اليمين نائبة يوم 26 مارس 2020. يورد مرصد مجلس أنها كانت ضمن قائمة التيار الديمقراطي في بن عروس والكتلة الديمقراطية منذ مارس 2020.", "source": "Marsad Majles", "url": "https://majles.marsad.tn/fr/person/salma-maalej", "locator": "2019 list · Ben Arous · Democratic Bloc from March 2020", "extra": [{"source": "Kapitalis", "url": "https://kapitalis.com/tunisie/2020/03/26/trois-nouvelles-deputees-rejoignent-lassemblee-des-representants-du-peuple/", "locator": "26 March 2020 · Three new deputies sworn in"}]}
   ],
   "scans": [
     {
