@@ -88,7 +88,7 @@ function init(){
   const route=fragment.replace(/-ar$/,'');
   lang=route==='#ar'||fragment.endsWith('-ar')?'ar':'en';
   if(route==='#proof')proofDesk.select(new URLSearchParams(params).get('case'));
-  const routes={'#proof':'Proof','#places':'Places','#history':'History','#unfinished':'Unfinished','#gallery':'Artifacts','#restorations':'Artifacts','#people':'People','#abdelkader':'People','#records':'Records','#dna':'DNA','#summary':'Summary','#branch':'Mine','#tree':'Tree'};
+  const routes={'#medina':'Medina','#proof':'Proof','#places':'Places','#history':'History','#unfinished':'Unfinished','#gallery':'Artifacts','#restorations':'Artifacts','#people':'People','#abdelkader':'People','#records':'Records','#dna':'DNA','#summary':'Summary','#branch':'Mine','#tree':'Tree'};
   const clocks={'#2027':'Stories','#births':'Births','#deaths':'Deaths','#stories':'Stories','#timeline':'Stories'};
   const shelves={'#archive-search':'index','#early-history':'early','#archives':'archives','#sfax-1598':'archives','#habous':'archives','#records':'all','#family-records':'family','#patents':'papers','#hal':'papers','#deeds':'contracts','#marriages':'contracts','#publications':'papers','#books':'reading','#press':'reading'};
   if(route==='#places')geoActive=geoRow(new URLSearchParams(params).get('country'))?.code||'TN';
@@ -104,6 +104,7 @@ function init(){
   if(clocks[route]){timeMode=clocks[route];eventQuery=new URLSearchParams(params).get('q')||''}
   if(route==='#2027')eventReverse.Stories=true;
   change(clocks[route]?'Timeline':routes[route]||initial);
+  if(route==='#history'&&params)openChapter(new URLSearchParams(params).get('chapter'));
   if(route==='#updates')familyUpdates();
   if(route==='#propose')run('proposal');
   if(route==='#privacy')privacySettings();
@@ -140,7 +141,7 @@ function chrome(){
  let controls=view==='Tree'?(chart!=='Index'&&count?b('menu|depth',icon('layers')+'<span>'+gen+' <span class="long">'+tr('generation'+(gen===1?'':'s'),'أجيال')+'</span></span>'+icon('down',14),'pill','Visible generations'):'')+b('menu|chart',icon(chart==='Index'?'list':chart==='Wheel'?'rotate':'fan')+uiLabel(chart)+icon('down',14),'pill','Tree layout'):'';
  if(view==='Home')controls=b('about',icon('book',16)+tr('About','حول المشروع'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill')+b('menu|download',icon('download',18),'pill circle',tr('Download','تنزيل'));
  else if(view==='Mine')controls=treeActions();
- else if(['Roots','History','Unfinished','Places','Proof'].includes(view))controls=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill');
+ else if(['Roots','History','Unfinished','Places','Proof','Medina'].includes(view))controls=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('contribute',icon('add')+tr('Contribute','شارك'),'pill');
  else if(view==='Records'||view==='DNA'||view==='People')controls+=b('home',icon('return')+tr('Overview','الرئيسية'),'pill')+b('menu|download',icon('download',18),'pill circle','Download');
  else if(view==='Summary')controls+=b('menu|download',icon('download')+tr(' Download ',' تنزيل ')+icon('down',14),'pill');
  else if(!(view==='Tree'&&chart==='Index')&&!(view==='Artifacts'&&filter==='Index'))controls+='<div class="pill zoom">'+b('zoom|out',icon('minus'),'','Zoom out')+b('zoom|fit','100%','percent','Reset zoom')+b('zoom|in',icon('add'),'','Zoom in')+'</div>'+b('zoom|fit',icon('fit',19),'pill circle','Fit to screen');
@@ -150,7 +151,7 @@ function setPercent(){let el=$('.percent');if(el)el.textContent=Math.round(100*(
 function render(){
  atlasResize?.disconnect();
  tip.hidden=true;hideMenu();main.className=view.toLowerCase();main.scrollTop=0;main.scrollLeft=0;main.innerHTML='';chrome();
- if(view==='Proof')proofDesk.render();else if(view==='Places')geoView();else if(view==='Roots')rootsView();else if(view==='History')historyView();else if(view==='Unfinished')unfinishedView();else if(view==='Home')archiveHome();else if(view==='People')peopleDirectory();else if(view==='Records')recordLibrary();else if(view==='DNA')dnaView();else if(view==='Mine')personalTree();else if(isGraph())startGraph();else if(view==='Tree')directory();else if(view==='Artifacts')gallery();else if(view==='Timeline')timeline();else summary()
+ if(view==='Medina')medinaView();else if(view==='Proof')proofDesk.render();else if(view==='Places')geoView();else if(view==='Roots')rootsView();else if(view==='History')historyView();else if(view==='Unfinished')unfinishedView();else if(view==='Home')archiveHome();else if(view==='People')peopleDirectory();else if(view==='Records')recordLibrary();else if(view==='DNA')dnaView();else if(view==='Mine')personalTree();else if(isGraph())startGraph();else if(view==='Tree')directory();else if(view==='Artifacts')gallery();else if(view==='Timeline')timeline();else summary()
 }
 function change(v){closePanel();hideModal();closeViewer();scale=1;view=v;render()}
 let menuAnchor;
@@ -224,6 +225,10 @@ function run(op,arg,el){
  case 'facet':chooseRecordKind(arg);break;
  case 'archive':documentArchive.open(arg);break;
  case 'archiveEvidence':documentArchive.contribute(arg);break;
+ case 'medina':readMedina();break;
+ case 'medinaRequest':medinaRequest();break;
+ case 'medinaClue':openContribution('evidence','b10','medina');break;
+ case 'chapter':openChapter(arg);break;
  case 'proofContribute':proofDesk.contribute(arg);break;
  case 'proof':proofDesk.open(arg);break;
  case 'proofSource':findDoc=arg;documentArchive.open('query');break;
@@ -242,7 +247,7 @@ function run(op,arg,el){
  case 'choose':selectRelative(arg);break;
  case 'recent':recentProfiles();break;
  case 'branches':branchPicker();break;
- case 'home':focusID='';change('Home');break;
+ case 'home':if(view==='Medina'||view==='History')rememberSection('Home');focusID='';change('Home');break;
  case 'mine':focusID='';change('Mine');break;
  case 'ancestry':ancestry();break;
  case 'account':myAccount();break;
@@ -250,8 +255,8 @@ function run(op,arg,el){
  case 'birth':case 'death':case 'story':showEvent(op,arg);break;
  case 'eulogy':writeEulogy(arg);break;
  case 'order':eventReverse[timeMode]=!eventReverse[timeMode];timeline();break;
- case 'view':if(arg==='Timeline'&&view!=='Timeline')eventQuery='';if(arg==='People'){publicField='all';publicQuery=''}if(arg==='Records'){filterDocs='all';findDoc='';recordKind=''}change(arg);break;
- case 'lang':lang=lang==='ar'?'en':'ar';if(view==='Proof'&&typeof history!=='undefined'&&location.protocol!=='file:')history.replaceState(null,'',proofDesk.url());chrome();if(isGraph())draw();else render();if(selection)profile(selection,tab);if(currentPlace>=0)placeCard(currentPlace);break;
+ case 'view':if(view==='Medina'||view==='History'||arg==='History')rememberSection(arg);if(arg==='Timeline'&&view!=='Timeline')eventQuery='';if(arg==='People'){publicField='all';publicQuery=''}if(arg==='Records'){filterDocs='all';findDoc='';recordKind=''}change(arg);break;
+ case 'lang':lang=lang==='ar'?'en':'ar';if((view==='Proof'||view==='Medina')&&typeof history!=='undefined'&&location.protocol!=='file:')history.replaceState(null,'',view==='Proof'?proofDesk.url():'#medina'+tr('','-ar'));chrome();if(isGraph())draw();else render();if(selection)profile(selection,tab);if(currentPlace>=0)placeCard(currentPlace);break;
  case 'menu':popup(arg,el);break;
  case 'zoom':zoom({in:1.35,out:1/1.35,fit:0}[arg]);break;
  case 'depth':depth=+arg;render();break;

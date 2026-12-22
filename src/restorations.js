@@ -27,13 +27,13 @@ function printChoices(options,value,action,label){
 }
 const printNames={scan:['Original','الأصل'],color:['AI color','تلوين آلي'],compare:['Compare','مقارنة'],mono:['AI B&W','ترميم أحادي']};
 function photoFormatLabel(key){
- return key==='scan'?tr('Original scan','صورة المسح الأصلية'):key==='color'?tr('AI color restoration','ترميم ملوّن بالذكاء الاصطناعي'):key==='mono'?tr('AI restoration in black and white','ترميم بالأبيض والأسود بالذكاء الاصطناعي'):tr('Original and AI color restoration','الأصل والترميم الملوّن بالذكاء الاصطناعي')
+ return key==='scan'?tr('Original scan','النسخة المصوّرة الأصلية'):key==='color'?tr('AI color restoration','ترميم ملوّن بالذكاء الاصطناعي'):key==='mono'?tr('AI restoration in black and white','ترميم بالأبيض والأسود بالذكاء الاصطناعي'):tr('Original and AI color restoration','الأصل والترميم الملوّن بالذكاء الاصطناعي')
 }
 function scenePanel(){
  const index=artifacts.find(a=>a.key===colorScene);
  const wall=colorScene==='q38';
  const text=wall?tr('The palms along the walls of Sfax','النخيل على امتداد أسوار صفاقس'):tr('The olive harvest','جني الزيتون');
- const caption=wall?tr('The family book credits a 1956 edition of Dans la lumière des cités tunisiennes.','ينسب كتاب العائلة الصورة إلى طبعة عام 1956 من كتاب «Dans la lumière des cités tunisiennes».'):tr('An olive picker reaches into the branches in the photograph on page 52.','يلتقط المصوّر في الصفحة 52 لحظة امتداد يد القطّاف بين أغصان الزيتون.');
+ const caption=wall?tr('The family book credits the 1956 edition of <em>Dans la lumière des cités tunisiennes</em>.','ينسب كتاب العائلة الصورة إلى طبعة سنة 1956 من كتاب «<em lang="fr">Dans la lumière des cités tunisiennes</em>».'):tr('An olive picker reaches into the branches.','يمدّ قطّاف الزيتون يده بين الأغصان.');
  const guide=tr('Drag to compare the scan and the color restoration','اسحب للمقارنة بين الأصل والنسخة الملوّنة');
  return '<div class="photoWipe" dir="ltr" style="--line:41%"><img alt="'+esc(text)+'" src="'+index.image+'">'+colorTile(index)+
  '<div class="wipeHandle" aria-hidden="true"><i></i></div><span class="wipeOriginal">'+tr('Original','الأصل')+'</span><span class="wipeColor">'+tr('AI color','تلوين آلي')+'</span>'+
@@ -66,13 +66,13 @@ function restoredPhotos(items){
  const gallery=filter==='Gallery',prints=gallery?items.filter(a=>a.group==='Portraits'):items;
  const tabs=printChoices([['q38','City walls','أسوار المدينة'],['q52','Olive harvest','جني الزيتون']],colorScene,'scene',tr('Scene','المشهد'));
  const intro='<section class="albumOpening"><div class="albumLead"><div class="albumKicker">'+tr('The family album','ألبوم العائلة')+'</div><h1>'+title+'</h1>'+
- '<p>'+tr('Drag the line across the walls of Sfax or the branches of an olive tree to see each photograph in color.','اسحب الخطّ على أسوار صفاقس أو بين أغصان الزيتون لترى كلّ صورة بالألوان.')+'</p>'+tabs+
- '<p class="albumNote">'+tr('AI helped restore faded prints and add color to monochrome photographs. Colors and fine details are estimates. For the recent portraits we adjusted the color balance. Use the original scans to check details.','استعنّا بالذكاء الاصطناعي لترميم الصور الباهتة وتلوين الصور بالأبيض والأسود. الألوان والتفاصيل الدقيقة تقديريّة، وعدّلنا توازن الألوان في الصور الحديثة. تبقى الصور الأصليّة مرجعنا التاريخي.')+'</p></div>'+
+ '<p>'+tr('Choose a scene and move the divider to compare the original photograph with the restored version.','اختر مشهدًا وحرّك الخطّ الفاصل للمقارنة بين الصورة الأصليّة والنسخة المرمّمة.')+'</p>'+tabs+
+ '<p class="albumNote">'+tr('We used AI to restore faded prints and color black-and-white photographs. The colors and fine details are estimates. For recent portraits, we adjusted the color balance.','استعنّا بالذكاء الاصطناعي لترميم الصور الباهتة وتلوين الصور بالأبيض والأسود. الألوان والتفاصيل الدقيقة تقديريّة. أمّا الصور الحديثة فعدّلنا توازن ألوانها.')+'</p></div>'+
  '<figure class="scenePrint">'+scenePanel()+'</figure></section>';
  const toggle=printChoices(['scan','color'].map(key=>[key,...printNames[key]]),albumPrint,'album',tr('Photo previews','عرض الصور'));
- const bar='<div class="printBar"><div><h2>'+(gallery?tr('Faces of the family','وجوه من العائلة'):tr('All restorations','كلّ الصور المرمّمة'))+' <bdi>'+fmt(prints.length)+'</bdi></h2><p>'+tr('Open a photograph to compare the two versions.','افتح صورة للمقارنة بين النسختين.')+'</p></div>'+toggle+'</div>';
+ const bar='<div class="printBar"><div><h2>'+(gallery?tr('Faces of the family','وجوه من العائلة'):tr('All restorations','كلّ الصور المرمّمة'))+' <bdi>'+fmt(prints.length)+'</bdi></h2><p>'+tr('Open a photograph to see both versions together.','افتح صورة لعرض النسختين معًا.')+'</p></div>'+toggle+'</div>';
  return (gallery?intro:'')+bar+'<div class="printGrid '+(filter==='Index'?'printIndex':'')+'" data-print="'+albumPrint+'">'+prints.map(a=>{
-  const cap=esc(artTitle(a)),sub=a.modern?tr(...a.credit):pageNumber(a.page);
+  const cap=esc(artTitle(a)),sub=a.modern?esc(tr(...a.credit)):pageNumber(a.page);
   return b('media|'+a.key,'<i class="printMount" style="aspect-ratio:'+colorPhotos.get(a.key).ratio+'"><img loading="lazy" src="'+a.thumb+'" alt="">'+colorTile(a,true)+'</i><span>'+cap+'<small>'+sub+'</small></span>','printItem',cap+' · '+sub+' · '+tr('Compare','مقارنة'))
  }).join('')+'</div>'
 }
@@ -87,8 +87,8 @@ function restorationControls(a){
  return '<div class="restoreBanner" dir="'+direction()+'">'+printChoices(keys.map(key=>[key,...printNames[key]]),displayPrint,'restore',tr('Photo versions','نسخ الصورة'))+'</div>'
 }
 function printLabel(a){
- const fmt=a.modern&&displayPrint==='scan'?tr('Original','الأصل'):photoFormatLabel(displayPrint);
- return fmt+' · '+(a.modern?tr(...a.credit):pageNumber(a.page))
+ if(a.modern&&displayPrint==='scan')return tr(...a.credit);
+ return photoFormatLabel(displayPrint)+' · '+(a.modern?tr(...a.credit):pageNumber(a.page))
 }
 function printFrame(a){
  const info=colorPhotos.get(a.key);

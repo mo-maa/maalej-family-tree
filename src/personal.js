@@ -60,7 +60,7 @@ function personalTree(){
 }
 
 function homeToggle(){
- const nav=(cmd,en,ar,key,svg='')=>b(cmd,svg+tr(en,ar),view===key?'active':'');
+ const nav=(cmd,en,ar,key,svg='')=>b(cmd,svg+tr(en,ar),view===key||key==='History'&&view==='Medina'?'active':'');
  return '<div class="pill options homeOptions">'+nav('home','Overview','الرئيسية','Home')+
  nav('view|History','History','التاريخ','History')+nav('view|People','People','أعلام','People')+nav('view|Records','Records','الوثائق','Records',icon('book',16))+
  nav('view|DNA','DNA','الحمض النووي','DNA',helix())+nav('view|Unfinished','Unfinished tree','شجرة قيد البحث','Unfinished')+'</div>'

@@ -77,7 +77,7 @@ const documentArchive=(()=>{
   findDoc=q;
   if(typeof history!=='undefined'&&location.protocol!=='file:'){
    // Keep the preceding story or history page reachable with Back.
-   if(view!=='Proof'&&(view!=='Records'||filterDocs!=='index')){
+   if(view!=='Medina'&&view!=='Proof'&&(view!=='Records'||filterDocs!=='index')){
     const prev=view==='Timeline'?'stories':view==='History'?'history':filterDocs==='archives'?'archives':'records';
     const search=view==='Timeline'?eventQuery:q;
     history.replaceState(null,'','#'+prev+tr('','-ar')+(search?'?q='+encodeURIComponent(search):''))

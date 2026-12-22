@@ -2,14 +2,14 @@ function contribute(){
  modal='contribute';
  const label=(action,i,en,ar,style='soft')=>b(action,icon(i,16)+tr(en,ar),style);
  dialog('<div dir="'+direction()+'"><div class="row between"><small>'+tr('The Maalej family','عائلة المعالج')+'</small>'+round('cancel','close','Close')+'</div>'+
- '<h2>'+tr('For the next generation','للأجيال القادمة')+'</h2>'+
- '<p>'+tr('Page 77 asks us to keep the tree up to date. Record births under either parent, correct a detail or save a memory with its source.','تدعونا الصفحة 77 إلى تحديث الشجرة. سجّل المواليد تحت اسم الأب أو الأم، أو صحّح معلومة أو احفظ ذكرى مع مصدرها.')+'</p>'+
+ '<h2>'+tr('Family updates','تحديث بيانات العائلة')+'</h2>'+
+ '<p>'+tr('Record births under either parent, correct a detail or save a memory with its source.','سجّل المواليد تحت اسم الأب أو الأم، أو صحّح معلومة أو احفظ ذكرى مع مصدرها.')+'</p>'+
  '<div class="contribActions">'+label('choose|birth','add','Record a birth','تسجيل مولود','solid')+label('choose|correction','edit','Correct a profile','تصحيح ملف')+label('choose|memory','book','Add a memory','إضافة ذكرى')+'</div>'+
  '<div class="proposalEntry"><div><h3>'+tr('Shared family tree','الشجرة المشتركة')+'</h3><p>'+tr('Prepare one proposed addition for review on GitHub.','جهّز اقتراحًا لإضافة فرد واحد لمراجعته على GitHub.')+'</p></div>'+label('proposal','branch','Propose a member','اقتراح فرد جديد','solid')+'</div>'+
  '<hr><h3>'+tr('Invite a relative','مشاركة العائلة')+'</h3><p>'+tr('Send just the blank form. It works offline in Arabic and English. Ask your relative to return their JSON file privately, then review it here before saving.','أرسل الاستمارة الفارغة فقط. تعمل دون إنترنت بالعربية والإنجليزية. اطلب من قريبك إعادة ملف JSON بشكل خاص ثم راجعه هنا قبل الحفظ.')+'</p>'+
  '<div class="contribActions">'+label('formfile','download','Blank form','استمارة فارغة')+'<button class="soft" id="loadFile">'+icon('list',16)+tr('Review a file','مراجعة ملف')+'</button><input accept=".json,application/json" id="updateFile" type="file" hidden></div><div id="fileError" role="alert"></div>'+
  '<hr><h3>'+tr('Pass on a copy','تسليم نسخة')+'</h3><p>'+tr('Changes stay in this browser. Save the archive with its photos and a GEDCOM file for genealogy software. Share only with the family’s permission.','تبقى التغييرات في هذا المتصفح. احفظ الأرشيف بصوره وملف GEDCOM لبرامج الأنساب. لا تشاركهما إلا بموافقة العائلة.')+'</p>'+
- '<div class="contribActions">'+label('export|html','download','Save archive','حفظ الأرشيف','solid')+label('export|ged','download','GEDCOM','GEDCOM')+b('page|77',icon('book',14)+tr('Page 77','ص 77'),'link')+moreProfiles()+'</div></div>','contribution');
+ '<div class="contribActions">'+label('export|html','download','Save archive','حفظ الأرشيف','solid')+label('export|ged','download','GEDCOM','GEDCOM')+moreProfiles()+'</div></div>','contribution');
  const inp=$('#updateFile');
  $('#loadFile').onclick=()=>inp.click();
  inp.onchange=async()=>{

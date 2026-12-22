@@ -23,6 +23,13 @@ function bioStory(p){
  let events=bio.events.map(([year,tag,title,text,ar,body])=>'<li><time>'+year+'</time><div><strong>'+tr(title,ar)+'</strong><p>'+tr(text,body)+'</p></div></li>').join('');
  return '<section class="life" dir="'+direction()+'"><div class="lifeRole">'+tr(...bio.role)+'</div><p>'+tr(...bio.intro)+'</p>'+bioStats(bio)+'<p>'+tr(...bio.detail)+'</p>'+sourceLink(bio.source)+'<details class="lifeDates"><summary>'+tr('Education & career','التعليم والمسيرة المهنية')+'</summary><ol>'+events+'</ol></details>'+creditBlock(p)+'</section>'
 }
+function coverageSummary(){
+ const links=base.people.filter(p=>p.parent&&!p.privateProfile&&!get(p.parent)?.privateProfile);
+ const claims=(base.proof||[]).filter(c=>c.relation&&links.some(p=>p.id===c.relation[0]&&p.parent===c.relation[1]));
+ const n=fmt(links.length), k=fmt(claims.length), established=fmt(claims.filter(c=>c.status==='proved').length);
+ return tr('Of '+n+' parent links on visible profiles, '+k+' have written assessments. '+established+' have passed formal review. Unassessed links remain part of the family record.',
+ 'من بين '+n+' صلة نسب في الملفّات الظاهرة، خضعت '+k+' منها لتقييم مكتوب. وعدد الصلات المعتمدة بعد المراجعة هو '+established+'. تبقى سائر الصلات مسجّلة في الشجرة إلى حين دراستها.')
+}
 function summary(){
  // Related profiles have a generation but are outside the descent charts.
  const linesTotal=roots.reduce((sum,r)=>sum+r.size,0);
@@ -56,9 +63,11 @@ function summary(){
    '<div class="editionLedger">'+cover+'<dl>'+
    '<dt>'+tr('In the 2018 book','في كتاب 2018')+'</dt><dd>'+fmt(base.printed)+'</dd>'+
    '<dt>'+tr('Profiles added since','ملفات أُضيفت لاحقًا')+'</dt><dd>'+fmt(people.length-base.printed)+'</dd>'+
-   '<dt>'+tr('Research entries','مداخل البحث')+'</dt><dd>'+fmt(base.evidence.length)+'</dd></dl></div>'+
+   '<dt>'+tr('Curated records','وثائق مختارة')+'</dt><dd>'+fmt(base.evidence.length)+'</dd>'+
+   '<dt>'+tr('Searchable archive entries','مداخل الأرشيف القابلة للبحث')+'</dt><dd>'+fmt(base.archiveFacts.total)+'</dd>'+
+   '<dt>'+tr('Open archive matches','تطابقات قيد المراجعة')+'</dt><dd>'+fmt(base.archiveFacts.review)+'</dd></dl></div>'+
    '<div class="ledgerLinks">'+b('selectDocs|family',icon('book',16)+tr('Family records','وثائق العائلة'),'link')+
-   b('bib',icon('download',16)+tr('Sources · CSV','المصادر · CSV'),'link')+'</div></section></div>'+
+   documentArchive.btn('review','Review possible matches','راجع التطابقات المحتملة')+b('bib',icon('download',16)+tr('Sources · CSV','المصادر · CSV'),'link')+'</div></section></div>'+
   geoStats()+
   '<section class="summaryLines"><div class="generationHead"><h2>'+tr('Family branches','فروع العائلة')+'</h2>'+
    b('focus|',icon('branch',16)+tr('Full tree','الشجرة كاملة'),'soft')+'</div>'+
@@ -66,12 +75,11 @@ function summary(){
    '<ul>'+rootRows+'</ul>'+
    (related?'<p class="lineNote">'+tr('Profiles in these branches','ملفات هذه الفروع')+' <bdi>'+fmt(linesTotal)+'</bdi> · '+
      tr('Other relatives included in the overall total','ملفات أقارب آخرين ضمن المجموع العام')+' <bdi>'+fmt(related)+'</bdi></p>':'')+'</section>'+
-  '<section class="future"><div><h2>'+tr('For the next generation','للأجيال القادمة')+'</h2><p>'+
-   tr('On page 77, the author asks each generation to record births and correct mistakes. Relatives can propose a new member or share a correction or memory with its source.','في الصفحة 77 يدعو المؤلّف كلّ جيل إلى تسجيل المواليد وتصحيح الأخطاء. يمكن للأقارب اقتراح إضافة فرد جديد أو مشاركة تصحيح أو ذكرى مع ذكر المصدر.')+
-   '</p></div><div class="futureActions">'+b('proposal',icon('add')+tr('Propose a member','اقتراح فرد جديد'),'solid')+
-   b('contribute',icon('edit',15)+tr('Other contributions','مساهمات أخرى'),'link')+'</div></section>'+
+  '<section class="future"><div><h2>'+tr('How much of the tree has been assessed?','ما الذي راجعناه من صلات النسب؟')+'</h2><p>'+
+   coverageSummary()+'</p></div><div class="futureActions">'+proofDesk.btn('',tr('Read the assessments','اقرأ المراجعات'))+
+   b('contribute',icon('add',15)+tr('Contribute a source','قدّم مصدرًا'),'link')+'</div></section>'+
   '<div class="summaryLinks">'+b('about',icon('info',15)+tr('About this edition','حول هذه النسخة'),'link')+
-   pageLink(77)+b('view|People',icon('book',16)+tr('Notable Maalejs','أعلام المعالج'),'link')+moreProfiles()+'</div></div>';
+   b('view|People',icon('book',16)+tr('Notable Maalejs','أعلام المعالج'),'link')+moreProfiles()+'</div></div>';
  const lineSelect=$('#generationLine');
  function drawGenerations(){
   const root=get(lineSelect.value);

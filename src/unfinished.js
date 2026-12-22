@@ -12,13 +12,13 @@ const openQuestions=[
   caption:['Haj M’hamed’s death record, copied in 1873','حجّة وفاة الحاج امحمد، نسخة سنة 1873'],
   subject:['Ahmed Maalej','إحمد المعالج'],
   prompt:['Share a clue about Ahmed','شارك بمعلومة عن إحمد']},
- {key:'medina',person:'b10',art:'p31',page:31,records:[8],pages:[9,34],
+ {key:'medina',person:'b10',art:'p31',page:31,records:[],pages:[9,31,32,34],
   period:['Sakiet Ezzit · 1932','ساقية الزيت · 1932'],
   title:['What became of the sheikh in Medina?','ماذا حلّ بالشيخ في المدينة المنوّرة؟'],
-  context:['Haj Mohamed Maalej succeeded his father, Sheikh Ahmed, in Sakiet Ezzit near Sfax. In 1932 he left for Medina. His successor Ali was both his sister’s son and his daughter’s husband.',
-   'تولّى الحاج محمد المعالج مشيخة ساقية الزيت قرب صفاقس خلفًا لوالده الشيخ إحمد. وفي سنة 1932 هاجر إلى المدينة المنوّرة. وخلفه في المشيخة علي، ابن أخته وزوج ابنته.'],
-  trail:['The family book follows Ali’s career back home. Tunisia’s National Archives also lists a file on Ali. What we lose sight of is Haj Mohamed himself. Where did he stay in Medina, and did he ever return?',
-   'يتابع كتاب العائلة سيرة علي في ساقية الزيت، ويُدرج الأرشيف الوطني التونسي ملفًّا باسمه. أمّا أخبار الحاج محمد فتنقطع عند سفره. أين أقام في المدينة المنوّرة، وهل عاد يومًا إلى تونس؟'],
+  context:['The family history dates Haj Mohamed Maalej’s departure to 1932. His successor in Sakiet Ezzit, Ali, was both his sister’s son and his daughter’s husband.',
+   'يؤرّخ كتاب العائلة هجرة الحاج محمد المعالج إلى المدينة المنوّرة بسنة 1932. وخلفه في المشيخة علي، ابن أخته وزوج ابنته.'],
+  trail:['Haj Mohamed’s son bore the same name. To identify the traveller, look for his father’s name, Ahmed, or a mention of his daughter Aïchoucha. Where did he stay in Medina, and did he ever return?',
+   'كان للحاج محمد ابن يحمل اسمه. ولتمييز المسافر نبحث عن اسم أبيه إحمد أو ذكر ابنته عيشوشة. أين أقام في المدينة وهل عاد إلى تونس؟'],
   seek:['Do you have a letter sent from Medina after 1932, a postmarked envelope or a recollection of his journey? A date, a neighbourhood or the name of a host would help us follow his story.',
    'هل بقيت لديكم رسالة من المدينة المنوّرة بعد سنة 1932، أو ظرف يحمل ختم البريد، أو رواية عن رحلته؟ قد يساعدنا تاريخ أو اسم حيّ أو اسم مَن استضافه على تتبّع أخباره.'],
   caption:['Haj Mohamed appears beneath Sheikh Ahmed on the left of the chart','يظهر اسم الحاج محمد تحت اسم الشيخ إحمد في يسار المشجّرة'],
@@ -46,7 +46,7 @@ function unfinishedView(){
   const profile=get(q.person)&&!get(q.person).privateProfile?b('person|'+q.person,icon('branch',16)+esc(tr(...q.subject)),'link'):'';
   return '<article class="ufQuestion '+(visual?'ufPictured ':'')+'uf-'+q.key+'" aria-labelledby="uf-'+q.key+'">'+
    '<div class="ufTitle"><small>'+tr(...q.period)+'</small><h2 id="uf-'+q.key+'">'+tr(...q.title)+'</h2></div>'+visual+
-   '<div class="ufBody"><p>'+tr(...q.context)+'</p><p>'+tr(...q.trail)+'</p>'+
+   '<div class="ufBody"><p>'+tr(...q.context)+'</p><p>'+tr(...q.trail)+'</p>'+(q.key==='medina'?medinaLink():proofDesk.btn('ahmed',tr('Weigh the early evidence','مراجعة أدلّة النسب الأولى')))+
     '<div class="ufSearch"><h3>'+tr('What to look for','ما نبحث عنه')+'</h3><p>'+tr(...q.seek)+'</p></div>'+
     '<div class="ufActions"><button type="button" class="solid" data-uf-reply="'+q.key+'">'+icon('edit',16)+tr(...q.prompt)+'</button>'+profile+'</div>'+
     '<details class="ufRead"><summary>'+tr('Sources for this story','مصادر الحكاية')+'</summary><div>'+pages+'</div>'+records+'</details></div></article>'

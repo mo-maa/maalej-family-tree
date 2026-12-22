@@ -41,14 +41,14 @@ function storyEntry(s){
    b('recordPage|'+record.index,icon('book',16)+tr('View record','عرض الوثيقة'),'link')+
    dnaSource(record.url,tr('Read page 307','اقرأ الصفحة 307'))+'</div>'+storyEvidence(s)+'</div></article>'
  }
- let img=s.scan?'x'+s.scan:s.image||({3:'xa5',6:s.year===1994?'xa4':'q20',9:s.year===1932?'xb6':'q38',77:s.year===1956?'q52':'q1',75:s.year===2002?'xa107':'p1',58:'xd19',54:'xd17',71:'q71',72:'q72',73:'q73'}[s.page]||'p'+s.page);
+ let img=s.scan?'x'+s.scan:s.image||({3:'xa5',6:s.year===1994?'xa4':'q20',9:s.year===1932?'p31':'q38',75:s.year===2002?'xa107':'p1',58:'xd19',54:'xd17',71:'q71',72:'q72',73:'q73'}[s.page]||'p'+s.page);
  let placeIndex=places.findIndex(q=>s.place===q.name);
- let media=b('media|'+img,'<img loading="lazy" class="'+(s.career?s.image:'')+'" src="'+(img[0]==='p'?images.t[s.page]:images.x[img[0]==='x'?img.slice(1):img])+'" alt="'+esc(s.digitization?tr('The painted family tree on page 16','شجرة العائلة المرسومة في الصفحة 16'):s.source&&!s.career?(s.image?tr('Family portrait from page 37','صورة عائلية من الصفحة 37'):tr('Family chart on page ','شجرة العائلة في الصفحة ')+s.page):storyTitle(s))+'">','storyImage');
+ let media=b('media|'+img,'<img loading="lazy" class="'+(s.career?s.image:'')+'" src="'+(img[0]==='p'?images.t[img.slice(1)]:images.x[img[0]==='x'?img.slice(1):img])+'" alt="'+esc(s.digitization?tr('The painted family tree on page 16','شجرة العائلة المرسومة في الصفحة 16'):s.source&&!s.career?(s.image?tr('Family portrait from page 37','صورة عائلية من الصفحة 37'):tr('Family chart on page ','شجرة العائلة في الصفحة ')+s.page):storyTitle(s))+'">','storyImage');
  let byline=s.source?sourceLink(s.source):'';
  if(s.source&&base.sources[s.source]?.record)byline=b('recordPage|'+s.source.slice(3),icon('book')+tr('View record','عرض الوثيقة'),'link');
  let proof=s.proof?'<details class="proof"><summary dir="auto">'+tr('Evidence for this match','أدلّة تطابق الهوية')+'</summary><p>'+esc(tr(s.proof,s.arProof||updateAr[s.source]?.proof||s.proof))+'</p>'+b('page|'+s.page,icon('book',15)+tr(' Compare page ',' قارن بالصفحة ')+s.page+' · 2018','link')+'</details>':'';
  let info=s.digitization?b('about',icon('book',15)+tr('About the archive','عن الأرشيف'),'link'):!s.source&&s.page?pageLink(s.page):'';
  return '<article id="story-'+stories.indexOf(s)+'"><div class="year">'+esc(storyWhen(s))+'</div>'+media+
  '<div class="copy"><h2 dir="auto">'+esc(storyTitle(s))+'</h2><p dir="auto" lang="'+lang+'">'+esc(storySummary(s))+'</p>'+
- peopleLinks(s.people)+'<div class="row">'+byline+info+(placeIndex===-1?'':b('place|'+placeIndex,icon('pin',14)+esc(lang==='ar'?places[placeIndex].ar:s.place),'link'))+'</div>'+storyEvidence(s)+proof+'</div></article>'
+ peopleLinks(s.people)+'<div class="row">'+byline+info+(placeIndex===-1?'':b('place|'+placeIndex,icon('pin',14)+esc(lang==='ar'?places[placeIndex].ar:s.place),'link'))+'</div>' +storyEvidence(s)+(s.year===1932?medinaLink():'')+proof+'</div></article>'
 }

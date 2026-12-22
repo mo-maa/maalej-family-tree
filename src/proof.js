@@ -82,7 +82,7 @@ const proofDesk=(()=>{
    (c.sources.some(s=>s.page)?'<p class="proofBook">'+tr('Book pages refer to Mohamed Maalej, The Maalej Family Tree, 2nd edition (Sfax, 2018).','تحيل أرقام الصفحات إلى كتاب محمد المعالج، شجرة عائلة المعالج، الطبعة الثانية (صفاقس، 2018).')+'</p>':'')+
    '<ol class="proofCites">'+c.sources.map(citation).join('')+'</ol>'+
    section('How the evidence fits','مقارنة الأدلّة','analysis')+section('Conflicts and limits','التعارض وحدود الدليل','conflicts')+
-   section('What would help','ما يفيد البحث','next')+b('proofContribute|'+c.key,icon('add')+tr('Contribute a source','قدّم مصدرًا'),'soft')+'</article>'
+   section('What would help','ما يفيد البحث','next')+(c.key==='medina'?'<div>'+medinaLink()+'</div>':'')+b('proofContribute|'+c.key,icon('add')+tr('Contribute a source','قدّم مصدرًا'),'soft')+'</article>'
  }
  function render(){
   const current=caseFor(key)||cases()[0];

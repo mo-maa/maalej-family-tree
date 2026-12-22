@@ -2,7 +2,7 @@
 let publicQuery='',publicField='all';
 const publicFields={
  all:['All','الكل'],linked:['In the tree','في الشجرة'],culture:['Arts & letters','الثقافة'],sport:['Sport','الرياضة'],
- science:['Science & technology','العلوم والتقنية'],public:['Public life & business','الحياة العامة'],unlinked:['Unconfirmed','قيد البحث']
+ science:['Science & technology','العلوم والتقنية'],public:['Public life & business','الحياة العامة'],unlinked:['Unplaced in the tree','لم يُعيّن الفرع']
 };
 const notableMatch=(n,field)=>field==='all'||(field==='linked'?!!n.profile:field==='unlinked'?!n.profile:n.field===field);
 const publicName=n=>tr(n.en,n.ar);
@@ -72,7 +72,7 @@ function chooseField(field){
 function peopleDirectory(){
  const count=base.notables.length,known=base.notables.filter(n=>n.profile).length;
  main.innerHTML='<div dir="'+direction()+'" class="library publicLibrary">'+bookHeading('Sfax · Lives and work','صفاقس · سير وأعمال','Notable Maalejs','أعلام المعالج')+
- '<p class="publicIntro">'+tr(known+' profiles are linked to the tree. For '+(count-known)+' others, the family connection is still open.','ترتبط '+known+' سيرة بالشجرة، وتجري متابعة صلة القرابة في '+(count-known)+' سيرة أخرى.')+b('browsePublic',tr('Browse all '+count,'تصفّح السير الـ'+count)+icon('down',15),'jumpIndex')+'</p>'+
+ '<p class="publicIntro">'+tr('Of '+count+' public biographies, '+known+' link to profiles in the tree. The remaining '+(count-known)+' share the surname. Their family connections need evidence.','من بين '+count+' سيرة، ترتبط '+known+' بملفّات في الشجرة. ويشترك الباقون في اللقب، وما زلنا نبحث عمّا يثبت القرابة.')+b('browsePublic',tr('Browse all '+count,'تصفّح السير الـ'+count)+icon('down',15),'jumpIndex')+'</p>'+
  '<section class="peopleIndex"><div class="queryRow"><label class="finder">'+icon('search',19)+'<input type="search" dir="auto" id="peopleFinder" aria-label="'+tr('Search public profiles','البحث في السير')+'" value="'+esc(publicQuery)+'" placeholder="'+tr('Search names, places or professions','ابحث بالاسم أو المكان أو المهنة')+'"></label>'+b('publicCSV',icon('download',16)+tr('Directory · CSV','الدليل · CSV'),'soft')+'</div>'+
  '<nav id="publicShelves" class="shelves"></nav><div id="publicCount" class="indexNote" role="status"></div><div class="figureGrid"></div></section>'+publicMemorial()+
  '<div class="bookEnd">'+b('contribute',icon('add')+tr('Contribute a family connection','إضافة صلة قرابة'),'soft')+b('selectDocs|family',icon('book',17)+tr('Family records','وثائق العائلة'),'solid')+'</div></div>';

@@ -170,9 +170,9 @@ function sfaxPanel(){
  dnaSource(catalogue,tr('National Archives','الأرشيف الوطني'))+'</div></article>'
 }
 function spotlight(){
- if(filterDocs==='all')return '<div class="recordsFinding"><p>'+tr('Saïd Maalej appears in a Sfax text from 1598. No record yet connects him to Ahmed, father of Haj M’hamed.','ذُكر سعيد المعالج في نصّ عن صفاقس سنة 1598. ولم تثبت بعد صلة نسب بينه وبين إحمد والد الحاج امحمد.')+'</p><div class="discoveryLinks">'+
+ if(filterDocs==='all')return '<div class="recordsFinding"><p>'+tr('A legal opinion from 1598 names Saïd Maalej of Sfax. No record yet connects him to Ahmed, father of Haj M’hamed.','ذُكر سعيد المعالج في نصّ عن صفاقس سنة 1598. ولم تثبت بعد صلة نسب بينه وبين إحمد والد الحاج امحمد.')+'</p><div class="discoveryLinks">'+
   b('recordPage|'+base.evidence.find(r=>r.key==='sfax1598').index,icon('book',16)+tr('Saïd of Sfax · 1598','سعيد من صفاقس · 1598'),'link')+
-  sfaxLink()+b('habous',icon('list',16)+tr('Sfax habous records','وثائق أحباس صفاقس'),'link')+'</div></div>'+collectionGuide();
+  sfaxLink()+b('habous',icon('list',16)+tr('Sfax habous records','وثائق أحباس صفاقس'),'link')+medinaLink()+'</div></div>'+collectionGuide();
  if(filterDocs==='reading'){
   if(recordKind==='press')return '<article class="sourceIntro"><h2>'+tr('A publisher at the book fair','ناشر في معرض الكتاب')+'</h2><p>'+tr('In 2017, Mohamed Salah Maalej called for days set aside for publishing professionals. A year later, his name appeared on the programme as moderator of a day for Tunisian publishers. Follow the two articles to see how his role developed.','في سنة 2017 دعا محمد صالح المعالج إلى تخصيص أيّام لمهنيّي النشر. وبعد سنة ورد اسمه في البرنامج منشّطًا ليوم الناشرين التونسيين. تتبّعوا دوره من خلال المقالين.')+'</p>'+peopleLinks(['a111'])+'</article>';
   if(recordKind==='catalogue')return '<article class="sourceIntro"><h2>'+tr('Books to consult in a library','كتب للمراجعة في المكتبة')+'</h2><p>'+tr('These titles concern Sfax families. Their catalogue entries give no view of the pages. A photograph of the index or a page naming the family would help establish what each book says.','تتناول هذه المؤلّفات عائلات صفاقس، ولا تعرض الفهارس صفحاتها. تفيد صورة من الكشّاف أو لصفحة تذكر العائلة في توثيق ما ورد فيها.')+'</p></article>';
@@ -222,7 +222,7 @@ function renderRecords(){
  const candidates=base.evidence.filter(r=>matchLibrary(r)&&matchesRecord(r,terms));
  recordFacets(candidates);
  const access=['all','archives','lead'].includes(filterDocs)?documentArchive.teaser():'';
- $('#spot').innerHTML='<div class="proofBanner"><span>'+tr('A citation identifies the source. Each family link needs a separate review.','تدلّ الإحالة على المصدر، وتحتاج كلّ صلة عائلية إلى مراجعة مستقلّة.')+'</span>'+proofDesk.btn()+'</div>'+access+(query?'':spotlight());
+ $('#spot').innerHTML='<div class="proofBanner"><span>'+tr('A record can identify someone whose place in the family is still unknown.','قد تسمّي الوثيقة شخصًا لم يُعرف موقعه في الشجرة بعد.')+'</span>'+proofDesk.btn()+'</div>'+access+(query?'':spotlight());
  if(access)documentArchive.preview();
  const rows=candidates.filter(r=>matchKind(r,recordKind));
  if(filterDocs==='reading')rows.sort((a,b)=>Number(b.section==='reading')-Number(a.section==='reading')||Number(b.reading==='book')-Number(a.reading==='book'));
@@ -253,7 +253,7 @@ function renderRecords(){
   }
   const work=r.publication?'<div class="workTitle" dir="ltr" lang="en">'+esc(r.publication.title)+'</div>':'';
   const heading=filterDocs==='papers'&&!recordKind?'h3':'h2';
-  return label+'<article id="item'+r.index+'" class="evidenceRow '+r.status+'"><div class="fileNum"><small dir="ltr">'+String(r.index+1).padStart(2,'0')+'</small>'+thumb+'</div><div class="fileBody"><div class="fileMeta">'+category+'<strong>'+kind+'</strong><span dir="auto">'+esc(locText(r))+'</span></div><'+heading+' dir="auto">'+esc(tr(r.title,r.arTitle))+'</'+heading+'>'+work+'<p dir="auto">'+esc(tr(r.text,r.ar))+'</p>'+(linked.length?peopleLinks(linked):'')+'<div class="docActions">'+referenceLink(r)+documentAction(r)+(r.key==='sfax1598'?proofDesk.trail('said'):'')+'</div></div></article>'
+  return label+'<article id="item'+r.index+'" class="evidenceRow '+r.status+'"><div class="fileNum"><small dir="ltr">'+String(r.index+1).padStart(2,'0')+'</small>'+thumb+'</div><div class="fileBody"><div class="fileMeta">'+category+'<strong>'+kind+'</strong><span dir="auto">'+esc(locText(r))+'</span></div><'+heading+' dir="auto">'+esc(tr(r.title,r.arTitle))+'</'+heading+'>'+work+'<p dir="auto">'+esc(tr(r.text,r.ar))+'</p>'+(linked.length?peopleLinks(linked):'')+'<div class="docActions">'+referenceLink(r)+documentAction(r)+(/^FPC-(?:A-0137-0077|D-0150-0003)/.test(r.locator||'')?medinaLink():'')+(r.key==='sfax1598'?proofDesk.trail('said'):'')+'</div></div></article>'
  }).join('')||'<p>'+tr('No results. Try another category or a shorter name.','لم نجد نتيجة. جرّب قسمًا آخر أو جزءًا من الاسم.')+'</p>'
 }
 function setRecords(section,query='',kind=''){
