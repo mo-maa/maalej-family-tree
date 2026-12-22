@@ -60,7 +60,7 @@ function buildArtifacts(){
  for(let n of Object.keys(images.p).map(Number).filter(n=>!base.privatePages?.includes(n)))artifacts.push({key:'p'+n,page:n,title:pageTitle(n),thumb:images.t[n],image:images.p[n],ids:[...new Set([...stories.filter(s=>!s.source&&s.page===n).flatMap(s=>s.people),...people.filter(p=>p.photo===n).map(p=>p.id)])],group:'Pages'})
 }
 function selectedArt(a){
- return mode==='all'||a.group===mode||mode==='restored'&&colorPhotos.has(a.key)
+ return mode==='all'||a.group===mode||mode==='restored'&&a.key!=='xb335'&&colorPhotos.has(a.key)
 }
 function gallery(){
  main.style.setProperty('--sc',scale);

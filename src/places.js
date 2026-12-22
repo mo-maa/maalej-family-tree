@@ -5,7 +5,11 @@ const geoRow=code=>worldIndex.countries.find(x=>x.code===String(code).toUpperCas
 const geoLabel=c=>tr(c.en,c.ar);
 const geoLink=(url,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(text)+'</a>';
 function geoOpen(actions=false){
- return '<section class="geoOpen"><h3>'+tr('An open-source family project','مشروع عائلي مفتوح المصدر')+'</h3><p>'+tr('Anyone can contribute to the tree or archive. Share a public source, propose a correction or help improve the code. Mohammed Maalej reviews contributions.','يمكن لأي شخص المساهمة في الشجرة أو الأرشيف بإضافة مصدر علني أو اقتراح تصحيح أو تطوير الشيفرة. يراجع محمد المعالج المساهمات.')+'</p><div>'+geoLink(geoRepo,tr('Source code on GitHub','الشيفرة على GitHub'))+geoLink(geoRepo+'/blob/main/CONTRIBUTING.md',tr('How to contribute','دليل المساهمة'))+'</div>'+
+ const reviewer=actions
+  ?tr('GitHub repository maintainers review contributions.','يراجع المشرفون على مستودع GitHub المساهمات.')
+  :tr('Mohammed Maalej reviews contributions.','يراجع محمد المعالج المساهمات.');
+ return '<section class="geoOpen"><h3>'+tr('An open-source family project','مشروع عائلي مفتوح المصدر')+'</h3><p>'+tr('Anyone can contribute to the tree or archive. Share a public source, propose a correction or help improve the code.','يمكن لأي شخص المساهمة في الشجرة أو الأرشيف بإضافة مصدر علني أو اقتراح تصحيح أو تطوير الشيفرة.')+' '+reviewer+
+ '</p><div>'+geoLink(geoRepo,tr('Source code on GitHub','الشيفرة على GitHub'))+geoLink(geoRepo+'/blob/main/CONTRIBUTING.md',tr('How to contribute','دليل المساهمة'))+'</div>'+
  (actions?'<p>'+tr('Public pull requests are for published sources and documented deceased adults. Keep information about living relatives and children private.','طلبات الدمج العلنيّة للمصادر المنشورة والبالغين المتوفّين الموثّقين فقط. حافظ على خصوصية معلومات الأحياء والأطفال.')+'</p><div>'+b('proposal',tr('Propose a historical member','اقتراح شخص متوفّى'),'link')+geoLink(geoRepo+'/tree/main/archive',tr('Contribute an archive source','إضافة مصدر للأرشيف'))+'</div>':'')+
  '<small>'+tr('The MIT license covers the software. Family data, images, scans and cited works retain their own rights.','يشمل ترخيص MIT البرمجيات. تبقى حقوق بيانات العائلة والصور والوثائق والمراجع لأصحابها.')+'</small></section>'
 }
