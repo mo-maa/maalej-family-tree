@@ -1,0 +1,53 @@
+.proposalEntry,.proposalParent{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--stone);border-radius:15px;background:var(--linen);margin-top:18px}
+.contribution .proposalEntry p{margin:4px 0 0;font-size:13px}
+.proposalEntry .solid{padding-inline:15px;font-size:13px;flex:none}
+.dialog.proposalDialog{width:min(586px,100%);padding:20px 28px 28px;overscroll-behavior:contain}
+#proposal{overflow-wrap:anywhere}
+#proposal h2{font-size:33px;outline:none}
+#proposal h3{margin-top:20px}
+#proposal p{margin:8px 0 15px;line-height:1.6}
+#proposal label{color:var(--charcoal);min-width:0}
+#proposal input{font-size:16px;font-weight:400;color:var(--ink);border:1px solid var(--stone);background:var(--paper)}
+#proposal input:focus-visible{outline-color:var(--bronze)}
+.proposalStage{display:flex;align-items:center;gap:7px;margin:18px 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+#proposalCount,.proposalPath,.proposalRef{font-size:12px;color:var(--subtle);line-height:1.5}
+#proposalCount{margin:13px 0 5px}
+#proposalList{max-height:min(38vh,345px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-block:1px solid var(--stone)}
+.proposalChoice{width:100%;text-align:start;white-space:normal;justify-content:space-between;gap:12px;padding:13px 8px;color:var(--charcoal)}
+.proposalChoice:hover,.proposalChoice:focus-visible{background:var(--linen);outline-offset:-2px}
+.proposalChoice+.proposalChoice{border-top:1px solid var(--line)}
+.proposalChoice>:first-child{flex:1}
+.proposalRef{flex:none;text-align:end}
+.proposalPath,.proposalName{display:block}
+.proposalName{font-size:16px;font-weight:600;color:var(--charcoal)}
+.proposalSecond{color:var(--bronze);font-weight:400;margin-inline-start:6px}
+.proposalParent{padding:10px 14px}
+.proposalParent .link{flex:none}
+.proposalFields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#proposal .proposalHelp,#proposalSaved{font-size:13px;color:var(--subtle)}
+#proposalDuplicate:not(:empty),.proposalPrivacy{background:var(--linen);padding:12px 15px;border-radius:12px;margin-bottom:14px;color:var(--bronze)}
+#proposalDuplicate .proposalName{font-size:14px}
+#proposalError:not(:empty){color:#9f3316;font-weight:500;margin-bottom:12px}
+#proposal dl{margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px}
+#proposal dt{color:var(--muted)}
+#proposal dd{margin:0;font-weight:500}
+#proposalSaved:not(:empty){margin-top:8px}
+#proposal ol{margin:10px 0;padding-inline-start:22px}
+#proposal li{margin-bottom:5px;line-height:1.55}
+#proposal li::marker{font-weight:600;color:var(--bronze)}
+#proposal a{font-weight:600;text-underline-offset:4px}
+#proposal:lang(ar),#proposal:lang(ar) :is(label,.proposalName,.link,.solid,.proposalHelp){font-size:16px}
+#proposal:lang(ar) :is(h2,h3,button,.proposalStage){letter-spacing:normal}
+#proposal:lang(ar) :is(.proposalStage,.proposalPath,#proposalCount,small){font-size:14px}
+@media(max-width:560px){
+ .proposalEntry{align-items:start;flex-direction:column;gap:9px}
+ .dialog.proposalDialog{padding:14px 17px 22px;max-height:85dvh}
+ #proposal h2{font-size:28px}
+ .proposalStage{margin-top:12px}
+ .proposalFields{gap:0 9px}
+ .proposalFields label:nth-child(-n+2){grid-column:span 2}
+ .proposalChoice{gap:7px;padding-inline:3px}
+ .proposalChoice svg{display:none}
+ #proposal dl{gap:5px 9px}
+ #proposal .proposalParent{gap:7px;padding:9px}
+}

@@ -1,0 +1,77 @@
+.library.unfinishedPage{width:min(1010px,91%);margin-top:110px;margin-bottom:160px}
+.unfinishedPage .researchHead h1{font-size:clamp(2.9rem,5vw,4.6rem)}
+.unfinishedPage .ufPrelude{max-width:66ch;margin:14px auto 25px;text-align:center;font-size:1.12rem;color:var(--subtle)}
+.ufActions,.ufMinor{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ufQuestion{padding:clamp(30px,4vw,60px) 0;border-top:1px solid var(--stone)}
+.ufPictured{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,56fr);grid-template-areas:"image title" "image text";column-gap:6%;align-items:start}
+.ufPictured:nth-child(even){grid-template-columns:minmax(0,56fr) minmax(0,38fr);grid-template-areas:"title image" "text image"}
+.ufPictured figure{grid-area:image;align-self:center;min-width:0;margin:0}
+.ufTitle{grid-area:title}
+.ufBody{grid-area:text}
+.ufPlate{display:block;width:100%;padding:10px;background:#fff;box-shadow:0 5px 25px #3d2d171d,0 0 0 1px var(--stone);transform:rotate(-1.4deg);transition:transform .25s;position:relative}
+.ufPictured:nth-child(even) .ufPlate{transform:rotate(1.4deg)}
+.ufPlate:is(:hover,:focus-visible),.ufPictured:nth-child(even) .ufPlate:is(:hover,:focus-visible){transform:none}
+.ufPlate img{display:block;width:100%;height:auto;max-height:485px;object-fit:contain}
+.uf-medina .ufPlate img{aspect-ratio:1.2;object-fit:cover;object-position:center 48%}
+.ufPlate span{display:flex;align-items:center;gap:6px;position:absolute;bottom:12px;inset-inline-start:12px;background:#fffef8f5;border:1px solid var(--stone);border-radius:2rem;padding:7px 14px;font-size:1rem;box-shadow:var(--float)}
+.ufPictured figcaption{max-width:38ch;margin:20px auto 0;text-align:center;color:var(--muted);line-height:1.55;font-size:1rem}
+.ufQuestion small,.ufModal .between small{font-size:1rem;letter-spacing:.08em;color:var(--bronze);text-transform:uppercase}
+.ufQuestion h2,.ufModal h2{font-size:clamp(2.2rem,3vw,3rem);margin:9px 0 18px}
+.unfinishedPage .ufQuestion p,.ufModal p,.ufModal .ufDetails{font-size:1.145rem;line-height:1.62}
+.unfinishedPage .ufBody>p:first-child{margin-top:0}
+.ufQuestion .ufSearch{border-inline-start:2px solid #ab956f;background:#faf8f3;padding:16px 20px;margin:20px 0}
+.ufSearch h3{font-size:1.65rem;color:#5a4833}
+.ufQuestion .ufSearch p{margin:5px 0 0}
+.ufModal .ufAsk{padding-inline-start:14px;border-inline-start:2px solid var(--champagne);color:#594e3e}
+.ufRead{margin-top:14px}
+.ufRead summary{color:var(--bronze);font-size:1rem;padding-block:7px;cursor:pointer}
+.ufRead .link,.ufMinor .link,.ufModal #ufChoose{padding:5px 0;text-align:start;font-size:1rem;white-space:normal}
+.ufRead>.link{display:flex;justify-content:flex-start}
+.ufRead>div{display:flex;flex-wrap:wrap;gap:18px}
+.ufQuestion .ufActions{justify-content:start;gap:6px 18px}
+.ufQuestion .ufActions button{font-size:1rem}
+.ufModal.dialog{width:min(610px,100%);padding:clamp(18px,2.3vw,34px);overscroll-behavior:contain}
+.ufModal button,.unfinishedPage button{white-space:normal;max-width:100%;line-height:1.45}
+.ufModal h2{margin-block:6px 10px;outline:none}
+.ufModal p{margin:10px 0 18px;color:var(--subtle)}
+.ufModal p:empty,.ufRead:empty{display:none}
+.ufChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ufChoices button{display:flex;justify-content:start;gap:11px;padding:17px 14px;border:1px solid var(--stone);border-radius:12px;text-align:start;color:var(--charcoal);font-size:1.1rem}
+.ufChoices svg{color:var(--bronze)}
+.ufChoices button:is(:hover,:focus-visible){background:var(--linen);border-color:var(--champagne)}
+.ufMinor,.ufActions{justify-content:space-between;margin-top:15px}
+.ufModal .ufPrivate{border-top:1px solid var(--stone);padding-top:15px;margin-top:12px}
+.ufModal summary{cursor:pointer;color:var(--bronze)}
+.ufModal label,.ufModal summary,.ufModal button,.ufModal small{font-size:1rem}
+.ufModal input,.ufModal textarea{font-size:max(16px,1.1rem);color:var(--charcoal)}
+.ufModal :is(input,textarea,button,summary):focus-visible,.unfinishedPage button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.ufModal .ufTick{display:flex;gap:10px;align-items:flex-start;margin:12px 0 16px}
+.ufTick input{flex:none;width:18px;height:18px;accent-color:var(--bronze);margin:2px 0 0}
+.ufPair{display:flex;gap:12px}
+.ufPair label{min-width:0}
+.ufModal .ufPrivacy{font-size:1rem;margin:18px 0 12px;background:var(--linen);padding:13px 16px;border-radius:10px}
+.ufModal .ufError,.ufModal #ufInboxError{color:#96351c}
+.ufDetails{margin-block:8px}
+.ufDetails dt{color:var(--bronze);font-size:1rem}
+.ufDetails dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}
+.ufModal .ufPhoto{max-height:320px;max-width:100%;margin:16px auto;object-fit:contain}
+.ufModal #ufReceipt{margin-top:16px}
+.ufModal[dir=rtl] :is(h2,small),.unfinishedPage[dir=rtl] :is(small,h2){letter-spacing:normal}
+.ufModal[dir=rtl] :is(p,label,dd),.ufModal [dir=rtl] :is(p,label,dd){font:1.32rem/1.65 Naskh,DM}
+@media(max-width:759px){
+ .library.unfinishedPage{margin-top:132px;margin-bottom:162px}
+ .unfinishedPage .researchHead h1{font-size:clamp(2.5rem,8vw,3rem)}
+ .ufQuestion{padding-block:28px}
+ .ufPictured,.ufPictured:nth-child(even){display:block}
+ .ufPictured figure{width:min(90%,360px);margin:24px auto}
+ .ufPlate{padding:6px}
+ .ufPlate img{max-height:245px}
+ .ufQuestion h2{font-size:clamp(2.15rem,7.5vw,2.75rem)}
+ .ufQuestion .ufActions{justify-content:space-between}
+ .ufQuestion .ufActions button{padding-inline:14px}
+ .ufPictured figcaption{margin-top:14px}
+ .ufChoices button{padding:13px 10px;gap:7px}
+ .ufModal .ufPair{display:block}
+}
+@media(max-width:360px){.ufChoices{grid-template-columns:1fr}.ufActions{align-items:stretch;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.ufPlate{transition:none}}

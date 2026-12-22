@@ -1,0 +1,31 @@
+/* Scope direction to text panels. The graph coordinates stay unchanged. */
+:is(aside,#veil,.directory)[dir=rtl] :is(.personrow,.noteitem,.sourcerow,.publicHit,.ref,.recordRef,.trail,.branchbtn,.reviewHead){text-align:start}
+:is(aside,#veil,.directory)[dir=rtl] :is(h2,h3,h4,.overline,.lifeRole,.labelRule,.personrow,.reviewHead){letter-spacing:normal}
+:is(aside,#veil,.directory)[dir=rtl] :is(.personrow,.noteitem,.sourcerow) > svg,
+:is(aside,#veil,.directory)[dir=rtl] :is(.prev,.next,.trail) svg,
+aside[dir=rtl] .branchbtn > svg:last-child,.branchCaption[dir=rtl] .infoBranch > svg:last-child{transform:scaleX(-1)}
+aside[dir=rtl] .branchbtn svg:last-child{margin-right:auto;margin-left:0}
+:is(aside,#veil,.directory)[dir=rtl] .translation{padding-inline:5px 0;font-size:14px}
+:is(aside,#veil,.directory)[dir=rtl] .personrow strong{font-size:17px}
+:is(aside,#veil,.directory)[dir=rtl] .personrow small{font-size:14px;line-height:1.5}
+aside[dir=rtl] .panelBody>.options button{padding-inline:4px;font-size:15px}
+:is(aside,#veil,.directory)[dir=rtl] :is(.personrow .grow,.identity>div,.row label){min-width:0;overflow-wrap:anywhere}
+:is(aside,#veil,.directory)[dir=rtl] :is(.dialog label,.personrow,.sourcerow,.link,.branchbtn,.trace,.soft,.solid,.trail button){font-size:16px}
+:is(aside,#veil,.directory)[dir=rtl] :is(input,textarea):placeholder-shown{direction:rtl;text-align:right}
+:is(aside,#veil,.directory)[dir=rtl] :is(.dialog,.panelBody) p:dir(rtl){font-size:17px;line-height:1.7}
+:is(aside,#veil,.directory)[dir=rtl] .personrow .grow{white-space:normal}
+#veil[dir=rtl] :is(#parentpick,#pickList) .personrow small{white-space:normal}
+aside[dir=rtl] .route>div>small{margin-inline:14px 0;font-size:14px}
+aside[dir=rtl] .identity .arab{font:15px/1.45 DM,Naskh,sans-serif}
+aside[dir=rtl] .identity h2{line-height:1.35}
+/* Nabil is the reference point on this optional family chart. */
+.grove .self .leaf{background:var(--paper);color:var(--charcoal);border:1px solid var(--champagne);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #e6d9b6,0 4px 13px #4b360c12}
+.grove .self .leaf small{color:var(--bronze)}
+.grove .self .leaf span{color:var(--subtle)}
+.grove .branchRoot .leaf{background:var(--charcoal);color:var(--paper);border:1px solid var(--charcoal);box-shadow:0 0 0 2px var(--linen),0 0 0 3px var(--champagne)}
+.grove .branchRoot .leaf small{color:var(--linen)}
+.grove .branchRoot .leaf span{color:var(--linen)}
+.ancestors .branchRoot{background:var(--linen);border-radius:6px;padding-inline-start:5px}
+.myPage:not(.arabPage) .leaf small{font-size:clamp(8px,.78vw,10.5px);letter-spacing:.04em}
+@media(max-width:900px){.myPage:not(.arabPage) .leaf small{font-size:8px;letter-spacing:0}}
+@media(max-width:680px){.myPage:not(.arabPage) .leaf small{font-size:7.5px}}

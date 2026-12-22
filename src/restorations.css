@@ -1,0 +1,102 @@
+.album{max-width:1220px;width:min(91%,1220px);--albumGreen:#3e4a39}
+.album .category{margin-bottom:36px}
+.albumOpening{display:grid;grid-template-columns:1fr 1.78fr;align-items:center;gap:6%;border-top:1px solid var(--stone);padding-top:30px}
+.albumLead{padding:0 0 20px}
+.albumKicker{display:flex;align-items:center;gap:12px;font:500 .875rem DM;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}
+.albumKicker:before{content:"";width:9px;height:9px;transform:rotate(45deg);background:#bba481;box-shadow:inset 0 0 0 2px #faf4e9,0 0 0 1px #a59071}
+.album h1{font:400 clamp(2.75rem,5.1vw,4.8rem)/1.04 var(--serif);margin:20px 0 12px;letter-spacing:-.035em}
+.albumLead p,.printBar p{font-size:1rem;line-height:1.55;color:var(--subtle);margin:10px 0 22px}
+.albumLead .albumNote{font-size:.92rem;line-height:1.55;margin:24px 0 0;color:#625c4f;max-width:38em}
+.printOptions{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:3px;padding:3px;background:#f3f0e9;border-radius:25px;align-items:center;justify-content:center}
+.printOptions button{padding:8px 15px;border-radius:23px;font-size:.9rem;line-height:1.38;min-height:37px;color:#494439;white-space:nowrap}
+.printOptions button[aria-pressed=true]{background:var(--albumGreen);color:white}
+.printOptions button:hover:not([aria-pressed=true]){background:#ddd7c9}
+.scenePrint{margin:0;min-width:0}
+.photoWipe{position:relative;overflow:hidden;width:100%;aspect-ratio:1.5;isolation:isolate;background:#ece7dc;box-shadow:0 6px 19px #42351e0f;user-select:none}
+.photoWipe>img,.photoWipe .colorTile{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photoWipe .colorTile{clip-path:inset(0 0 0 var(--line))}
+.photoWipe input[type=range]{display:block;position:absolute;inset:0;height:100%;width:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y;direction:ltr}
+.photoWipe:focus-within{outline:3px solid #89704d;outline-offset:4px}
+.wipeHandle{pointer-events:none;position:absolute;left:var(--line);width:2px;top:0;bottom:0;background:#fffefa;box-shadow:0 0 4px #17140866}
+.wipeHandle i{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);width:39px;height:39px;border-radius:50%;background:#fffdf7;box-shadow:0 0 10px #37241945}
+.wipeHandle i:before{content:"";position:absolute;inset:13px 16px;border-inline:2px solid #5f533d}
+.wipeOriginal,.wipeColor,#viewer .photoMat small{background:#171912bc;color:white;position:absolute;bottom:13px;font:500 .875rem/1.3 DM,Naskh,sans-serif;padding:5px 9px;border-radius:2px;pointer-events:none}
+.wipeOriginal{left:13px}.wipeColor{right:13px}
+.scenePrint figcaption{display:flex;justify-content:space-between;gap:18px;margin-top:16px;align-items:flex-start;color:var(--subtle);font-size:.9rem}
+.scenePrint figcaption strong{font:500 1.45rem/1.1 var(--serif);display:block;color:var(--ink);margin-bottom:6px}
+.scenePrint figcaption .link{font-size:.9rem;gap:4px;padding-block:0}
+.scenePrint figcaption .soft{flex:none;font-size:.9rem;padding:0 15px;border-radius:23px}
+.printBar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:46px 0 28px;padding-top:27px;border-top:1px solid var(--stone)}
+.printBar h2{margin:0;font:400 clamp(2rem,3vw,2.75rem)/1.05 var(--serif)}
+.printBar h2 bdi{display:inline-block;vertical-align:middle;color:var(--bronze);font:500 1rem DM;margin-inline-start:6px}
+.printBar p{margin:6px 0 0}
+.printGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(187px * var(--sc))),1fr));gap:32px clamp(17px,2.6vw,36px);padding-bottom:22px}
+.printItem{display:flex;padding:0;flex-flow:column;gap:13px;white-space:normal;min-width:0;justify-content:start}
+.printMount{position:relative;display:block;width:100%;aspect-ratio:4/5;background:#f3eee5;overflow:hidden;box-shadow:0 3px 8px #45331814}
+.printMount>img{width:100%;height:100%;object-fit:contain}
+.colorTile{overflow:hidden;position:absolute;display:block;inset:0;direction:ltr;pointer-events:none}
+.colorTile img{position:absolute;max-width:none;max-height:none;display:block;object-fit:fill}
+.printMount .colorTile{transition:opacity .5s ease}
+.printMount .colorTile img,#sheet .photoMat .colorTile img{transform:scale(1.012);transform-origin:var(--origin,center)}
+.printGrid[data-print=scan] .colorTile{opacity:0}
+.printItem span{font:500 1.375rem/1.07 var(--serif)}
+.printItem small{display:block;color:var(--muted);font:400 .875rem/1.4 DM,Naskh,sans-serif;margin-top:5px}
+.printItem:hover span{color:#7a5f2b;text-decoration:underline;text-underline-offset:4px}
+.printIndex{grid-template-columns:1fr;gap:0;max-width:770px;margin:0 auto}
+.printIndex .printItem{align-items:center;text-align:start;flex-flow:row;gap:26px;border-bottom:1px solid var(--stone);padding:14px 4px}
+.printIndex .printMount{width:70px;flex:none}
+#viewer .restoreBanner{display:flex;justify-content:center;margin-inline:10px}
+#viewer .printOptions{background:#ffffff12;color:white}
+#viewer .printOptions button{color:#faf6f0}
+#viewer .printOptions button[aria-pressed=true]{background:#f2ebdc;color:#262318}
+#viewer .printOptions button:focus-visible{outline-color:white}
+#viewer .printCaution{color:#e4d6bd;font-size:.95rem;line-height:1.6;border-block:1px solid #ffffff26;padding:14px 0}
+#sheet .photoMat{position:absolute;left:50%;top:50%;display:flex;gap:8px;pointer-events:none;user-select:none}
+#sheet .photoMat>div{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
+#sheet .photoMat .matOriginal>img{inset:0;width:100%;height:100%;object-fit:contain}
+#sheet .photoMat.stacked{flex-direction:column}
+#viewer .photoMat small{inset:auto auto 6px 50%;transform:translateX(-50%);white-space:nowrap}
+.album[dir=rtl] .albumKicker{font:500 1.22rem Naskh;letter-spacing:0}
+.album[dir=rtl] h1{font:500 clamp(2.4rem,4.5vw,4rem)/1.4 Naskh;letter-spacing:0}
+.album[dir=rtl] :is(.albumLead p,.printBar p,.scenePrint figcaption,.printItem small),[lang=ar] :is(.printOptions button,.wipeOriginal,.wipeColor),[lang=ar] #viewer .photoMat small{font:400 1.12rem/1.5 Naskh}
+.album[dir=rtl] .scenePrint strong,.album[dir=rtl] .printItem span{font:500 1.5rem/1.33 Naskh}
+@media(max-width:980px){
+ .albumOpening{grid-template-columns:1fr 1.35fr;gap:4%}
+ .album .printOptions button{padding-inline:12px}
+}
+@media(max-width:759px){
+ .album.collection{margin-top:130px;margin-bottom:180px}
+ .album .category{margin-bottom:16px}
+ .albumOpening{grid-template-columns:1fr;gap:0;padding-top:18px}
+ .albumLead{display:contents}
+ .albumLead h1{margin:8px 0 0;font-size:2.6rem}
+ .albumLead p{margin:7px 0 14px}
+ .albumLead .albumNote{grid-row:6;margin:15px 0 0}
+ .albumLead .printOptions{justify-self:start;margin:0 0 14px}
+ .scenePrint figcaption{gap:9px}
+ .scenePrint figcaption .soft{padding-inline:10px}
+ .scenePrint figcaption strong{font-size:1.24rem}
+ .printBar{margin-top:26px;padding-top:21px}
+ .printGrid:not(.printIndex){grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(137px * var(--sc))),1fr));gap:23px 14px}
+ .printItem span{font-size:1.2rem}
+ .vbar:has(.restoreBanner){flex-wrap:wrap;row-gap:7px;justify-content:space-between;padding-bottom:8px}
+ #viewer .restoreBanner{order:3;flex:1 0 100%;margin-inline:0}
+ #viewer .printOptions button{font-size:.875rem;padding:6px 10px;min-height:34px}
+ #viewer .photoMat small{font-size:.8rem;padding:4px 7px}
+ #viewer:has(.restoreBanner) .details{top:101px;z-index:2}
+ #viewer:has(.restoreBanner) .vcaption small{font-size:.85rem}
+}
+@media(max-width:395px){
+ #viewer .printOptions button{padding-inline:6px;font-size:.81rem}
+ .printGrid:not(.printIndex){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .printBar{margin-bottom:17px}
+ .wipeColor,.wipeOriginal{font-size:.81rem;bottom:8px}
+ .wipeOriginal{left:8px}.wipeColor{right:8px}
+}
+@media(max-height:490px) and (max-width:920px){
+ #viewer:has(.restoreBanner) .vcaption{height:44px;gap:0;padding:0 88px 0 0;display:flex;flex-direction:column;justify-content:center}
+ #viewer:has(.restoreBanner) .vcaption h3{font-size:1.05rem}
+ #viewer:has(.restoreBanner) .vcaption .zoom{position:absolute;right:0;bottom:0}
+ #viewer:has(.restoreBanner) #sheet{bottom:53px}
+}
+@media(prefers-reduced-motion:reduce){.printMount .colorTile{transition:none}}

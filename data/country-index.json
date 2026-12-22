@@ -1,0 +1,515 @@
+{
+  "sources": {
+    "main": "https://mondonomo.ai/surname/maalej",
+    "variant": "https://mondonomo.ai/surname/ma%C3%A2lej",
+    "forebears": "https://web.archive.org/web/20160531002910/http://forebears.io:80/surnames/maalej",
+    "method": "https://mondonomo.ai/methodology"
+  },
+  "countries": [
+    {
+      "code": "TN",
+      "en": "Tunisia",
+      "ar": "تونس",
+      "xy": [
+        524.6,
+        121.3
+      ],
+      "members": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11
+      ],
+      "estimate": 3400,
+      "oneIn": 3600,
+      "historic": 7166,
+      "historicOneIn": 1519,
+      "rank": 249,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": true
+    },
+    {
+      "code": "FR",
+      "en": "France",
+      "ar": "فرنسا",
+      "xy": [
+        504.6,
+        83.9
+      ],
+      "members": [
+        8,
+        10,
+        21,
+        25
+      ],
+      "sites": [
+        8
+      ],
+      "estimate": 130,
+      "oneIn": 543000,
+      "historic": 612,
+      "historicOneIn": 107776,
+      "rank": 15535,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": false
+    },
+    {
+      "code": "DE",
+      "en": "Germany",
+      "ar": "ألمانيا",
+      "xy": [
+        523.0,
+        69.6
+      ],
+      "members": [
+        29
+      ],
+      "sites": [
+        9
+      ],
+      "estimate": 25,
+      "oneIn": 3400000,
+      "historic": 2,
+      "historicOneIn": 40358000,
+      "rank": 118441,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": false
+    },
+    {
+      "code": "US",
+      "en": "United States",
+      "ar": "الولايات المتحدة",
+      "xy": [
+        266.1,
+        105.2
+      ],
+      "members": [
+        1,
+        2,
+        31
+      ],
+      "sites": [
+        14,
+        15
+      ],
+      "estimate": 11,
+      "oneIn": 30000000,
+      "historic": 11,
+      "historicOneIn": 29115470,
+      "rank": 776270,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": false
+    },
+    {
+      "code": "CA",
+      "en": "Canada",
+      "ar": "كندا",
+      "xy": [
+        277.9,
+        56.2
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": 7,
+      "oneIn": 5900000,
+      "historic": 7,
+      "historicOneIn": 5061075,
+      "rank": 240218,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": false
+    },
+    {
+      "code": "BE",
+      "en": "Belgium",
+      "ar": "بلجيكا",
+      "xy": [
+        510.1,
+        70.7
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": 5,
+      "oneIn": 2300000,
+      "historic": 2,
+      "historicOneIn": 5601033,
+      "rank": 65594,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": true
+    },
+    {
+      "code": "EE",
+      "en": "Estonia",
+      "ar": "إستونيا",
+      "xy": [
+        552.3,
+        49.7
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": 2,
+      "oneIn": 616000,
+      "historic": null,
+      "historicOneIn": null,
+      "rank": null,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": true
+    },
+    {
+      "code": "GB",
+      "en": "United Kingdom",
+      "ar": "المملكة المتحدة",
+      "xy": [
+        493.6,
+        61.5
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": 1,
+      "oneIn": 48000000,
+      "historic": 1,
+      "historicOneIn": 54000000,
+      "rank": 289511,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": false
+    },
+    {
+      "code": "AU",
+      "en": "Australia",
+      "ar": "أستراليا",
+      "xy": [
+        842.5,
+        328.6
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": null,
+      "historicOneIn": null,
+      "rank": null,
+      "inSurvey": true,
+      "recorded": true,
+      "accented": false
+    },
+    {
+      "code": "SA",
+      "en": "Saudi Arabia",
+      "ar": "السعودية",
+      "xy": [
+        615.4,
+        154.8
+      ],
+      "members": [
+        1,
+        2,
+        7,
+        15
+      ],
+      "sites": [
+        10,
+        13
+      ],
+      "estimate": null,
+      "oneIn": null,
+      "historic": 231,
+      "historicOneIn": 129845,
+      "rank": 13453,
+      "inSurvey": true,
+      "recorded": false,
+      "accented": true
+    },
+    {
+      "code": "QA",
+      "en": "Qatar",
+      "ar": "قطر",
+      "xy": [
+        630.7,
+        150.3
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": 2,
+      "historicOneIn": 1087018,
+      "rank": 13552,
+      "inSurvey": true,
+      "recorded": false,
+      "accented": true
+    },
+    {
+      "code": "AE",
+      "en": "United Arab Emirates",
+      "ar": "الإمارات العربية المتحدة",
+      "xy": [
+        639.8,
+        154.8
+      ],
+      "members": [
+        1,
+        13,
+        31
+      ],
+      "sites": [
+        16
+      ],
+      "estimate": null,
+      "oneIn": null,
+      "historic": 2,
+      "historicOneIn": 4723000,
+      "rank": 52939,
+      "inSurvey": true,
+      "recorded": false,
+      "accented": true
+    },
+    {
+      "code": "RU",
+      "en": "Russia",
+      "ar": "روسيا",
+      "xy": [
+        677.7,
+        43.9
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": 1,
+      "historicOneIn": 146068400,
+      "rank": 897276,
+      "inSurvey": true,
+      "recorded": false,
+      "accented": false
+    },
+    {
+      "code": "DZ",
+      "en": "Algeria",
+      "ar": "الجزائر",
+      "xy": [
+        507.3,
+        141.2
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": 1,
+      "historicOneIn": 38700000,
+      "rank": 28746,
+      "inSurvey": true,
+      "recorded": false,
+      "accented": false
+    },
+    {
+      "code": "EG",
+      "en": "Egypt",
+      "ar": "مصر",
+      "xy": [
+        577.4,
+        144.6
+      ],
+      "members": [
+        3
+      ],
+      "sites": [
+        17
+      ],
+      "estimate": null,
+      "oneIn": null,
+      "historic": null,
+      "historicOneIn": null,
+      "rank": null,
+      "inSurvey": false,
+      "recorded": false,
+      "accented": false
+    },
+    {
+      "code": "JO",
+      "en": "Jordan",
+      "ar": "الأردن",
+      "xy": [
+        590.2,
+        131.1
+      ],
+      "members": [
+        13
+      ],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": null,
+      "historicOneIn": null,
+      "rank": null,
+      "inSurvey": false,
+      "recorded": false,
+      "accented": false
+    },
+    {
+      "code": "IT",
+      "en": "Italy",
+      "ar": "إيطاليا",
+      "xy": [
+        529.5,
+        95.9
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": null,
+      "historicOneIn": null,
+      "rank": null,
+      "inSurvey": false,
+      "recorded": false,
+      "accented": false
+    },
+    {
+      "code": "CH",
+      "en": "Switzerland",
+      "ar": "سويسرا",
+      "xy": [
+        518.6,
+        81.6
+      ],
+      "members": [],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": null,
+      "historicOneIn": null,
+      "rank": null,
+      "inSurvey": false,
+      "recorded": false,
+      "accented": false
+    },
+    {
+      "code": "SG",
+      "en": "Singapore",
+      "ar": "سنغافورة",
+      "xy": [
+        777.8,
+        235.3
+      ],
+      "members": [
+        31
+      ],
+      "sites": [],
+      "estimate": null,
+      "oneIn": null,
+      "historic": null,
+      "historicOneIn": null,
+      "rank": null,
+      "inSurvey": false,
+      "recorded": false,
+      "accented": false
+    }
+  ],
+  "peopleKeys": [
+    "Abdelkader Maalej|Writer, journalist and historian of the press",
+    "Nabil Maalej|Medical physicist and educator",
+    "Mohammed Maalej|Product manager at Microsoft",
+    "Mohamed Salah Maalej|Publisher and association president",
+    "Ali ben Haj Ali Maalej|Sheikh of Sakiet Ezzit",
+    "Salah ben Ali Maalej|Sheikh of Sakiet Ezzit",
+    "Sheikh Ahmed Maalej|Local government in Sfax",
+    "Haj Mohamed Maalej|Local government in Sakiet Ezzit",
+    "Abdellatif Maalej|Economist and bank director",
+    "Ali Maalej|Arab music in Sfax",
+    "Karim-Pierre Maalej|European affairs writer in Paris",
+    "Haj Mohamed Maalej|Farmer and founding member of the Sfax Destour branch",
+    "Saoussen Maalej|Film, television and theatre actor",
+    "Fatma Maalej|International Qur’an memorization competitor",
+    "Mohamed Maâlej|Literary critic and lecturer",
+    "Zouheir Maalej|Linguist and professor of English",
+    "Abderrazek Maalej|Cultural essayist and independent accountant",
+    "Amin Moualaj|Television director",
+    "Mohamed Ali Maalej|Football coach",
+    "Fethi Maalej|Judo coach in Sfax",
+    "Mohamed Maalej|Governor of Siliana and mayor of Sakiet Ezzit",
+    "Khaled Maalej|Chief executive of VSORA",
+    "Sonia Maalej|Pulmonologist",
+    "Rached Maalej|Entrepreneur and political commentator",
+    "Ahmed Maalej|Chief executive of EdTrust",
+    "Olfa Mnif Maalej|Bank executive and responsible finance specialist",
+    "Mohamed Makki Maalej|Chief executive of Zatex",
+    "Halima Maalej|Tunisian political activist",
+    "Ramzi Maalej|Optical physics",
+    "Walid Maalej|Software engineering and AI",
+    "Rania Maalej|Arabic handwriting recognition",
+    "Mohamed Maalej|Structural engineering",
+    "Mongi Maalej|Radiation oncology",
+    "Sami Maalej|Microbial ecology",
+    "Hana Maalej|Marine biomaterials",
+    "Mohamed Maalej|Olive tree propagation",
+    "Aref Maalej|Electromechanical engineering",
+    "Ines Maalej|Industrial enzymes"
+  ],
+  "siteKeys": [
+    "Sfax",
+    "Sakiet Ezzit",
+    "Sakiet Eddaïer",
+    "Kairouan",
+    "Manouba",
+    "Siliana",
+    "Sousse",
+    "M’saken",
+    "Amiens",
+    "Germany",
+    "Medina",
+    "El Hamma",
+    "Al Mualla",
+    "Dhahran",
+    "Rochester",
+    "Madison",
+    "Abu Dhabi",
+    "Cairo"
+  ]
+}

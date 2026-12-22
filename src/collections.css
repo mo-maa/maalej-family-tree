@@ -1,0 +1,75 @@
+/* Library landing page. The illustrated index and the search share one heading. */
+.recordLibrary.recordHome .shelves{display:none}
+.recordHome .queryRow{max-width:700px;gap:16px;margin:23px auto 28px}
+.recordHome .queryRow .finder{min-height:49px;background:#fcfaf6;padding-inline:18px}
+.recordHome .queryRow .finder:focus-within{border-color:var(--bronze);box-shadow:0 0 0 3px #8e795725}
+.recordHome .queryRow :is(.link,input){font-size:16px}
+.collectionGuide{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;
+ position:relative;padding-top:8px;
+}
+.collectionGuide::before{
+ content:"";position:absolute;inset:0 0 auto;
+ height:7px;background:var(--tile) center/28px 7px;opacity:.7
+}
+.collectionGuide .collectionChoice{
+ display:flex;align-items:center;justify-content:start;
+ text-align:start;gap:16px;padding:14px 6px;
+ border-bottom:1px solid var(--stone);white-space:normal;
+ min-height:105px;min-width:0;
+}
+.collectionGuide .collectionChoice:hover,.collectionGuide .collectionChoice:focus-visible{background:#f8f6f0}
+.collectionGuide .collectionChoice:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.collectionChoice img{
+ width:83px;height:68px;object-fit:cover;object-position:50% 37%;background:white;
+ padding:3px;box-shadow:0 1px 5px #49331435;border:1px solid #d9d4ca;
+ transform:rotate(-2deg);flex:none
+}
+.collectionChoice:nth-child(2n) img{transform:rotate(2deg)}
+.collectionChoice:nth-child(6) img{object-position:50% 15%}
+.collectionChoice>span{flex:1;min-width:0}
+.collectionChoice strong{display:block;font:400 clamp(24px,2.1vw,30px)/1.13 var(--serif);letter-spacing:-.025em}
+.collectionChoice>span>span{display:block;margin-top:5px;font-size:14px;line-height:1.43;color:var(--muted)}
+.collectionChoice bdi{font:400 22px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:var(--bronze)}
+.recordHome .collectionHint{font-size:14px;line-height:1.5;color:var(--muted);margin:17px 0 26px}
+.recordHome #recordFacets{margin-bottom:9px}
+.recordHome .indexNote{margin-top:15px}
+.recordHome[dir=rtl] .collectionChoice strong{letter-spacing:0}
+.recordHome[dir=rtl] :is(.collectionChoice>span>span,.collectionHint){font-size:16px}
+@media(max-width:860px){
+ .collectionGuide{gap:0 16px}
+ .collectionGuide .collectionChoice{gap:12px}
+ .collectionChoice img{width:65px;height:62px}
+}
+@media(max-width:720px){
+ .collectionGuide{grid-template-columns:minmax(0,1fr)}
+ .collectionGuide .collectionChoice{min-height:90px;padding:12px 3px;gap:12px}
+ .collectionChoice strong{font-size:24px}
+ .collectionChoice>span>span{margin-top:3px}
+ .recordHome .queryRow{margin:18px auto;gap:7px}
+ .recordHome .queryRow .finder{min-height:44px;padding-inline:10px}
+ .recordHome .queryRow .link{font-size:14px;gap:5px}
+}
+@media(max-width:365px){
+ .collectionChoice img{width:50px;height:56px}
+ .collectionGuide .collectionChoice{gap:9px}
+}
+@media print{.collectionGuide,.recordHome .collectionHint,.recordLibrary #recordFacets{display:none}}
+
+.discoveryLinks{display:flex;align-items:center;justify-content:center;gap:4px 24px;flex-wrap:wrap;margin:-12px auto 18px}
+.journey .historySource .recordSource,.timelineList .citedStory .recordSource,.discoveryLinks .link,.recordLibrary .docActions a{font-size:.94rem;white-space:normal;overflow-wrap:anywhere;text-align:start;line-height:1.5}
+.discoveryLinks .link{font-size:.96rem;color:#72532d}
+[dir=rtl] .discoveryLinks .link{font:1.18rem/1.5 Naskh,DM}
+@media(max-width:500px){.discoveryLinks{gap:0 12px;margin:0 0 13px}.discoveryLinks .link{font-size:.875rem;padding:5px 0}}
+.recordsFinding{text-align:center;margin:-5px auto 23px;max-width:790px}
+.recordLibrary .recordsFinding p{font:400 clamp(1.19rem,1.75vw,1.52rem)/1.35 var(--serif);text-wrap:balance;margin:0 auto 7px;color:#325654}
+.recordLibrary[dir=rtl] .recordsFinding p{font:400 1.48rem/1.56 Naskh,serif}
+.recordsFinding .discoveryLinks{margin:0}
+.recordLibrary .sfaxPanel{padding:clamp(18px,3vw,32px)}
+.recordLibrary .sfaxPanel .docActions{column-gap:22px;row-gap:12px;margin:18px 0 2px}
+.recordLibrary .sfaxPanel p,.recordLibrary[dir=ltr] .fileBody p,.recordLibrary[dir=ltr] .highDoc p{font-size:1rem}
+.recordLibrary[dir=rtl] .sfaxPanel p{font-size:1.17rem}
+.recordLibrary :is(.sourceIntro,.highDoc) strong{font-weight:600;color:#325654}
+.recordLibrary .docActions button{white-space:normal;text-align:start;max-width:100%}
+.recordLibrary .fileBody{overflow-wrap:anywhere}
+@media(max-width:500px){.recordsFinding .discoveryLinks{gap:2px 16px}.recordsFinding{margin-bottom:14px}}

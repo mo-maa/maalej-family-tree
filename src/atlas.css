@@ -1,0 +1,158 @@
+.library.genetics{width:min(1150px,91%);margin-top:105px}
+.dnaHead{text-align:center;margin:auto auto 20px}
+.atlasKicker{display:flex;gap:15px;align-items:center;font-size:11px;letter-spacing:.16em;font-weight:600;text-transform:uppercase;color:var(--bronze)}
+.dnaHead .atlasKicker{justify-content:center}
+.dnaHead .olives{width:44px;height:24px}
+.dnaHead h1{font-size:clamp(42px,4.5vw,65px);font-weight:500;margin:3px auto 10px}
+.dnaHead h1 i{color:var(--champagne);font-style:normal}
+.genetics .dnaHead p{max-width:800px;margin:0 auto;color:var(--subtle);text-wrap:balance}
+.atlasMenu{display:flex;gap:36px;justify-content:center;border-bottom:1px solid var(--champagne)}
+.atlasMenu button,.dnaJumps button{padding:13px 0;gap:9px;color:var(--muted);font-size:14px;white-space:normal}
+.atlasMenu button{border-bottom:2px solid transparent;margin-bottom:-1px}
+.atlasMenu small{font:italic 18px/1 Gara;color:var(--bronze)}
+.atlasMenu [aria-pressed=true]{color:var(--ink);border-color:var(--bronze);font-weight:600}
+.atlasMenu button:hover,.dnaJumps button:hover{color:var(--bronze);background:none}
+.atlasPanels{display:grid;grid-template-columns:minmax(0,2.03fr) minmax(310px,1fr);border-bottom:1px solid var(--stone);background:#f7f5ef}
+.atlasPanels figure,.familyFolio figure{margin:0;min-width:0}
+.atlasPanels figure{display:flex;flex-direction:column}
+.mapScene{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:350px;background:#deded2}
+.mapScene canvas,.placeKeys{position:absolute;inset:0;cursor:auto}
+.mapScene:before{content:"";position:absolute;inset:7px;border:1px solid #6d604346;outline:1px solid #fff5;outline-offset:2px;pointer-events:none;z-index:1}
+.paternalAtlas figcaption{font-size:12px;line-height:1.5;color:#555045;padding:10px 13px;background:#eee9dd}
+.windRose{position:absolute;top:19px;right:18px;width:40px;text-align:center;pointer-events:none;opacity:.78}
+.windRose span{display:block;font:600 13px/1 Gara}
+.windRose svg{width:36px;height:36px}
+.geoName{display:flex;position:absolute;align-items:center;justify-content:center;min-width:26px;height:26px;transform:translate(-50%,-50%);white-space:nowrap;color:#31291e}
+.geoName i{width:10px;height:10px;border-radius:50%;border:1.6px solid #fffcf2;box-shadow:0 0 0 1px #735C38;background:#503a21}
+.geoName>span{position:absolute;background:#fffdf3eb;font-size:13px;font-weight:500;border:1px solid #8b745432;border-radius:4px;line-height:1.2;padding:4px 7px;box-shadow:0 2px 5px #5d482317}
+.geoName.top>span{bottom:calc(50% + 11px)}
+.geoName.bottom>span{top:calc(50% + 11px)}
+.geoName[aria-pressed=true],button.geoName:hover{z-index:2;background:none}
+.geoName[aria-pressed=true] i,button.geoName:hover i{box-shadow:0 0 0 2px #a47536,0 0 0 10px #af824041;width:13px;height:13px;background:#1e3c37}
+.geoName[aria-pressed=true] span,button.geoName:hover span{color:white;background:var(--charcoal)}
+.geoName.legend{pointer-events:none}
+.legend i{display:none}
+.geoName.legend>span{background:none;box-shadow:none;border:none;font:italic 20px/1 Gara;letter-spacing:.04em;color:#735632}
+.geoName.water>span{color:#315457;font-size:18px}
+.mapKey{display:flex;position:absolute;bottom:17px;left:16px;gap:16px;font-size:12px;color:#332d21;background:#fffdf4e8;padding:6px 11px;border-radius:4px}
+.mapKey span{display:flex;align-items:center;gap:6px}
+.mapKey span:before{content:'';display:block;width:22px;border-top:2px dashed #155652}
+.mapKey span+span:before{border-top:2px dotted #904725}
+.atlasWords{padding:clamp(22px,2vw,34px);min-width:0;align-self:center}
+.atlasWords h2{font-size:clamp(29px,2.55vw,38px);margin:8px 0 16px}
+.atlasWords p{color:#494539}.atlasWords .atlasKicker{gap:5px}
+.studyStat{display:flex;gap:15px;align-items:center}
+.studyStat>bdi{font:400 43px/1.1 Gara;letter-spacing:-.04em;color:#6a5030}
+.studyStat strong{font-weight:600}
+.studyStat p{margin:0;font-size:13px;color:var(--muted)}
+.studyMeter{height:3px;background:var(--stone);margin:10px 0 16px}
+.studyMeter i{height:100%;display:block;background:#9e8050}
+.dnaJumps{display:flex;justify-content:center;gap:clamp(14px,3.7vw,52px);padding:4px 0}
+.dnaJumps button{font-size:13px}
+.genetics .dnaChapter,.mapCredits{width:min(100%,984px);margin:45px auto 0;border-top:1px solid var(--stone);padding-top:42px}
+.genetics .dnaChapter h2{font-size:clamp(34px,3.2vw,48px);margin:10px 0 16px}
+.genetics .dnaChapter h3{font-size:30px;color:#40392b}
+.dnaChapter>p,.primer p,.originText p{font-size:16px;color:#49463f;max-width:84ch;line-height:1.68}
+.genetics .dnaChapter.primer{max-width:76ch}
+.originText,.familyFolio{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:start}
+.eraPicker{display:grid;grid-template-columns:repeat(7,1fr);margin:32px 0 22px}
+.eraPicker button{position:relative;flex-direction:column;gap:11px;font-size:13px;font-weight:600;color:var(--muted);border-radius:4px;padding:4px 0}
+.eraPicker button:before{content:'';position:absolute;display:block;inset-inline:0;top:50%;height:1px;background:var(--champagne)}
+.eraPicker button:first-child:before{inset-inline-start:50%}
+.eraPicker button:last-child:before{inset-inline-end:50%}
+.eraPicker button i{width:11px;height:11px;background:#b1a07e;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #ad9b78;z-index:1}
+.eraPicker button[aria-pressed=true] i{background:#2f2820;box-shadow:0 0 0 1px #765f3d,0 0 0 6px #e3ddd1}
+.eraPicker button[aria-pressed=true]{color:var(--ink)}
+.eraPicker button bdi:last-child{font-weight:400}
+#eraCopy{display:grid;grid-template-columns:23% 1fr auto;gap:28px;padding:30px;background:var(--linen);align-items:start}
+.eraAge{display:grid;gap:2px;color:var(--bronze);text-align:center}
+.eraAge span{font:400 clamp(33px,3.5vw,45px)/1 Gara;letter-spacing:-.04em}
+.eraAge small{font-size:15px}
+.eraControls{display:flex;gap:6px}
+.eraControls button{background:white;border:1px solid var(--stone)}
+.eraControls button:disabled{opacity:.4;cursor:default}
+.genetics .tally{border-bottom:1px solid var(--stone);padding:15px 0}
+.genetics summary{cursor:pointer;font-weight:500}
+.genetics summary::marker{color:var(--bronze)}
+.genetics table{width:100%;border-collapse:collapse;margin:20px 0}
+.genetics :is(td,th){text-align:start;font-weight:400;padding:8px 2px;border-bottom:1px solid var(--stone)}
+.genetics th{color:var(--bronze)}
+.yemen>h2,.yemen>.atlasKicker,.yemen>.docActions,.yemen>.translated{justify-content:center;text-align:center;max-width:none}
+.yemen blockquote{font:400 clamp(27px,2.9vw,37px)/1.4 Naskh;color:var(--bronze);text-align:center;margin:30px 0 5px}
+.yemen .translated{font:italic 22px/1.4 Gara;margin:5px 0;color:var(--muted)}
+.originText{margin:28px auto 12px;grid-template-columns:1fr 1fr}
+.familyFolio{margin-top:32px;grid-template-columns:1.35fr 1fr}
+.familyFolio figure{background:var(--linen);padding:24px;text-align:center}
+.folioPage img{max-height:340px;object-fit:contain;box-shadow:0 6px 16px #2a281c21}
+.familyFolio figcaption p{font-size:14px;color:var(--muted);margin:0}
+.lineNames label{font-size:17px;margin-top:0}
+.findLine{display:flex;margin-top:10px;gap:10px;align-items:center;padding:0 15px;border:1px solid var(--stone);border-radius:22px}
+.findLine input{margin:0;padding:11px 0;background:none;border:0;min-width:0}
+#pathOptions{max-height:268px;overflow:auto}
+#lineNames{margin:14px 0}
+.lineRecord{display:flex;gap:14px;position:relative;align-items:center;min-height:54px}
+.lineRecord:not(:last-child):before{content:'';position:absolute;inset-inline-start:14px;top:50%;height:100%;border-inline-start:1px solid var(--champagne)}
+.lineRecord i{background:#fff;position:relative;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:1px solid var(--champagne);font:500 13px DM;flex:none}
+.personAt{font:400 23px/1.1 var(--serif);flex-wrap:wrap;justify-content:start;white-space:normal;text-align:start;gap:3px 9px}
+.personAt small{font:400 12px DM,Naskh}
+.lineRecord .link{margin-inline-start:auto}
+.genetics .mapCredits{padding-top:15px;display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.genetics[dir=rtl] :is(.atlasKicker,.atlasMenu button,.dnaJumps button,.geoName span,.studyStat p,.paternalAtlas figcaption,.tally summary,.lineNames small){letter-spacing:0;font-size:16px}
+.genetics[dir=rtl] :is(.geoName.legend>span,.mapKey span){font:400 18px Naskh}
+.genetics[dir=rtl] .geoName:not(.legend)>span{line-height:1.32}
+.genetics[dir=rtl] :is(.dnaChapter p,.atlasWords>p,.dnaHead p){font:400 19px/1.72 Naskh,DM}
+.genetics[dir=rtl] .atlasKicker{line-height:1.35}
+.genetics[dir=rtl] .studyStat strong{font-size:18px}
+@media(max-width:940px){
+ .atlasPanels{grid-template-columns:1fr}
+ .atlasPanels figure{display:block}
+ .mapScene{height:clamp(262px,56vw,483px);min-height:0}
+ .atlasWords{padding:20px 24px}
+ .atlasMenu{gap:20px}
+ #eraCopy{grid-template-columns:1fr auto}
+ #eraCopy>div:nth-child(2){grid-column:1/-1;grid-row:2}
+ .eraAge{text-align:start}
+}
+@media(max-width:760px){
+ .library.genetics{margin-top:135px;width:92%}
+ .dnaHead h1{font-size:clamp(31px,7.3vw,46px)}
+ .dnaHead p{font-size:14px}
+ .atlasMenu,.dnaJumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+ .atlasMenu button,.dnaJumps button{font-size:13px;padding:10px 0;gap:6px}
+ .atlasMenu button{justify-content:start;padding-inline-start:7px}
+ .atlasMenu small{font-size:15px}
+ .genetics .dnaChapter{margin-top:32px;padding-top:28px}
+ .genetics .dnaChapter h2{font-size:32px}
+ .genetics .dnaChapter h3{font-size:26px}
+ .originText,.familyFolio{grid-template-columns:1fr;gap:21px}
+ .eraPicker{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 0}
+ .eraPicker button{width:25%;font-size:12px}
+ #eraCopy{padding:20px;gap:15px}
+ .personAt{font-size:20px}
+ .lineRecord{gap:7px}
+ .lineRecord .link{font-size:12px;padding-inline:0}
+ .mapKey{gap:10px;font-size:11px}
+ .genetics[dir=rtl] .mapKey span{font-size:14px}
+}
+@media(max-width:540px){
+ .windRose{top:10px;right:8px;width:23px}
+ .windRose svg{width:21px;height:21px}
+ .windRose span{font-size:9px}
+ .geoName:not(.legend)>span{font-size:11px;padding:3px 5px}
+ .genetics[dir=rtl] .geoName:not(.legend)>span{font-size:13px}
+ .geoName.legend>span,.genetics[dir=rtl] .geoName.legend>span{font-size:15px}
+ .atlasWords{padding:19px 16px}
+ .tally table{font-size:12px}
+ .genetics[dir=rtl] .tally a{font-size:13px}
+ .genetics[dir=rtl] .tally th{font-size:16px}
+}
+@media(max-width:480px){
+ .geoName.legend>span{font-size:14px}
+ .mapKey{bottom:13px}
+ .mapScene{min-height:235px;height:66vw}
+ .mapScene .geoName:not(button) i{width:7px;height:7px}
+ .genetics[dir=rtl] .atlasWords .atlasKicker{font-size:14px}
+ .genetics[dir=rtl] .atlasWords>p{font-size:18px}
+ .genetics .paternalAtlas figcaption{font-size:12px}
+ .genetics[dir=rtl] .paternalAtlas figcaption{font-size:14px}
+}

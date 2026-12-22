@@ -1,0 +1,116 @@
+main.people{mask-image:linear-gradient(transparent 80px,#000 100px,#000 calc(100% - 90px),transparent calc(100% - 12px))}
+.publicLibrary{width:min(1080px,91%);margin-top:109px}
+.publicLibrary .publicIntro{margin:12px auto 24px;max-width:710px;text-align:center;color:var(--subtle);text-wrap:balance}
+.memorial{background:var(--charcoal);color:var(--linen);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:36% 1fr;box-shadow:0 6px 18px #19345611;position:relative}
+.memorial figure{position:relative;margin:0;min-height:270px}
+.memorial figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:45% 22%}
+.memorial figcaption{position:absolute;inset-inline-start:11px;bottom:11px}
+.memorial figcaption a.recordSource{color:#fff;background:#222121db;padding:6px 10px;font-size:11px;border:1px solid #ffffff40;border-radius:20px;margin:0}
+.memorial>div{padding:28px 37px 29px;position:relative}
+.memorial>div:before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:-5px;width:10px;background:var(--tile) 0 0 /40px 10px}
+.memorial small,.memDates{color:var(--linen)}
+.memorial small{letter-spacing:.16em;font-size:11px;text-transform:uppercase;font-weight:600}
+.memorial h2{color:var(--paper);font:500 clamp(33px,3.2vw,43px)/1.1 var(--serif);letter-spacing:-.02em;margin:7px 0 4px}
+.memDates{font-size:14px}
+.memorial .link{color:#fff}
+.memorial .solid{background:var(--linen);color:var(--charcoal)}
+.memorial .solid:hover{background:#fff}
+.memorial p{color:var(--linen);margin-bottom:17px}
+.publicLibrary .shelves{margin:16px 0;gap:3px;justify-content:space-between;flex-wrap:wrap}
+.publicLibrary .shelves button{font-size:13px;padding:11px 6px}
+.publicLibrary .shelves button span{color:var(--bronze);font-size:11px;margin-inline-start:2px}
+.publicLibrary .shelves button:hover{color:var(--bronze);background:var(--linen)}
+.figureGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:14px}
+.figureCard{background:var(--paper);border-radius:12px;border:1px solid #cfbc98a8;box-shadow:0 4px 8px #3a341505;padding:21px 24px 16px;min-width:0;overflow-wrap:anywhere;position:relative}
+.figureCard.matched{box-shadow:0 0 0 2px var(--bronze)}
+.figMeta,.figTitle{display:flex;gap:12px;align-items:center}
+.figMeta{justify-content:space-between;border-bottom:1px solid #dac59366;padding-bottom:10px;font-size:12px;margin-bottom:18px;min-height:32px}
+.figMeta>span:first-child{color:var(--bronze);font-weight:600}
+[data-kind=culture] .figMeta>span:first-child{color:#984325}
+[data-kind=sport] .figMeta>span:first-child{color:var(--bronze)}
+[data-kind=public] .figMeta>span:first-child{color:var(--subtle)}
+.openKin{color:var(--muted);text-align:end}
+.inBook{display:inline-flex;align-items:center;gap:5px;color:var(--bronze);font-size:12px;font-weight:600}
+.inBook:hover{text-decoration:underline}
+.figTitle h2{font:500 32px/1 var(--serif);letter-spacing:-.03em;color:var(--charcoal)}
+.figTitle .alternate{font:18px/1.5 Naskh;color:var(--bronze);display:inline-block;margin-top:3px}
+.figTitle .pubPhoto{width:65px;height:65px;flex-shrink:0;border:2px solid var(--paper);outline:1px solid #c4af80}
+.figureCard h3{font:600 14px/1.4 DM,Naskh;color:var(--charcoal);letter-spacing:0;margin:12px 0 0}
+.figureCard p{font-size:14px;margin-top:6px;line-height:1.65}
+.figRefs{border-top:1px solid var(--stone);margin-top:17px;padding-top:12px;font-size:13px;color:var(--subtle)}
+.figRefs summary{cursor:pointer;color:var(--charcoal);font-weight:500}
+.figRefs>div{margin-top:9px}
+.figRefs small{display:block;letter-spacing:0;font:12px/1.45 DM,Naskh}
+.figRefs .recordSource{text-wrap:wrap;white-space:normal;text-align:start}
+.nofigures{grid-column:1/-1;text-align:center;padding:24px 0 60px}
+.publicHit{width:100%;text-align:start;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--charcoal)}
+.publicHit:hover,.publicHit.current{background:var(--linen)}
+.publicHit span small{display:block;padding:2px 0;text-transform:none;letter-spacing:0}
+.grandSibs{margin:18px 0}
+.remembrance li{margin:4px 0}
+.remembrance ul{padding:0 20px}
+.remembrance .docActions{gap:7px 14px;margin-bottom:10px}
+.publicLibrary[dir=rtl] .memorial small{font:16px/1.3 Naskh;letter-spacing:0}
+.publicLibrary[dir=rtl] .figTitle .alternate{font:20px/1.15 var(--serif)}
+.publicLibrary[dir=rtl] :is(.figMeta,.inBook,.memDates,.figRefs){font:16px/1.4 Naskh}
+.publicLibrary[dir=rtl] h3{font:600 18px/1.5 Naskh}
+.publicLibrary[dir=rtl] h2{font-family:Naskh;line-height:1.45}
+@media(min-width:1161px) and (max-width:1275px){header .homeOptions{gap:2px}header .homeOptions button{padding-inline:10px}}
+@media(min-width:760px) and (max-width:1080px){header .homeOptions button{padding-inline:6px}header .homeOptions button svg,header kbd{display:none}header .upperright{gap:3px}}
+@media(max-width:970px){.publicLibrary .shelves{justify-content:center}.memorial>div{padding:22px 26px}.figureCard{padding:16px}}
+@media(max-width:759px){
+ main.people{mask-image:linear-gradient(transparent 102px,#000 118px,#000 calc(100% - 118px),transparent calc(100% - 50px))}
+ header .homeOptions button{font-size:clamp(11px,3vw,14px);padding-inline:clamp(5px,1.5vw,12px)}
+ .publicLibrary{margin-top:124px;width:92%}
+ .publicLibrary .publicIntro{font-size:13px;line-height:1.5;margin:8px auto 18px}
+ .publicLibrary .shelves{gap:1px;justify-content:center}
+ .publicLibrary .shelves button{font-size:12px;padding:9px 6px}
+ .figureGrid{grid-template-columns:1fr}
+ .publicLibrary .queryRow .soft{font-size:12px;padding:8px 10px}
+ .publicLibrary .queryRow .finder{padding:9px 11px}
+ .publicLibrary .queryRow input{font-size:13px}
+ .memorial{grid-template-columns:1fr}
+ .memorial figure{min-height:0;height:clamp(173px,51vw,275px)}
+ .memorial figure img{object-position:50% 19%}
+ .memorial>div{padding:17px 20px 20px}
+ .memorial>div:before{top:-4px;bottom:auto;inset-inline:0;width:auto;height:8px;background-size:32px 8px}
+ .memorial :is(.solid,.link){font-size:12px}
+ .memorial .docActions{gap:8px}
+ .memorial .solid{padding-inline:14px}
+ .figTitle h2{font-size:29px}
+ .publicLibrary .figMeta{font-size:11px}
+}
+@media(max-width:354px){header .homeOptions button{font-size:10px;padding-inline:4px}}
+@media print{.figureCard,.memorial{break-inside:avoid}.publicLibrary{width:100%;margin:0}.memorial{background:var(--charcoal);print-color-adjust:exact}.figureGrid{display:block}.figureCard{margin-block:12px}}
+.pressThumb{position:relative;flex:none}
+.pressThumb .pubPhoto{display:block;overflow:hidden}
+.pressThumb .pubPhoto img{object-fit:cover;width:100%;height:100%;object-position:50% 16%}
+.pressThumb svg{position:absolute;bottom:0;inset-inline-end:-1px;background:var(--paper);color:var(--charcoal);padding:2px;border-radius:50%;width:20px;height:20px}
+.pressThumb:hover .pubPhoto{outline:2px solid var(--bronze)}
+.pressPrint{max-height:59vh;width:100%;object-fit:contain;display:block;margin:14px auto 18px;border-radius:7px}
+.pressStory{width:min(90vw,670px)}
+.figureLast{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--stone);margin-top:15px;gap:8px}
+.figureLast .figRefs{border-top:0;padding-top:12px;margin-top:0}
+.figureLast .figRefs[open]{width:100%}
+.figureLast button.link{font-size:13px}
+.figureLast .figRefs>div{font-size:12px}
+.figRefs[open] summary{margin-bottom:13px}
+.publicLibrary .jumpIndex{font-size:13px;color:var(--bronze);gap:5px;display:inline-flex;align-items:center;margin-inline-start:9px;font-weight:600}
+.publicLibrary .jumpIndex:hover{text-decoration:underline}
+.comparePublic .finder{border:1px solid var(--stone);border-radius:23px;background:var(--paper);padding:9px 16px;margin:12px 0}
+.comparePublic .compareCaption{color:var(--bronze);font-size:14px}
+#candidateList{max-height:45vh;overflow:auto}
+#candidateList>.personrow{text-align:start}
+#candidateList>small{display:block;margin:14px 0}
+@media(max-width:759px){
+ .publicLibrary .publicIntro{font-size:13px;line-height:1.45}
+ .publicLibrary .jumpIndex{font-size:12px}
+ .publicLibrary[dir=rtl] .publicIntro{font-size:16px;line-height:1.55}
+ .publicLibrary[dir=rtl] .jumpIndex{font-size:15px}
+ .memorial figure{height:clamp(157px,45vw,270px)}
+}
+
+.publicLibrary .memorial{margin-top:28px}
+.publicLibrary .memorial[hidden]{display:none}
+.publicLibrary .figTitle>div{min-width:0}
+.publicLibrary[dir=rtl] .figTitle h2{letter-spacing:0}

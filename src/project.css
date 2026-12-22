@@ -1,0 +1,14 @@
+.editionDialog{width:min(93vw,595px);padding:26px 30px}
+.editionCopy .bookCredit{display:grid;grid-template-columns:min(26%,120px) 1fr;gap:20px;align-items:center;margin:22px 0;padding-block:16px;border-block:1px solid var(--stone)}
+.editionCopy .cover img{width:100%;display:block;box-shadow:0 2px 8px #49361b24;border:1px solid var(--stone)}
+.editionCopy h3{margin:5px 0}
+.editionCopy p{font-size:15px;line-height:1.55}
+.editionCopy[dir=rtl] p{font:18px/1.7 Naskh}
+.editionCopy small{letter-spacing:normal}
+.editionCopy .docActions{justify-content:space-between}
+.editionCopy .link{white-space:normal;text-align:start}
+#menu[dir=rtl] button{text-align:right}
+#menu[dir=rtl] small{letter-spacing:0}
+.summaryLinks{flex-wrap:wrap}
+@media(max-width:580px){.editionDialog{padding:18px}.editionCopy .bookCredit{gap:12px}.editionCopy h2{font-size:29px}}
+.timelineList .review.additions{max-height:320px;overflow:auto;margin:14px 0}.review.additions .personrow{width:100%;text-align:start}

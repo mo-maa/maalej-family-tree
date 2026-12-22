@@ -1,0 +1,120 @@
+.personal{background:radial-gradient(ellipse at center,var(--paper) 0%,var(--paper) 72%,var(--linen) 100%)}
+.myPage{max-width:1150px;width:94%;margin:auto;min-height:min(100%,1040px);display:flex;align-items:center;flex-direction:column;justify-content:center;padding:94px 0 96px;color:var(--charcoal);--box:clamp(84px,10.4vh,109px);--step:clamp(114px,15.3vh,158px)}
+.familyHead{text-align:center;width:100%;margin-bottom:clamp(18px,3.1vh,36px)}
+.familyHead h1{font-size:clamp(34px,4.4vw,59px);letter-spacing:-.045em;line-height:1.05;margin:0 auto}
+.overline{display:flex;align-items:center;justify-content:center;gap:16px;line-height:1.2;color:var(--bronze);font-weight:600;font-size:11px;letter-spacing:.19em;text-transform:uppercase;margin-bottom:6px}
+.olives{width:62px;height:32px;color:var(--muted)}
+.olives:last-child{transform:scaleX(-1)}
+.grove{width:100%;position:relative;height:calc(var(--box) + 3 * var(--step));isolation:isolate}
+.stems{position:absolute;inset:calc(.5 * var(--box)) 0 auto;width:100%;height:calc(3 * var(--step));z-index:-1;stroke:var(--champagne);stroke-width:1.4px;fill:none}
+.stems .lineage{stroke:#9a8b71;stroke-width:2.2px}
+.twig{position:absolute;left:var(--x);top:calc(var(--level) * var(--step));transform:translateX(-50%);width:16.6%;max-width:186px;height:var(--box)}
+.leaf{background:var(--paper);border:1px solid var(--stone);border-radius:16px;box-shadow:0 2px 3px #40452304,0 6px 19px #48412308;display:flex;flex-direction:column;gap:0;justify-content:center;width:100%;height:100%;position:relative;color:var(--charcoal);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.leaf:hover,.leaf:focus-visible{transform:translateY(-2px);background:var(--paper);box-shadow:0 7px 20px #44552e18;border-color:var(--muted)}
+.leaf small{display:block;color:var(--bronze);font-size:10.5px;font-weight:600;letter-spacing:.108em;text-transform:uppercase;line-height:1.1}
+.leaf strong{font:500 clamp(22px,2.05vw,30px)/1 var(--serif);letter-spacing:-.03em;margin:6px 0 2px}
+.leaf span{font:400 18px/1.2 Naskh;color:var(--muted)}
+.direct .leaf{background:var(--linen);border-color:var(--champagne);color:var(--charcoal)}
+.direct .leaf small{color:var(--subtle)}
+.self{width:21%;max-width:222px}
+.self .leaf{border:1px solid var(--charcoal);background:var(--charcoal);box-shadow:0 4px 20px #2c5e4733,0 0 0 4px var(--paper),0 0 0 5px #a68d5e;color:var(--paper)}
+.self small{color:var(--linen)}
+.self span{color:var(--linen)}
+.branchCaption{display:flex;gap:8px;color:var(--bronze);align-items:center;margin-top:clamp(14px,2.7vh,34px)}
+.branchCaption button{font-size:12px;font-weight:400;color:var(--muted)}
+.ancestor{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.ancestor>small{font-variant-numeric:tabular-nums;font-size:11px;color:var(--bronze);width:15px}
+.ancestor .lineName{display:flex;justify-content:space-between;align-items:center;flex:1;min-width:0;white-space:normal;text-align:left;line-height:1.2;gap:6px;font-weight:500}
+.ancestor .lineName em{font:16px/1.1 Naskh,DM;text-align:right}
+.ancestor.me{background:var(--linen);border-radius:6px}
+.ancestor .link{min-width:75px;justify-content:flex-end}
+.ancestors{margin:12px 0}
+.arabPage .overline,.arabPage .leaf small,.arabPage h1,.arabPage .leaf strong{font-family:Naskh;letter-spacing:normal}
+.arabPage .overline{font-size:17px}
+.arabPage .leaf small{font-size:15px;font-weight:400}
+.arabPage .leaf span{font:15px/1 Gara;letter-spacing:0}
+.arabPage .leaf strong{font-weight:400;margin:5px 0}
+.arabPage h1{font-size:clamp(31px,4vw,50px)}
+@media(max-width:1000px){.leaf strong{font-size:clamp(19px,2.5vw,25px)}}
+@media(min-width:760px) and (max-height:790px){
+.myPage{padding:80px 0 82px;--box:77px;--step:clamp(102px,14.8vh,118px)}
+.leaf small{font-size:9.7px}.leaf strong{font-size:25px;margin:4px 0 1px}.leaf span{font-size:16px}.familyHead{margin-bottom:18px}.overline{margin-bottom:1px}.familyHead h1{font-size:44px}.branchCaption{margin-top:12px}}
+@media(max-width:759px){
+.myPage{padding:120px 0 126px;--box:74px;--step:clamp(102px,13.8vh,140px);width:98.5%}
+.familyHead{margin-bottom:24px}
+.familyHead h1{font-size:clamp(27px,6.7vw,39px);line-height:1;max-width:90%;letter-spacing:-.03em}
+.overline{gap:9px;font-size:9px;letter-spacing:.15em;margin-bottom:8px}
+.olives{width:40px;height:20px}
+.twig{width:17.3%}
+.self{width:22.5%}
+.leaf{border-radius:12px}
+.leaf strong{font-size:clamp(15px,4.46vw,22px);margin:6px 0 3px;letter-spacing:-.035em}
+.leaf small{font-size:clamp(7.8px,2.21vw,10px);letter-spacing:.03em}
+.leaf span{font-size:15px}
+.stems{stroke-width:1.1}.stems .lineage{stroke-width:1.75}
+.branchCaption{margin-top:16px;gap:3px}
+.branchCaption button{font-size:11px}
+.self .leaf{box-shadow:0 0 0 2px var(--paper),0 0 0 3px #ab925b}
+.arabPage .leaf small{font-size:13px}.arabPage .leaf strong{font-size:20px}.arabPage .leaf span{font-size:13px}
+.arabPage h1{font-size:28px}
+.personal{mask-image:linear-gradient(transparent 24px,#000 116px,#000 calc(100% - 115px),transparent calc(100% - 44px))}
+}
+@media(max-width:759px) and (max-height:780px){.myPage{--box:68px;--step:96px;padding:112px 0 116px}.familyHead{margin-bottom:17px}.branchCaption{margin-top:9px}}
+@media(max-width:759px) and (max-height:690px){.myPage{--box:60px;--step:86px}.familyHead{margin-bottom:12px}.overline{display:none}.leaf strong{margin:3px 0 1px}}
+@media(max-width:375px){.branchCaption button{font-size:10px}.twig .leaf small{font-size:7.7px}.arabPage .twig .leaf small{font-size:12px}}
+@media(max-height:645px) and (min-width:760px){.personal{mask-image:linear-gradient(transparent 15px,#000 70px,#000 calc(100% - 72px),transparent calc(100% - 25px))}}
+
+.familyHead h1{letter-spacing:-.028em;word-spacing:.04em}
+.familyHead h1[dir=auto]:lang(ar),.arabPage h1{letter-spacing:normal}
+.ancestors .ancestor.me{padding-left:5px}
+.translation[dir="auto"]{display:inline-block}
+.familyEntry{margin:0 0 44px 17%;padding:15px 4% 19px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.familyEntry .link{font:500 21px Gara,Naskh;padding:2px 0}
+.familyEntry p{font:14px/1.6 DM,Naskh;margin:6px 0 10px}
+@media(max-width:759px){.familyEntry{margin:0 0 28px;padding:14px 0}.familyEntry .tag{white-space:normal;text-align:left}}
+
+.printedName{display:flex;flex-wrap:wrap;width:100%;background:var(--linen);color:var(--charcoal);padding:11px 14px;font:500 14px/1.45 DM,Naskh;border-radius:13px;gap:5px 8px;margin:18px 0 0}
+.printedName span{color:var(--subtle);font-size:12px;margin-right:auto}
+.printedName [lang=ar]{font:18px/1.35 Naskh}
+.printedName+.trail{margin-top:11px}
+@media(max-width:430px){.printedName{gap:4px;padding:10px;font-size:12px}.printedName [lang=ar]{font-size:16px}}
+
+.grove .direct{width:24%;max-width:233px}
+@media(min-width:570px) and (max-width:759px){
+ .self .leaf strong{font-size:clamp(17px,3.2vw,23px)}
+ .direct .leaf strong{font-size:clamp(17px,3.3vw,23px)}
+}
+@media(max-width:569px){
+ .myPage{width:96%}
+ .grove .direct{width:44%;max-width:195px}
+ .grove .self{width:33%}
+ .grove .self strong,.grove .direct strong{font-size:clamp(16px,4.95vw,23px)}
+ .grove .pairedSibs{width:28.5%;height:calc(var(--step) * 1.01);margin-top:calc(var(--box) * .5 - var(--step) * .505);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+ border:1px solid var(--stone);border-radius:13px;background:var(--paper);box-shadow:0 5px 16px #383f260a}
+ .pairedSibs .leaf{flex:auto;box-shadow:none;background:transparent;border:0}
+ .pairedSibs .leaf:hover{background:var(--linen);transform:none}
+ .pairedSibs .leaf:first-child{border-radius:12px 12px 0 0}
+ .pairedSibs .leaf:last-child{border-radius:0 0 12px 12px}
+ .pairedSibs:before{content:'';position:absolute;top:50%;left:14%;right:14%;height:1px;background:var(--stone)}
+ .pairedSibs .leaf strong{margin:3px 0 0;font-size:clamp(16px,4.5vw,21px)}
+ .pairedSibs .leaf span{display:none}
+ .pairedSibs .leaf small{font-size:8px}
+ .arabPage .pairedSibs .leaf small{font-size:12px}
+ .arabPage .pairedSibs .leaf strong{font-size:18px}
+ .arabPage .direct .leaf strong,.arabPage .self .leaf strong{font-size:20px}
+}
+@media(max-width:569px) and (min-height:810px){
+ .pairedSibs .leaf span{display:inline;font-size:13px}
+ .arabPage .pairedSibs .leaf span{font-size:12px}
+}
+@media(max-width:569px){
+ .arabPage .pairedSibs .leaf strong{margin:2px 0 0}
+}
+@media(max-width:569px) and (max-height:780px){
+ .grove .direct .leaf strong,.grove .self .leaf strong{margin:3px 0 1px;font-size:clamp(16px,4.95vw,20px)}
+}
+@media(max-width:569px) and (max-height:690px){
+ .arabPage .pairedSibs .leaf strong{font-size:16px;margin:0}
+ .arabPage .pairedSibs .leaf small{font-size:11px}
+}

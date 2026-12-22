@@ -1,0 +1,11 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+.local/
+private/
+index.html
+*.ged
+*.pdf
+*.zip
+*.tar

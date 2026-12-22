@@ -1,0 +1,92 @@
+/* Small accents from the tile frieze and the book's olive branches. */
+html{font-size:100%}
+header .homeOptions button{font-size:.91rem;padding-inline:clamp(7px,.8vw,15px)}
+[lang=ar] header .homeOptions button,[lang=ar] #menu button{font:500 1.1rem Naskh,DM;letter-spacing:0}
+header .brand i{font-size:clamp(1.18rem,2vw,1.78rem)}
+header .homeOptions button:focus-visible,button:focus-visible{outline:2px solid #806534;outline-offset:2px}
+header .homeOptions button:last-child{color:#655333}
+#menu .option{min-height:39px}
+#menu .option svg{color:#867152}
+.kinEntry,.privateLinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.kinEntry{margin:18px 0}
+.kinEntry button{flex:1;font-size:.9rem}
+.privateLinks{margin-top:24px;padding-top:12px;border-top:1px solid var(--stone)}
+.heritageDialog{width:min(560px,94vw)}
+.privacyCard h3{margin-top:24px}
+.privacyCard p{font-size:1rem;line-height:1.6}
+.privacyCard[dir=rtl] p{font:1.2rem/1.7 Naskh}
+.privacyCard .soft,.privacyCard .solid{white-space:normal}
+.entryActions button{line-height:1.25}
+.frontPage .familyFind::after{content:"";width:9px;height:9px;background:#b7a381;transform:rotate(45deg);box-shadow:inset 0 0 0 2px #f9f3e9,0 0 0 1px #b7a381}
+.frontPage .familyFind:hover::after{background:#5f583c}
+.frontPage .familyFacts small{font-size:.855rem}
+.frontPage .foundation .link{font-size:.875rem}
+.dnaEvidence .dnaSplit{display:grid;grid-template-columns:.94fr 1.06fr;gap:5%;align-items:center}
+.dnaEvidence .dnaSplit figure{margin:0;padding:23px;background:#faf8f2;border-block:1px solid var(--stone)}
+.dnaEvidence .dnaSplit figcaption{font:500 1.4rem/1.2 var(--serif)}
+.dnaEvidence ul{list-style:none;margin:17px 0 0;padding:0;font-size:.9rem;font-variant-numeric:tabular-nums}
+.dnaEvidence li{display:grid;grid-template-columns:5em minmax(30px,1fr) 5.2em 3.7em;align-items:center;gap:10px;padding:9px 0;text-align:end}
+.dnaEvidence li span:first-child{text-align:start}
+.dnaEvidence li strong{font-weight:500}
+.rateRail{background:#eae4d7;height:9px;display:block}
+.rateRail i{display:block;height:100%;background:#998360}
+.localSample .rateRail i{background:#566547}
+.dnaEvidence .localSample{font-weight:600;color:#41533b}
+.evidenceTriad{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;background:#fff;border-block:1px solid var(--stone)}
+.evidenceTriad>div{padding:0 20px;margin:22px 0}
+.evidenceTriad>div+div{border-inline-start:1px solid var(--stone)}
+.genetics .evidenceTriad h3{font-size:1.53rem}
+.evidenceTriad p:last-child{margin-bottom:0}
+.genetics .dnaEvidence p{font-size:1rem}
+.genetics[dir=rtl] .dnaEvidence figcaption,.genetics[dir=rtl] .evidenceTriad h3{font:1.53rem/1.4 Naskh}
+.genetics[dir=rtl] .dnaEvidence ul{font-size:1rem}
+.genetics .dnaJumps{gap:clamp(12px,2vw,28px);flex-wrap:wrap}
+.genetics .dnaJumps button{font-size:.9rem}
+.collection .category button{font-size:.9rem}
+.collection .item small{font-size:.8rem}
+[lang=ar] .collection[dir=rtl] :is(.item span,.category button,.item small){font:1.12rem/1.4 Naskh;letter-spacing:0}
+@media(max-width:1190px){
+ header .homeOptions{gap:0}
+ header .homeOptions button{font-size:.86rem;padding-inline:7px}
+ header .upperright kbd,header .homeOptions svg{display:none}
+}
+@media(min-width:760px) and (max-width:1050px){
+ header .upperright .search span,header .brand i{display:none}
+ header .homeOptions button{font-size:.86rem;padding-inline:7px}
+ header .middle{left:46%}
+ [lang=ar] header .homeOptions button{font-size:1rem}
+}
+@media(max-width:850px){
+ .dnaEvidence .dnaSplit,.evidenceTriad{grid-template-columns:1fr;gap:19px}
+ .evidenceTriad{padding:20px 0}
+ .evidenceTriad>div{margin:0;padding:0}
+ .evidenceTriad>div+div{border-inline-start:0}
+ .genetics .dnaJumps{gap:0 15px}
+}
+@media(max-width:759px){
+ header .middle:has(.homeOptions){max-width:100%;width:100%}
+ header .homeOptions{width:100%;justify-content:space-evenly}
+ header .homeOptions button{font-size:clamp(.71rem,3vw,.92rem);padding:0 3px;min-width:0}
+ [lang=ar] header .homeOptions button{font-size:clamp(.85rem,3.95vw,1.15rem)}
+ .frontPage .familyFacts small{font-size:.75rem}
+ .frontPage .foundation .link{font-size:.79rem}
+ .frontPage.inArabic .foundation .link,.frontPage.inArabic .familyFacts small{font-size:.96rem}
+ .entryActions button{padding-inline:11px;gap:5px}
+ .entryActions button svg{width:16px}
+ .dnaEvidence .dnaSplit figure{padding:16px 10px}
+ .dnaEvidence li{gap:5px;grid-template-columns:4.8em minmax(20px,1fr) 4.6em 3.6em;font-size:.84rem}
+ .collection .category{gap:4px}
+ .collection .category button{padding:7px 9px}
+}
+@media(max-width:360px){
+ header .homeOptions button{padding-inline:2px;font-size:.68rem}
+ [lang=ar] header .homeOptions button{font-size:.81rem}
+}
+@media(max-width:380px){
+ .frontPage .entryActions button{font-size:.75rem;padding:0 10px}
+ .frontPage.inArabic .entryActions button{font-size:.95rem}
+ .entryActions button svg{display:none}
+ .frontPage .familyFacts small{font-size:.67rem}
+ .frontPage.inArabic .familyFacts small{font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

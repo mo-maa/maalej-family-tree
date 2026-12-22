@@ -1,0 +1,134 @@
+/* The family story reads in document order in English and Arabic. */
+.journey{
+ --journey-sea:#245c5b;--journey-ochre:#853f28;
+ width:min(1120px,90%);margin:clamp(116px,14vh,160px) auto 160px;color:var(--ink)
+}
+main.history{mask-image:linear-gradient(transparent 0,#000 97px,#000 calc(100% - 105px),transparent)}
+.journey :is(button,summary):focus-visible{outline:2px solid var(--journey-sea);outline-offset:4px}
+.journey figure,.journey blockquote{margin:0}
+.journey .storyOpening,.journey .familySpread{
+ display:grid;align-items:center;gap:clamp(32px,6vw,84px);
+ grid-template-columns:minmax(0,44fr) minmax(0,56fr)
+}
+.journey .familySpread{position:relative;border-top:1px solid var(--stone);margin-top:clamp(38px,4.2vw,70px);padding-top:clamp(38px,4.2vw,70px)}
+.journey .familySpread:before{content:"";position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;background:#aa9065;box-shadow:inset 0 0 0 2px white,0 0 0 1px #ab936a,0 0 0 8px white;transform:rotate(45deg)}
+.journey .familySpread .storyText{grid-column:2;grid-row:1}
+.journey .familySpread>figure{grid-column:1;grid-row:1}
+.journey .routeSpread{grid-template-columns:minmax(0,54fr) minmax(0,46fr)}
+.journey .routeSpread .storyText{grid-column:1}
+.journey .storyKicker{display:flex;align-items:center;gap:11px;font-size:.88rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}
+.journey .storyKicker .crest{width:30px;height:30px}
+.journey h1{font:400 clamp(3rem,5.3vw,5.1rem)/1.01 var(--serif);letter-spacing:-.04em;margin:19px 0}
+.journey h2{font:400 clamp(2.1rem,3.35vw,3.12rem)/1.08 var(--serif);margin:0 0 19px}
+.journey h3{font:500 1.54rem/1.12 var(--serif);margin:23px 0 6px;color:var(--journey-ochre)}
+.journey .storyText p{font-size:1.065rem;line-height:1.68;color:#36362f;margin:0 0 15px;text-wrap:pretty}
+.journey .storyOpening p{font-size:1.15rem}
+.journey .storyText em{color:inherit;font:italic 1.2em/1 var(--serif)}
+.journey .storyName{font:inherit;color:#70492e;display:inline;white-space:normal;text-align:start;text-decoration:underline;text-decoration-color:#93725075;text-underline-offset:3px}
+.journey .storyName:hover{background:transparent;color:#264d40;text-decoration-color:currentColor}
+.journey .storyOpening blockquote{font:italic clamp(1.7rem,2.48vw,2.25rem)/1.18 var(--serif);letter-spacing:-.015em;color:#61492d;margin:23px 0 13px;max-width:26ch}
+.storyPrint .storyEnlarge{width:100%;position:relative;display:block;background:white;box-shadow:0 3px 18px #392c1617,0 0 0 1px #947e5238;padding:7px}
+.storyEnlarge img{width:100%;height:auto}
+.storyEnlarge i{position:absolute;bottom:16px;inset-inline-end:16px;display:grid;place-content:center;background:#fffcf1ed;color:#3d3629;width:35px;height:35px;border-radius:50%;transition:transform .2s}
+.storyEnlarge:hover i{transform:scale(1.1);background:white}
+.journey figcaption{margin:14px auto 0;color:#625f58;font-size:.9rem;line-height:1.55;text-align:center}
+.journey .storyDeed{width:min(100%,340px);justify-self:center}
+.storyDeed .storyEnlarge{width:min(100%,218px);transform:rotate(-2deg);margin:0 auto 22px}
+.storyTree .storyEnlarge{transform:rotate(1.25deg)}
+.storyTree figcaption{margin-top:21px}
+.journey .link{font-size:.9rem;padding:5px;min-height:30px;line-height:1.4;white-space:normal;color:#6c542d;text-align:start}
+.journey figcaption .link{vertical-align:middle;padding:2px 3px;min-height:0;gap:4px;white-space:nowrap}
+.journey details{margin-top:13px;max-width:100%}
+.journey summary{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;list-style:none;width:fit-content;color:#665537;font-size:.94rem}
+.journey summary::-webkit-details-marker{display:none}
+.journey summary:before{content:"+";display:inline-grid;place-items:center;font:400 1.05rem/1 DM;border:1px solid #c9baa2;border-radius:100%;width:21px;height:21px}
+.journey details[open] summary:before{content:"−"}
+.journey summary:hover{color:var(--journey-sea)}
+.journey .storyNotes>div{display:flex;flex-wrap:wrap;gap:2px 10px}
+.journey .storyNotes p{font-size:.96rem;line-height:1.62;color:var(--muted);margin:10px 0 0}
+.journey .storyChildren{border-block:1px solid var(--stone);padding:6px 0}
+.journey .storyChildren summary{font-weight:500;color:var(--ink);font-size:1rem}
+.storyChildren dl{margin:12px 0;font-size:1rem;line-height:1.68}
+.storyChildren dt{font-weight:500;margin-top:10px}
+.storyChildren dd{margin:0}
+.journeyAtlas{min-width:0}
+.journeyChooser{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;margin-bottom:17px}
+.journeyChooser button{background:none;font-size:1rem;color:var(--muted);padding:9px 6px;border-bottom:2px solid transparent}
+.journeyChooser button[aria-pressed=true],.journeyChooser button:hover{color:var(--journey-ochre);border-bottom-color:currentColor}
+.journeyChart{position:relative;isolation:isolate;aspect-ratio:560/380;box-shadow:0 6px 20px #513b1716,0 0 0 1px #61482345;background:#e5dbc2}
+.journeyChart>svg{display:block;width:100%;height:100%}
+.journeyChart:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 49%,#73492321);mix-blend-mode:multiply}
+.journeyNorth,.journeySea{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+.journeyNorth{font-size:.81rem;top:4.6%;left:9.47%;color:#745332;font-family:var(--serif)}
+.journeySea{left:81%;top:64%;font:italic clamp(.97rem,1.46vw,1.32rem)/1.1 var(--serif);color:var(--journey-sea);text-align:center;width:34%}
+.journeySea.wideSea{left:51%;top:25%;width:43%;font-size:clamp(.93rem,1.32vw,1.13rem)}
+.journeyPin{position:absolute;display:flex;flex-direction:column;gap:4px;transform:translate(-50%,-7px);align-items:center;z-index:1}
+.journeyPin i{width:14px;height:14px;border:1px solid var(--journey-ochre);background:var(--journey-ochre);border-radius:50%;box-shadow:inset 0 0 0 2px white,0 0 0 5px #91402d26}
+.journeyPin span{color:white;background:#723f2e;font:500 .88rem/1.3 DM,Naskh,sans-serif;white-space:nowrap;border-radius:3px;padding:3px 7px}
+.journeyPin.tunis,.journeyPin.kairouan{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 7px))}
+.journey .storyClose{border-top:1px solid var(--stone);margin-top:clamp(36px,5vw,76px);padding:44px 0 20px;text-align:center}
+.journey .storyClose .olives{position:static;transform:none;width:76px;height:auto;color:#6e7351;margin:0 0 12px}
+.journey .storyClose blockquote{font:italic clamp(1.8rem,3.22vw,2.87rem)/1.14 var(--serif);margin:0 auto;max-width:35ch;letter-spacing:-.018em;text-wrap:balance}
+.journey .storyClose p{font-size:.95rem;margin:13px 0 21px;color:#625f58}
+.journey .storyClose>div{display:flex;gap:10px 16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.journey .storyClose button{font-size:.95rem;height:auto;min-height:39px}
+.journey[dir=rtl] :is(h1,h2,h3,blockquote,.storyKicker,.journeySea){letter-spacing:0;font-style:normal;font-family:Naskh,DM;line-height:1.4}
+.journey[dir=rtl] h1{font-size:clamp(2.45rem,4.3vw,4.2rem);margin:14px 0}
+.journey[dir=rtl] h2{font-size:clamp(2rem,3.1vw,2.75rem)}
+.journey[dir=rtl] h3{font-size:1.57rem}
+.journey[dir=rtl] .storyText p{font:400 1.28rem/1.8 Naskh,DM}
+.journey[dir=rtl] :is(summary,.storyKicker,figcaption,.link,.storyClose p,.storyClose button,.storyNotes p,.journeyChooser button,dl){font:400 1.16rem/1.6 Naskh,DM}
+.journey[dir=rtl] .journeyPin span{font:400 1.08rem/1.25 Naskh}
+.journey[dir=rtl] .storyOpening blockquote{max-width:none}
+.journey[dir=rtl] .storyClose blockquote{max-width:28em}
+@media(max-width:930px){
+ .journey .storyOpening,.journey .familySpread{gap:33px}
+ .journeyChooser{gap:6px}
+ .journey .storyDeed .storyEnlarge{max-width:190px}
+ .journeyPin.sakiet span{transform:translateX(5%)}
+}
+@media(max-width:759px){
+ main.history{mask-image:linear-gradient(transparent 61px,#000 115px,#000 calc(100% - 110px),transparent calc(100% - 27px))}
+ .journey{width:min(89%,560px);margin:135px auto 165px}
+ .journey .storyOpening,.journey .familySpread{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+ .journey h1{font-size:clamp(2.67rem,10vw,3.65rem);margin:15px 0}
+ .journey .storyOpening p,.journey .storyText p{font-size:1.035rem}
+ .journey .storyOpening blockquote{font-size:1.78rem}
+ .journey .storyDeed{display:flex;align-items:center;gap:20px;width:100%}
+ .journey .storyDeed .storyEnlarge{flex:0 0 103px;margin:0;padding:5px}
+ .storyDeed figcaption{margin:0;text-align:start}
+ .journey .storyClose{padding-top:28px}
+ .journey .storyClose .link{min-height:32px}
+}
+@media(max-width:390px){
+ .journeySea{font-size:.87rem}
+ .journeyPin span{font-size:.82rem;padding:2px 5px}
+ .journeyPin.sakiet span{transform:translateX(10%)}
+ .journey .storyClose>div{gap:9px}
+ .journey .storyClose button{padding-inline:12px}
+}
+@media print{
+ main.history{mask-image:none}
+ .journey{margin:0;width:100%}
+ .journey .storyOpening,.journey .familySpread,.storyClose{break-inside:avoid}
+ .journey .storyEnlarge i,.journeyChooser,.journey .storyClose>div{display:none}
+}
+
+.journey .historySource{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);align-items:center;gap:clamp(26px,5vw,64px);padding:clamp(22px,4vw,48px);margin-top:clamp(30px,5vw,65px);background:#f8f5ed;border-block:1px solid var(--stone)}
+.historyQuote{text-align:center;color:#725535;font-size:.94rem}
+.journey .historyQuote blockquote{font:400 clamp(1.95rem,3.1vw,2.65rem)/1.7 Naskh,serif;color:#325654}
+.historyQuote blockquote:after,.historyQuote blockquote:before{content:'';display:block;width:112px;height:7px;background:var(--tile) center/28px 7px;opacity:.66;margin:16px auto}
+.journey .historySource h2{font-size:clamp(1.95rem,3vw,2.72rem)}
+.journey[dir=rtl] .historyQuote span{font:1.16rem/1.5 Naskh,serif}
+.journey .historySource .storyText strong{font-weight:500;color:#694a28}
+.journey .landSpread .storyText>.link{margin-bottom:12px;padding-inline:0}
+@media(max-width:759px){.journey .historySource{grid-template-columns:1fr;gap:24px;padding:18px 20px 24px}.journey .historyQuote blockquote{font-size:1.85rem}.journey .historyQuote blockquote:before{margin-top:5px}}
+.historyQuote .saidExcerpt{display:block;width:100%;max-width:445px;height:auto;margin:20px auto 15px;border:7px solid #fff;box-shadow:0 3px 15px #624c2720;mix-blend-mode:multiply}
+.journey .historySearch{grid-column:1/-1;border-top:1px solid var(--stone);padding-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px)}
+.historySource:has(.historySearch){row-gap:26px}
+.journey .historySearch h3{margin:0;font:400 1.68rem/1.2 var(--serif);color:#325654}
+.journey .historySearch p{font-size:1rem;line-height:1.65;margin:9px 0}
+.journey[dir=rtl] .historySearch h3{font:400 1.6rem/1.4 Naskh,serif}
+.journey[dir=rtl] .historySearch p{font:400 1.2rem/1.7 Naskh,serif}
+.journey .historySearch .link{white-space:normal;text-align:start;height:auto}
+@media(max-width:759px){.journey .historySearch{grid-template-columns:1fr;gap:19px}}

@@ -1,0 +1,92 @@
+.frontPage{min-height:100%;text-align:center;display:grid;align-items:center;justify-items:center;padding:105px 16px clamp(125px,17vh,220px);color:var(--charcoal)}
+.frontBody{width:min(100%,780px);position:relative}
+.frontBody h1{font:500 clamp(48px,5.4vw,82px)/1.04 var(--serif);color:var(--charcoal);letter-spacing:-.045em;text-wrap:balance;margin:14px 0 7px}
+.frontBody .overline{letter-spacing:.2em}
+.frontBody .otherTitle{font:normal clamp(30px,2.8vw,43px)/1.4 Naskh;color:var(--bronze)}
+.frontPage.inArabic h1{font:normal clamp(54px,5.5vw,78px)/1.25 Naskh;letter-spacing:0;margin:12px 0 0}
+.inArabic .overline{font:18px/1.3 Naskh;letter-spacing:0}
+.inArabic .otherTitle{font:500 clamp(32px,2.8vw,44px)/1.05 var(--serif);letter-spacing:-.03em}
+.frontBody .familyFind{background:#fffffff5;border:1px solid var(--champagne);box-shadow:0 5px 16px #6c4d1714;width:min(495px,95%);border-radius:40px;margin:clamp(21px,3.3vh,34px) auto 18px;padding:0 21px;height:59px;display:flex;align-items:center;gap:13px;color:var(--charcoal)}
+.familyFind span{flex:1;text-align:start;font-size:16px;color:var(--subtle)}
+.familyFind:hover,.outlineAction:hover{border-color:var(--bronze);background:white}
+.entryActions{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}
+.entryActions button{font:500 14px/1 DM,Naskh;display:flex;align-items:center;gap:9px;border-radius:30px;height:47px;padding:0 21px}
+.entryActions .outlineAction{color:var(--charcoal);border:1px solid #9a8b71;background:#ffffffbd}
+.familyFacts{padding:0 6px;display:inline-flex;align-items:center;margin-top:clamp(29px,5.1vh,56px);border-block:1px solid #a3957b70;background:#f0eee929;color:var(--charcoal)}
+.familyFacts span{min-width:133px;margin:16px 0;padding-inline:20px}
+.familyFacts span+span{border-inline-start:1px solid #a3957b70}
+.familyFacts strong{font:500 37px/.98 var(--serif);font-variant-numeric:lining-nums}
+.familyFacts small{font-size:12px;display:block;color:var(--subtle);margin-top:6px;font-weight:500}
+.familyFacts:hover strong{color:var(--bronze)}
+.foundation{margin-top:14px}
+.foundation .link{display:inline-flex;font:500 12px/1.4 DM,Naskh;white-space:normal;color:var(--bronze);gap:7px;justify-content:center}
+.foundation .link:hover{text-decoration:underline}
+.inArabic .familyFind span,.inArabic .entryActions button{font:18px/1.35 Naskh}
+.inArabic .familyFacts small,.inArabic .foundation .link{font:16px/1.3 Naskh}
+.pickRoots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-block:14px 20px}
+.branchList{width:min(720px,94vw)}
+.branchRoot{text-align:start;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #cac1b077;background:var(--paper);border-radius:9px;color:var(--charcoal);font-size:13px}
+.branchRoot strong{display:block;font-size:15px;font-weight:500}
+.branchRoot small{display:block;color:var(--muted);margin-top:4px;font:12px/1.3 DM,Naskh}
+.branchRoot:hover{background:var(--linen)}
+.pickRoots .swatch{flex:none}
+@media(max-height:790px) and (min-width:760px){
+ .frontPage{padding-block:98px 120px}
+ .frontBody .familyFind{height:52px;margin:17px auto 14px}
+ .frontBody h1{font-size:clamp(50px,5vw,66px);margin-top:9px}
+ .frontBody .familyFacts{margin-top:26px}
+ .familyFacts span{margin:11px 0}
+}
+@media(max-width:759px){
+ .frontPage{padding:140px 11px 202px}
+ .frontBody h1{font-size:clamp(42px,10.2vw,60px);margin:8px auto}
+ .frontBody .otherTitle{font-size:29px}
+ .frontPage.inArabic h1{font-size:clamp(36px,10.2vw,54px)}
+ .inArabic .otherTitle{font-size:26px}
+ .frontBody .familyFind{height:52px;max-width:410px;margin:20px auto 14px;padding-inline:17px}
+ .familyFind span{font-size:14px}
+ .entryActions{gap:8px}
+ .entryActions button{height:44px;font-size:13px;padding:0 13px;gap:6px}
+ .familyFacts{margin-top:27px;max-width:99%;padding:0;width:min(100%,405px)}
+ .familyFacts span{flex:1;min-width:0;padding:0 4px;margin:12px 0}
+ .familyFacts strong{font-size:30px}
+ .familyFacts small{font-size:11px}
+ .foundation{margin-top:10px}
+ .foundation .link{font-size:11px;max-width:95%}
+ .inArabic .entryActions button{font-size:16px}
+ .frontPage .olives{display:block;width:56px;height:32px}
+ .frontBody .overline{display:flex;gap:8px}
+ .pickRoots{grid-template-columns:1fr}
+}
+@media(max-width:759px) and (max-height:780px){
+ .frontPage{padding:120px 10px 155px}
+ .familyFacts{margin-top:20px}
+ .frontBody .overline{height:24px}
+ .frontBody h1{font-size:38px}
+}
+@media(max-width:365px){
+ .entryActions button{font-size:12px;padding:0 11px}
+ .familyFacts small{font-size:10px}
+ .foundation .link{font-size:10px}
+}
+@media(max-width:759px){
+ .frontPage .familyFacts{width:min(98%,380px);background:#f6f5f1ed;border-radius:4px}
+ .frontPage .foundation .link{background:#f6f5f1eb;padding:5px 10px;border-radius:10px}
+}
+@media(max-width:365px) and (max-height:685px){
+ .frontPage{padding:119px 9px 117px}
+ .frontBody h1{font-size:33px;margin:8px auto 5px}
+ .frontPage.inArabic h1{font-size:34px}
+ .frontBody .familyFind{margin:14px auto 12px;height:47px}
+ .frontPage .familyFacts{margin-top:16px}
+ .frontPage .familyFacts span{margin:10px 0}
+ .frontPage .foundation{margin-top:7px}
+}
+
+.frontPage .sourceHint{display:none}
+@media(max-width:759px) and (max-height:805px){
+ .frontPage .sourceNames{display:none}
+ .frontPage .sourceHint{display:inline}
+ .frontPage .familyFacts{margin-top:15px}
+ .frontPage .familyFacts span{margin-block:9px}
+}
