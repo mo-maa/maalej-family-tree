@@ -69,7 +69,10 @@ def inspect(browser, width, height, lang):
     page.goto(ORIGIN + "/", wait_until="domcontentloaded")
     if ar:
         find("header .lang").click()
-    assert "آل المعالج" in find(".frontPage").inner_text()
+    assert "شجرة آل معالج" in find(".frontPage").inner_text()
+    assert "آل معالج" in page.title()
+    if ar:
+        assert "آل معالج" in find("header .brand").text_content()
     assert find(".homeOptions button").evaluate_all("buttons=>buttons.map(b=>b.dataset.go)") == [
         "home", "view|History", "view|People", "view|Records"
     ]
@@ -83,6 +86,23 @@ def inspect(browser, width, height, lang):
         "about", "privacy", "menu|download"
     ]
     page.keyboard.press("Escape")
+    page.goto(f"{ORIGIN}/#people{suffix}")
+    find("#peopleFinder").wait_for()
+    arabic_name = ".figTitle h2" if ar else ".figTitle .alternate"
+    names = find(".figureCard " + arabic_name).all_text_contents()
+    assert len(names) == 38 and sum(n.endswith(" معالج") for n in names) == 37
+    assert find("#figure-31 " + arabic_name).text_content() == "محمد معاليج"
+    assert find("#figure-0 " + arabic_name).text_content() == "عبد القادر معالج"
+    if ar:
+        assert "«جوائز فتحي المعالج للجودو»" in find("#figure-19 p").inner_text()
+    results = []
+    for spelling in ("عبد القادر معالج", "عبد القادر المعالج"):
+        find("#peopleFinder").fill(spelling)
+        results.append(find(".figureCard").evaluate_all("cards=>cards.map(c=>c.id)"))
+    assert results[0] == results[1] and "figure-0" in results[0]
+    find('#figure-0 [data-go="person|b7"]').first.click()
+    assert find("aside .identity h2").inner_text() == ("عبد القادر معالج" if ar else "Abdelkader Maalej")
+    page.keyboard.press("Escape")
     for key in ("unfinished", "dna"):
         page.goto(f"{ORIGIN}/#{key}{suffix}")
         find("main." + key).wait_for()
@@ -91,6 +111,7 @@ def inspect(browser, width, height, lang):
     assert find(".orchard").get_attribute("dir") == ("rtl" if ar else "ltr")
     assert find("#storyTitle").inner_text() == (
         "الجنان على ثنيّة تنيور" if ar else "The Orchard on the Téniour Road")
+    assert "«سعيد المعالج من صفاقس»" in find(".orchardExcerpt blockquote").inner_text()
     assert find(".samplesChart li").count() == 6
     assert find(".householdChart li").count() == 20
     assert sum(map(int, find(".householdChart li bdi").all_text_contents())) == 401

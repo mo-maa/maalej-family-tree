@@ -71,7 +71,7 @@ vm.runInNewContext(js+String.raw`
    assert.equal(lang,affix?'ar':'en');
    const spot=$('#spot').innerHTML;
    assert(!spot.includes('medinaFinding')&&!spot.includes('<aside'));
-   assert(!spot.includes('The search for Haj Mohamed ben Ahmed')&&!spot.includes('البحث عن الحاج محمد بن أحمد المعالج'));
+   assert(!spot.includes('The search for Haj Mohamed ben Ahmed')&&!/البحث عن الحاج محمد بن أحمد (?:ال)?معالج/.test(spot));
    for(const part of ['archive|query','recordsFinding','sfaxPeriod','habous','collectionGuide'])assert(spot.includes(part),part);
    assert($('.evidenceList').innerHTML.includes('data-go="medina"'))
   };
@@ -176,7 +176,7 @@ vm.runInNewContext(js+String.raw`
   await jump('#archive-search'+affix+'?collection=ahm&q=Esfaxe');
   assert.equal(entries().length,5);assert(entries().includes('ahm-0156'));
   await jump('#archive-search'+affix+'?q=٣٤٩٩٨٤٤');assert.deepEqual(entries(),['ant-3499844']);
-  for(const q of ['المعالج','Muʿālij','Maalej']){
+  for(const q of ['معالج','المعالج','Muʿālij','Maalej']){
    await jump('#archive-search'+affix+'?q='+q);
    assert.deepEqual(entries().slice(0,2),['ibn-3718','alm-103']);
   }
@@ -188,6 +188,14 @@ vm.runInNewContext(js+String.raw`
    if(story.needsReview)assert(item.includes('auditLabel'));
    if(story.plate)assert(!story.people.length&&!item.includes('person|'))
   }
+  assert.equal(norm('معالج'),norm('المعالج'));
+  assert.equal(norm('معالج'),norm('Maalej'));
+  assert.notEqual(norm('معالج'),norm('معاليج'));
+  assert.notEqual(norm('معالجة'),norm('معالج'));
+  assert.equal(get('founder').ar,'إحمد معالج');
+  assert.equal(get('b335').ar,'محمد نبيل محمد معالج');
+  assert.equal(get('b7').ar,'عبد القادر معالج');
+  assert(base.evidence.find(r=>r.key==='sfax1598').ar.includes('«مع أخي زوجته سعيد المعالج من صفاقس»'));
   historyView();for(const topic of ['said','trade','sheikhs','medina','waqf'])assert(main.innerHTML.includes('archive|'+topic))
  }
  verify();console.log('Verified all 3,897 rows in 17 collections in both languages, 12 uq/jd89 ID searches per language, Medina links, navigation and review flags.')

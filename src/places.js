@@ -7,7 +7,7 @@ const geoLink=(url,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+
 function geoOpen(actions=false){
  const reviewer=actions
   ?tr('GitHub repository maintainers review contributions.','يراجع المشرفون على مستودع GitHub المساهمات.')
-  :tr('Mohammed Maalej reviews contributions.','يراجع محمد المعالج المساهمات.');
+  :tr('Mohammed Maalej reviews contributions.','يراجع محمد معالج المساهمات.');
  return '<section class="geoOpen"><h3>'+tr('An open-source family project','مشروع عائلي مفتوح المصدر')+'</h3><p>'+tr('Anyone can contribute to the tree or archive. Share a public source, propose a correction or help improve the code.','يمكن لأي شخص المساهمة في الشجرة أو الأرشيف بإضافة مصدر علني أو اقتراح تصحيح أو تطوير الشيفرة.')+' '+reviewer+
  '</p><div>'+geoLink(geoRepo,tr('Source code on GitHub','الشيفرة على GitHub'))+geoLink(geoRepo+'/blob/main/CONTRIBUTING.md',tr('How to contribute','دليل المساهمة'))+'</div>'+
  (actions?'<p>'+tr('Public pull requests are for published sources and documented deceased adults. Keep information about living relatives and children private.','طلبات الدمج العلنيّة للمصادر المنشورة والبالغين المتوفّين الموثّقين فقط. حافظ على خصوصية معلومات الأحياء والأطفال.')+'</p><div>'+b('proposal',tr('Propose a historical member','اقتراح شخص متوفّى'),'link')+geoLink(geoRepo+'/tree/main/archive',tr('Contribute an archive source','إضافة مصدر للأرشيف'))+'</div>':'')+
@@ -16,21 +16,21 @@ function geoOpen(actions=false){
 function geoStats(){
  const countriesWithLinks=worldIndex.countries.filter(c=>geoPeople(c).linked).length;
  const unplaced=base.notables.filter(n=>!n.profile).length;
- return '<section class="geoStats"><div><h2>'+tr('Maalejs around the world','المعالج في العالم')+'</h2><p>'+tr('The archive covers '+worldIndex.countries.length+' countries. People in the tree have ties to '+countriesWithLinks+' of them. Among the public biographies, '+unplaced+' people have yet to be linked to a branch.','يغطي الأرشيف '+worldIndex.countries.length+' بلدًا ويرتبط أفراد الشجرة بـ'+countriesWithLinks+' منها. ومن بين أصحاب السير المنشورة لم نتبيّن بعد فرع '+unplaced+' شخصًا.')+'</p></div>'+b('view|Places',icon('pin',18)+tr('Explore countries','استكشف البلدان'),'solid')+'</section>'
+ return '<section class="geoStats"><div><h2>'+tr('Maalejs around the world','لقب معالج في العالم')+'</h2><p>'+tr('The archive covers '+worldIndex.countries.length+' countries. People in the tree have ties to '+countriesWithLinks+' of them. Among the public biographies, '+unplaced+' people have yet to be linked to a branch.','يغطي الأرشيف '+worldIndex.countries.length+' بلدًا ويرتبط أفراد الشجرة بـ'+countriesWithLinks+' منها. ومن بين أصحاب السير المنشورة لم نتبيّن بعد فرع '+unplaced+' شخصًا.')+'</p></div>'+b('view|Places',icon('pin',18)+tr('Explore countries','استكشف البلدان'),'solid')+'</section>'
 }
 // The shared place cards read the same Arabic summaries as the country map.
 const geoTranslations={
- 'Sfax':'كان لعبد المجيد المعالج حانوت بنهج الجامع الكبير في صفاقس. تتبّع منه فروع العائلة وأرسل ما جمعه من أسماء إلى أقاربه بتونس العاصمة.',
+ 'Sfax':'كان لعبد المجيد معالج حانوت بنهج الجامع الكبير في صفاقس. تتبّع منه فروع العائلة وأرسل ما جمعه من أسماء إلى أقاربه بتونس العاصمة.',
  'Sakiet Ezzit':'تولّى الشيخ علي مشيخة ساقية الزيت ثمّ خلفه ابنه صالح. وساعد لقاءان بأحد الأحفاد على تتبّع صلة فرع القيروان بهذه البلدة القريبة من صفاقس.',
  'Sakiet Eddaïer':'تبدأ شجرة ساقية الدائر بسعيد وأبنائه. وتدلّ علامتا الاستفهام بجانب سنتَي 1860 و1890 على أنّ العائلة لم تتثبّت من التاريخين.',
  'Kairouan':'قدم محمد بن سعيد بن منصور إلى القيروان مع أمّه فاطمة. تزوّج في صفاقس ثمّ في القيروان، حيث زاره قريبه محمود.',
  'Manouba':'درّس زهير بن أحمد بن عبد اللطيف اللغة الإنجليزية بمنّوبة.',
- 'Siliana':'تذكر ملاحظة على شجرة فرع علي أنّ محمد المعالج تولّى خطّة والي سليانة ورئاسة بلدية ساقية الزيت.',
+ 'Siliana':'تذكر ملاحظة على شجرة فرع علي أنّ محمد معالج تولّى خطّة والي سليانة ورئاسة بلدية ساقية الزيت.',
  'Sousse':'ورد اسم سوسة بجانب اسمَي أحمد وابن أخيه الصادق في شجرة العائلة. ولم يحدّد الكتاب تاريخ صلتهما بالمدينة.',
  'M’saken':'تذكر ملاحظة عن بنات أحمد أنّ المكّي بوزمولة، زوج عروسية، أصيل مساكن.',
- 'Amiens':'نال عبد اللطيف المعالج من فرع منصور الدكتوراه في الاقتصاد بأميانس. ويذكر الكتاب أنّه كان أستاذًا جامعيًّا ومدير بنك في تونس العاصمة.',
- 'Germany':'درس رشيد المعالج الطبّ في ألمانيا ومارسه فيها أربعين سنة ثمّ استقرّ بصفاقس بعد تقاعده. ولم يحدّد الكتاب المدينة الألمانية.',
- 'Medina':'يذكر كتاب العائلة أنّ الحاج محمد المعالج انتقل إلى المدينة المنوّرة سنة 1932، فخلفه الشيخ علي في مشيخة ساقية الزيت.',
+ 'Amiens':'نال عبد اللطيف معالج من فرع منصور الدكتوراه في الاقتصاد بأميانس. ويذكر الكتاب أنّه كان أستاذًا جامعيًّا ومدير بنك في تونس العاصمة.',
+ 'Germany':'درس رشيد معالج الطبّ في ألمانيا ومارسه فيها أربعين سنة ثمّ استقرّ بصفاقس بعد تقاعده. ولم يحدّد الكتاب المدينة الألمانية.',
+ 'Medina':'يذكر كتاب العائلة أنّ الحاج محمد معالج انتقل إلى المدينة المنوّرة سنة 1932، فخلفه الشيخ علي في مشيخة ساقية الزيت.',
  'El Hamma':'تروي العائلة أنّ طبيبًا نزل بالحامّة في طريقه من الحجاز إلى صفاقس. ولا يقدّم الكتاب وثيقة تؤكّد هذه الرواية.',
  'Al Mualla':'أثار اسم هذا الحيّ من عدن تساؤلات عن صلته بلقب العائلة. ولم تثبت هذه الصلة.',
  'Cairo':'اجتمع ناشرون من أنحاء العالم العربي في الدورة الثالثة والخمسين لمعرض القاهرة الدولي للكتاب سنة 2022. وعقد اتّحاد الناشرين العرب جمعيّته العمومية في القاهرة يوم 31 جانفي.'
@@ -218,7 +218,7 @@ function geoHistory(){
  const highlights=[
   ['Sfax',1885,'Sfax','صفاقس',
    'Historian Abdelwahed Mekni counted forty Maalej households in Sfax from records compiled in 1885 and revised in 1890.',
-   'أحصى المؤرّخ عبد الواحد المكني أربعين أسرة من عائلة المعالج بصفاقس اعتمادًا على وثائق أُعدّت سنة 1885 ونُقّحت سنة 1890.'],
+   'أحصى المؤرّخ عبد الواحد المكني أربعين أسرة من عائلة معالج بصفاقس اعتمادًا على وثائق أُعدّت سنة 1885 ونُقّحت سنة 1890.'],
   ['Kairouan',1900,'Kairouan','القيروان',
    'Mohamed ben Saïd ben Mansour went to Kairouan with his mother Fatma. A visit to Sfax years later reunited him with his relatives.',
    'قدم محمد بن سعيد بن منصور إلى القيروان مع أمّه فاطمة. وبعد سنوات زار صفاقس والتأم شمله بأقاربه.'],
@@ -240,7 +240,7 @@ function geoView(){
  const checks=countries.filter(c=>c.register).length;
  main.innerHTML='<div class="geoShell" dir="'+direction()+'"><div class="overline">'+oliveSprig()+tr('Places','الأماكن')+oliveSprig()+'</div><h1>'+tr('From Sfax to the world','من صفاقس إلى العالم')+'</h1>'+
  '<p class="geoIntro">'+tr('The family archive connects people in the tree to '+linked+' countries through travel, study and work. Including other mentions of the Maalej name, the map covers '+countries.length+' countries.',
- 'يوثّق أرشيف العائلة صلات أشخاص في الشجرة بـ'+linked+' بلدان من خلال السفر والدراسة والعمل. وتشمل الخريطة '+countries.length+' بلدًا عند احتساب المواضع الأخرى التي ورد فيها لقب المعالج.')+'</p>'+
+ 'يوثّق أرشيف العائلة صلات أشخاص في الشجرة بـ'+linked+' بلدان من خلال السفر والدراسة والعمل. وتشمل الخريطة '+countries.length+' بلدًا عند احتساب المواضع الأخرى التي ورد فيها لقب معالج.')+'</p>'+
  '<div class="geoHero"><div id="geoMap"></div><section id="geoPreview" aria-live="polite"></section></div>'+
  geoHistory()+
  '<div class="geoHeading"><h2>'+tr('Country index','فهرس البلدان')+'</h2>'+b('geoCSV',icon('download',16)+tr('Download CSV','تنزيل CSV'),'soft')+'</div>'+
@@ -255,7 +255,7 @@ function geoView(){
  '<details class="geoMethod"><summary>'+tr('What the numbers mean','كيف نقرأ الأرقام؟')+'</summary><p>'+tr('We count each person once per country when the family book, biographies or other records identify the same person. The same person can appear in several countries. The records column counts selected public documents and publications, including collaborations. A country may have a family account and no separate public record.',
  'نحتسب الشخص مرّة واحدة في كل بلد متى ثبت تطابق هويّته في كتاب العائلة أو السِّيَر أو الوثائق الأخرى. وقد يرد الشخص نفسه في أكثر من بلد. يشمل عمود الوثائق منشورات ووثائق علنية مختارة، بما فيها الأعمال المشتركة. وقد ترد صلة بلد بالعائلة في الكتاب دون وثيقة علنية مستقلّة.')+'</p>'+
  '<p>'+tr('The optional register view shows where Maalej or Maâlej appears in a specified list. We divide matching entries by all entries in that register when both counts are available. These samples cannot tell us how many Maalejs live in each country. The CSV includes the sample definitions and sources for the countries shown.',
- 'يعرض خيار السجلّات نتائج البحث عن Maalej وMaâlej في قوائم محدّدة. نقسم عدد القيود المطابقة على مجموع قيود السجلّ عند توفّر العددين. ولا تبيّن هذه العيّنات عدد أفراد عائلة المعالج المقيمين في كلّ بلد. يشمل ملف CSV تعريف العيّنات ومصادرها للبلدان المعروضة.')+'</p>'+
+ 'يعرض خيار السجلّات نتائج البحث عن Maalej وMaâlej في قوائم محدّدة. نقسم عدد القيود المطابقة على مجموع قيود السجلّ عند توفّر العددين. ولا تبيّن هذه العيّنات عدد أفراد عائلة معالج المقيمين في كلّ بلد. يشمل ملف CSV تعريف العيّنات ومصادرها للبلدان المعروضة.')+'</p>'+
  '<div class="geoSources">'+geoLink(geoRepo+'/blob/main/REGISTERS.md',tr('Register sources and methods','مصادر السجلّات ومنهجيّة البحث'))+geoLink('https://www.naturalearthdata.com/',tr('Map · Natural Earth','الخريطة · Natural Earth'))+'</div></details>'+
  '<div class="geoEnd">'+b('view|History',icon('clock')+tr('Family history','تاريخ العائلة'),'soft')+b('contribute',icon('add')+tr('Share a family story','شارك قصّة عائليّة'),'solid')+'</div></div>';
  $('#geoFind').oninput=geoTable;

@@ -51,7 +51,7 @@ function makeGed(people,sources={},proof=typeof base==='undefined'?[]:base.proof
         overflow.push(s);
         return escape(chunks[0]+'…');
       }
-      return escape(chunks[0].replace(/ (Maalej|المعالج|Ayadi|عيادي|العيادي|Taktak|تقتق)$/,' /$1/'));
+      return escape(chunks[0].replace(/ (Maalej|(?:ال)?معالج|Ayadi|عيادي|العيادي|Taktak|تقتق)$/,' /$1/'));
     }
     if (en||ar) rows.push('1 NAME '+form(en||ar));
     if (en&&ar&&ar!==en) rows.push('2 TRAN '+form(ar),'3 LANG ar');
@@ -266,7 +266,7 @@ function makeGed(people,sources={},proof=typeof base==='undefined'?[]:base.proof
     cites(1,p);
   }
   if (usedArchive) {
-    rows.push('0 @ARCHIVE@ SOUR','1 TITL Maalej family archive / أرشيف عائلة المعالج');
+    rows.push('0 @ARCHIVE@ SOUR','1 TITL Maalej family archive / أرشيف عائلة معالج');
     textField(1,'NOTE','Search the archive by the entry ID in PAGE. / ابحث في الأرشيف بمعرّف الوثيقة الوارد في PAGE.');
   }
   rows.push('0 TRLR','');

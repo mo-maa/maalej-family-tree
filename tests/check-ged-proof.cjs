@@ -4,6 +4,13 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const {makeGed}=require('../src/ged.js');
 
+for(const surname of ['معالج','المعالج']){
+  const line=makeGed([{id:'sample',en:'Ahmed Maalej',ar:'أحمد '+surname}]);
+  assert(line.includes('1 NAME Ahmed /Maalej/\r\n2 TRAN أحمد /'+surname+'/'));
+  assert(line.includes('1 TITL شجرة عائلة المعالج'));
+}
+assert(makeGed([{id:'other',en:'Mohamed Maalej',ar:'محمد معاليج'}]).includes('2 TRAN محمد معاليج\r\n'));
+
 const people=[
   {id:'parent',en:'Parent',page:12},
   {id:'one',parent:'parent',en:'One',page:12,born:'1900',references:['notice']},

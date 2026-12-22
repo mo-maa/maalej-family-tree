@@ -22,7 +22,7 @@ function grandFamily(){
 }
 function collaborationLink(){
  const i=base.notables.findIndex(n=>n.en==='Ramzi Maalej');
- return i<0?'':b('showFigure|'+i,icon('book',16)+tr('2015 paper with Ramzi Maalej','بحث مع رمزي المعالج سنة 2015')+icon('right',14),'branchbtn researchBtn')
+ return i<0?'':b('showFigure|'+i,icon('book',16)+tr('2015 paper with Ramzi Maalej','بحث مع رمزي معالج سنة 2015')+icon('right',14),'branchbtn researchBtn')
 }
 function memorialText(){
  return '<section class="life remembrance" dir="'+direction()+'"><div class="lifeRole">'+tr('Writer and journalist · Sfax','كاتب وإعلامي · صفاقس')+'</div>'+
@@ -71,7 +71,7 @@ function chooseField(field){
 }
 function peopleDirectory(){
  const count=base.notables.length,known=base.notables.filter(n=>n.profile).length;
- main.innerHTML='<div dir="'+direction()+'" class="library publicLibrary">'+bookHeading('Sfax · Lives and work','صفاقس · سير وأعمال','Notable Maalejs','أعلام المعالج')+
+ main.innerHTML='<div dir="'+direction()+'" class="library publicLibrary">'+bookHeading('Sfax · Lives and work','صفاقس · سير وأعمال','Notable Maalejs','أعلام بلقب معالج')+
  '<p class="publicIntro">'+tr('Of '+count+' public biographies, '+known+' link to profiles in the tree. The remaining '+(count-known)+' share the surname. Their family connections need evidence.','من بين '+count+' سيرة، ترتبط '+known+' بملفّات في الشجرة. ويشترك الباقون في اللقب، وما زلنا نبحث عمّا يثبت القرابة.')+b('browsePublic',tr('Browse all '+count,'تصفّح السير الـ'+count)+icon('down',15),'jumpIndex')+'</p>'+
  '<section class="peopleIndex"><div class="queryRow"><label class="finder">'+icon('search',19)+'<input type="search" dir="auto" id="peopleFinder" aria-label="'+tr('Search public profiles','البحث في السير')+'" value="'+esc(publicQuery)+'" placeholder="'+tr('Search names, places or professions','ابحث بالاسم أو المكان أو المهنة')+'"></label>'+b('publicCSV',icon('download',16)+tr('Directory · CSV','الدليل · CSV'),'soft')+'</div>'+
  '<nav id="publicShelves" class="shelves"></nav><div id="publicCount" class="indexNote" role="status"></div><div class="figureGrid"></div></section>'+publicMemorial()+
@@ -94,7 +94,7 @@ function viewPressPhoto(index){
  const n=base.notables[index];if(!n?.pressPhoto)return;
  const source=[n,...(n.extra||[])][n.credit];
  modal='pressPhoto';
- const title=n.groupPhoto?tr('Ceremony honoring Fatma Maalej','تكريم فاطمة المعالج'):publicName(n);
+ const title=n.groupPhoto?tr('Ceremony honoring Fatma Maalej','تكريم فاطمة معالج'):publicName(n);
  dialog('<div dir="'+direction()+'"><div class="row between"><h3>'+esc(title)+'</h3>'+round('cancel','close','Close')+'</div><img class="pressPrint" alt="'+esc(title)+'" src="'+images.x[n.pressPhoto]+'"><div class="docActions">'+referenceLink(source)+'<small dir="auto">'+esc(source.locator)+'</small></div></div>','pressStory')
 }
 function compareFigure(index){

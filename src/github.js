@@ -87,7 +87,7 @@ function githubProposal(){
  const clean=s=>s.trim().normalize('NFC');
  // Match the comparisons in src/members.py without treating estimates as exact years.
  const plain=s=>s.normalize('NFKD').toLowerCase().replace(/[\p{M}ـ]/gu,'').replace(/[ىئ]/g,'ي').replace(/ة/g,'ه').replace(/ٱ/g,'ا');
- const folded=s=>plain(s).replace(/[^\p{L}]/gu,'').replace(/^(.+)(?:maalej|المعالج)$/,'$1');
+ const folded=s=>plain(s).replace(/\s+معالج\s*$/u,'').replace(/[^\p{L}]/gu,'').replace(/^(.+)(?:maalej|المعالج)$/,'$1');
  const getYear=s=>/^\d{4}$/.test(s)?Number(s):0;
  function issues(){
   const {en,ar,born,died}=draft;

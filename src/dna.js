@@ -20,7 +20,7 @@ function dnaView(){
  tr('A haplogroup is a branch of the human family tree. On the Y chromosome, a change inherited by successive generations can mark a new branch. The letter '+dnaName('E')+' names the larger group. '+dnaName('M183')+' identifies one of the genetic markers within it.',
  'السلالة الوراثيّة فرع من شجرة البشر. وحين تتوارث الأجيال تغيّرًا في الكروموسوم '+dnaName('Y')+' قد يصبح علامة تميّز فرعًا جديدًا. يشير الحرف '+dnaName('E')+' إلى السلالة الكبرى، ويرمز '+dnaName('M183')+' إلى إحدى العلامات الوراثيّة فيها.')+'</p>'+
  '<p>'+tr('People with different surnames can share this marker, and two Maalej families can belong to different paternal branches. The marker alone cannot identify a shared ancestor or tell us how closely two people are related.',
- 'قد يتشارك أشخاص من عائلات مختلفة هذه العلامة، وقد تنتمي أسرتان تحملان لقب المعالج إلى سلالتين أبويّتين مختلفتين. ولا تكفي العلامة وحدها لتحديد اسم الجدّ المشترك أو درجة القرابة بين شخصين.')+'</p>'+
+ 'قد يتشارك أشخاص من عائلات مختلفة هذه العلامة، وقد تنتمي أسرتان تحملان لقب معالج إلى سلالتين أبويّتين مختلفتين. ولا تكفي العلامة وحدها لتحديد اسم الجدّ المشترك أو درجة القرابة بين شخصين.')+'</p>'+
  '<div class="docActions">'+dnaSource(ancestryLink,tr('MedlinePlus Genetics · Ancestry testing','ميدلاين بلس · فحوص الأنساب'))+dnaSource(dnaStandards,tr('Genetic Genealogy Standards · §15','معايير علم الأنساب الوراثي · البند 15'))+'</div></section>'+
  evidenceTable()+deepTime()+yemenChapter()+familyPath()+
  '<div class="mapCredits">'+tr('Relief from Mapzen Terrain Tiles. Boundaries from Natural Earth.','تضاريس من Mapzen Terrain Tiles وحدود من Natural Earth.')+

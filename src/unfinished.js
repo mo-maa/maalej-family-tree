@@ -2,27 +2,27 @@
 const openQuestions=[
  {key:'father',person:'founder',art:'q71',page:71,records:[2,4],pages:[5,8],
   period:['Sfax · 18th century','صفاقس · القرن الثامن عشر'],
-  title:['Where did Ahmed Maalej come from?','من أين جاء جدّنا إحمد المعالج؟'],
+  title:['Where did Ahmed Maalej come from?','من أين جاء جدّنا إحمد معالج؟'],
   context:['The book’s foreword names the copyist of an 1828 manuscript as Mohamed, son of Haj Mohamed, grandson of Ahmed. We have yet to see that manuscript. An 1873 copy of Haj M’hamed’s death record gives us the same father and son. Neither source names Ahmed’s parents or his birthplace.',
-   'يذكر تقديم الكتاب أن ناسخ مخطوط سنة 1828 هو محمد بن الحاج محمد بن إحمد المعالج. ولم نعاين المخطوط بعد. وفي نسخة من حجّة وفاة الحاج امحمد استُخرجت سنة 1873 نجد اسم أبيه إحمد مرّة أخرى. ولا يذكر أيّ من المصدرين أبوَي إحمد أو مكان مولده.'],
+   'يذكر تقديم الكتاب أن ناسخ مخطوط سنة 1828 هو محمد بن الحاج محمد بن إحمد معالج. ولم نعاين المخطوط بعد. وفي نسخة من حجّة وفاة الحاج امحمد استُخرجت سنة 1873 نجد اسم أبيه إحمد مرّة أخرى. ولا يذكر أيّ من المصدرين أبوَي إحمد أو مكان مولده.'],
   trail:['Some relatives recall a journey from the Hejaz through El Hamma. Others speak of Yemen. We have yet to find a document that connects Ahmed to either account.',
    'تتوارث بعض الأسر رواية عن القدوم من الحجاز مرورًا بالحامّة، وتروي أخرى أنّ الأصل من اليمن. ما زلنا نبحث عن وثيقة تربط إحمد بإحدى الروايتين.'],
-  seek:['Look for an early marriage contract or the deed establishing Haj M’hamed’s endowment. Does it give Ahmed’s father’s name or a place of origin? Maalej and Mualij are both spellings of المعالج.',
-   'ابحثوا في عقود الزواج القديمة أو في رسم تحبيس الحاج امحمد. هل يرد اسم والد إحمد أو موطنه؟ قد يُكتب لقب المعالج بالحروف اللاتينية بصيغتَي Maalej وMualij.'],
+  seek:['Look for an early marriage contract or the deed establishing Haj M’hamed’s endowment. Does it give Ahmed’s father’s name or a place of origin? Maalej and Mualij are both spellings of معالج.',
+   'ابحثوا في عقود الزواج القديمة أو في رسم تحبيس الحاج امحمد. هل يرد اسم والد إحمد أو موطنه؟ قد يُكتب لقب معالج بالحروف اللاتينية بصيغتَي Maalej وMualij.'],
   caption:['Haj M’hamed’s death record, copied in 1873','حجّة وفاة الحاج امحمد، نسخة سنة 1873'],
-  subject:['Ahmed Maalej','إحمد المعالج'],
+  subject:['Ahmed Maalej','إحمد معالج'],
   prompt:['Share a clue about Ahmed','شارك بمعلومة عن إحمد']},
  {key:'medina',person:'b10',art:'p31',page:31,records:[],pages:[9,31,32,34],
   period:['Sakiet Ezzit · 1932','ساقية الزيت · 1932'],
   title:['What became of the sheikh in Medina?','ماذا حلّ بالشيخ في المدينة المنوّرة؟'],
   context:['The family history dates Haj Mohamed Maalej’s departure to 1932. His successor in Sakiet Ezzit, Ali, was both his sister’s son and his daughter’s husband.',
-   'يؤرّخ كتاب العائلة هجرة الحاج محمد المعالج إلى المدينة المنوّرة بسنة 1932. وخلفه في المشيخة علي، ابن أخته وزوج ابنته.'],
+   'يؤرّخ كتاب العائلة هجرة الحاج محمد معالج إلى المدينة المنوّرة بسنة 1932. وخلفه في المشيخة علي، ابن أخته وزوج ابنته.'],
   trail:['Haj Mohamed’s son bore the same name. To identify the traveller, look for his father’s name, Ahmed, or a mention of his daughter Aïchoucha. Where did he stay in Medina, and did he ever return?',
    'كان للحاج محمد ابن يحمل اسمه. ولتمييز المسافر نبحث عن اسم أبيه إحمد أو ذكر ابنته عيشوشة. أين أقام في المدينة وهل عاد إلى تونس؟'],
   seek:['Do you have a letter sent from Medina after 1932, a postmarked envelope or a recollection of his journey? A date, a neighbourhood or the name of a host would help us follow his story.',
    'هل بقيت لديكم رسالة من المدينة المنوّرة بعد سنة 1932، أو ظرف يحمل ختم البريد، أو رواية عن رحلته؟ قد يساعدنا تاريخ أو اسم حيّ أو اسم مَن استضافه على تتبّع أخباره.'],
   caption:['Haj Mohamed appears beneath Sheikh Ahmed on the left of the chart','يظهر اسم الحاج محمد تحت اسم الشيخ إحمد في يسار المشجّرة'],
-  subject:['Haj Mohamed Maalej','الحاج محمد المعالج'],
+  subject:['Haj Mohamed Maalej','الحاج محمد معالج'],
   prompt:['Share a clue about the sheikh','شارك بمعلومة عن الشيخ']}
 ];
 // Keep the original packet keys readable when an archivist opens an earlier submission.
@@ -109,7 +109,7 @@ async function familyPicture(file){
 }
 function ufModal(title,content){
  modal='familyRequest';
- dialog('<div dir="'+direction()+'" role="dialog" aria-modal="true" aria-labelledby="ufHeading"><div class="row between"><small>'+tr('Maalej family archive','أرشيف آل المعالج')+'</small>'+round('cancel','close','Close')+'</div><h2 id="ufHeading" tabindex="-1">'+title+'</h2>'+content+'</div>','ufModal');
+ dialog('<div dir="'+direction()+'" role="dialog" aria-modal="true" aria-labelledby="ufHeading"><div class="row between"><small>'+tr('Maalej family archive','أرشيف آل معالج')+'</small>'+round('cancel','close','Close')+'</div><h2 id="ufHeading" tabindex="-1">'+title+'</h2>'+content+'</div>','ufModal');
  $('#ufHeading').focus({preventScroll:true});
  veil.querySelector('.ufModal').onkeydown=e=>{
   if(e.key!=='Tab')return;
@@ -204,7 +204,7 @@ function ufPreview(item,compose){
  $('#ufSave').onclick=()=>{
   familyPacketDownload(item,'Maalej-private-review');
   const receipt=$('#ufReceipt');
-  receipt.innerHTML='<p>'+tr('Send the downloaded JSON file privately to Mohammed Maalej using a channel you already trust. This site has not received it. Only the family archivist can publish a change.','أرسل ملف JSON الذي نزّلته إلى محمد المعالج عبر وسيلة خاصة تثق بها. لم يتلقّ الموقع الملف. يتولّى المشرف على الأرشيف وحده نشر التعديلات.')+'</p>'+b('cancel',tr('Done','تمّ'),'soft');
+  receipt.innerHTML='<p>'+tr('Send the downloaded JSON file privately to Mohammed Maalej using a channel you already trust. This site has not received it. Only the family archivist can publish a change.','أرسل ملف JSON الذي نزّلته إلى محمد معالج عبر وسيلة خاصة تثق بها. لم يتلقّ الموقع الملف. يتولّى المشرف على الأرشيف وحده نشر التعديلات.')+'</p>'+b('cancel',tr('Done','تمّ'),'soft');
   receipt.scrollIntoView({block:'nearest'})
  }
 }

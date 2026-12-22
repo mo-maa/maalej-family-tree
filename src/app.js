@@ -145,7 +145,7 @@ function chrome(){
  document.documentElement.lang=lang;
  const id=get(focusID);
  let center=view==='Artifacts'?options('filter',['Gallery','Index'],filter):view==='Timeline'?options('time',['Births','Deaths','Stories'],timeMode):view==='Tree'&&id?b('focus|',icon('return')+tr(' All branches',' كلّ الفروع'),'pill'):homeToggle();
- topbar.innerHTML='<div class="upperleft">'+b('menu|family',crest()+'<i>'+tr('Maalej Family','آل المعالج')+'</i>'+icon('down',13),'brand pill','Family branches and downloads')+'</div><div class="middle">'+center+'</div><div class="upperright">'+b('lang',lang==='ar'?'EN':'عربي','pill lang','Switch chart and profile names between Arabic and Latin script')+b('search',icon('search',19)+'<span>'+tr('Search','بحث')+'</span><kbd>⌘ K</kbd>','pill search','Search people')+b('contribute',icon('add',20),'pill circle',tr('Contribute to the tree','ساهم في الشجرة'))+'</div>';
+ topbar.innerHTML='<div class="upperleft">'+b('menu|family',crest()+'<i>'+tr('Maalej Family','آل معالج')+'</i>'+icon('down',13),'brand pill','Family branches and downloads')+'</div><div class="middle">'+center+'</div><div class="upperright">'+b('lang',lang==='ar'?'EN':'عربي','pill lang','Switch chart and profile names between Arabic and Latin script')+b('search',icon('search',19)+'<span>'+tr('Search','بحث')+'</span><kbd>⌘ K</kbd>','pill search','Search people')+b('contribute',icon('add',20),'pill circle',tr('Contribute to the tree','ساهم في الشجرة'))+'</div>';
  let count=id?id.height-1:maxDepth;
  let gen=Math.min(depth,count);
  let controls=view==='Tree'?(isGraph()&&count?b('menu|depth',icon('layers')+'<span>'+gen+' <span class="long">'+tr('generation'+(gen===1?'':'s'),'أجيال')+'</span></span>'+icon('down',14),'pill','Visible generations'):'')+b('menu|chart',icon(treeLayouts[chart])+uiLabel(chart)+icon('down',14),'pill','Tree layout'):'';
@@ -181,7 +181,7 @@ function popup(which,el){
  btn('branches',icon('layers')+tr('Browse branches','تصفّح الفروع'))+
  btn('focus|',icon('fan')+tr('Full tree','الشجرة كاملة'),view==='Tree'&&!focusID)+'<hr>'+
  btn('view|History',icon('clock')+tr('Family history','تاريخ العائلة'),view==='History')+
- btn('view|People',icon('book')+tr('Notable Maalejs','أعلام المعالج'))+
+ btn('view|People',icon('book')+tr('Notable Maalejs','أعلام بلقب معالج'))+
  btn('view|Records',icon('book')+tr('Records','الوثائق'))+
  btn('restorations',icon('image')+tr('Photo restorations','الصور المرمّمة'))+'<hr>'+
  btn('contribute',icon('add')+tr('Contribute','شارك'))+
@@ -192,7 +192,7 @@ function popup(which,el){
  }else if(which==='depth'){
  let n=focusID?get(focusID).height-1:maxDepth;h='<small>'+uiLabel('Generations shown')+'</small>';for(let i=n;i>0;i--)h+=btn('depth|'+i,tr(i===n?'All '+n+' generations':i+' generation'+(i===1?'':'s'),(i===n?'الكلّ · ':'')+i+' أجيال'),i===Math.min(n,depth))
  }else if(which==='chart')h=Object.keys(treeLayouts).map(s=>btn('chart|'+s,icon(treeLayouts[s])+' '+uiLabel(s),s===chart)).join('');
- else if(which==='download')h='<small>'+uiLabel('Keep a copy')+'</small>'+btn('export|html',uiLabel('Interactive archive · HTML'))+(view==='Tree'&&focusID||view==='Mine'?btn('export|branch',tr('Selected branch · GEDCOM','الفرع المحدّد · GEDCOM')):'')+btn('export|ged',uiLabel('Full tree · GEDCOM'))+btn('export|csv',uiLabel('Name index · CSV'))+btn('guide',tr('Archives & letter · PDF','الأرشيف والطلب · PDF'))+btn('bib',tr('Records & sources · CSV','الوثائق والمصادر · CSV'))+btn('publicCSV',tr('Notable Maalejs · CSV','أعلام المعالج · CSV'))+btn('export|print',uiLabel('Print family summary'));
+ else if(which==='download')h='<small>'+uiLabel('Keep a copy')+'</small>'+btn('export|html',uiLabel('Interactive archive · HTML'))+(view==='Tree'&&focusID||view==='Mine'?btn('export|branch',tr('Selected branch · GEDCOM','الفرع المحدّد · GEDCOM')):'')+btn('export|ged',uiLabel('Full tree · GEDCOM'))+btn('export|csv',uiLabel('Name index · CSV'))+btn('guide',tr('Archives & letter · PDF','الأرشيف والطلب · PDF'))+btn('bib',tr('Records & sources · CSV','الوثائق والمصادر · CSV'))+btn('publicCSV',tr('Notable Maalejs · CSV','أعلام بلقب معالج · CSV'))+btn('export|print',uiLabel('Print family summary'));
  // The download submenu inherits the original button's edge.
  const anchor=menu.contains(el)?menuAnchor:el;
  if(!anchor)return;

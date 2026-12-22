@@ -103,7 +103,7 @@ const familyHistory=(()=>{
   ['introduction','Introduction','مقدّمة'],
   ['origins','What the elders said','روايات الكبار'],
   ['lineage','The paternal line','السلالة الأبويّة'],
-  ['early','Saïd of Sfax, 1598','سعيد المعالج سنة 1598'],
+  ['early','Saïd of Sfax, 1598','سعيد معالج سنة 1598'],
   ['family','Ahmed and the orchard','أحمد والجنان'],
   ['office','Forty households','أربعون أسرة'],
   ['journeys','The road to Medina','الطريق إلى المدينة'],
@@ -157,7 +157,7 @@ const familyHistory=(()=>{
   return '<div class="orchardHero" data-era="top"><div class="orchardHeading">'+
    '<div class="orchardPlace">'+oliveSprig()+tr('Sfax &nbsp; · &nbsp; Tunisia','صفاقس &nbsp; · &nbsp; تونس')+oliveSprig()+'</div>'+
    '<h1 id="storyTitle">'+tr('The Orchard on the Téniour Road','الجنان على ثنيّة تنيور')+'</h1>'+
-   '<p>'+tr('A history of the Maalej of Sfax','من تاريخ آل المعالج في صفاقس')+'</p>'+
+   '<p>'+tr('A history of the Maalej of Sfax','من تاريخ آل معالج في صفاقس')+'</p>'+
    '<div class="orchardBy"><time datetime="2026-12-22">'+tr('December 22, 2026','22 ديسمبر 2026')+'</time></div>'+
    '</div><figure class="orchardPlates"><div>'+
    b('media|q52','<img fetchpriority="high" src="'+(images.x.colour3||images.x.q52)+'" alt="'+photo+'">','harvestPlate',tr('Open original photograph','عرض الصورة الأصليّة'))+
@@ -185,14 +185,14 @@ const familyHistory=(()=>{
  function households(){
   const source=base.evidence.find(r=>r.url?.includes('AAlexandrina-036191/page/n169/')||r.locator?.includes('AAlexandrina-036191/page/n169/'));
   const list=[
-   ['Kharrat','الخرّاط',50],['Maalej','المعالج',40],['Zouari','الزواري',40],['Kammoun','كمّون',30],['Triki','التريكي',30],
+   ['Kharrat','الخرّاط',50],['Maalej','معالج',40],['Zouari','الزواري',40],['Kammoun','كمّون',30],['Triki','التريكي',30],
    ['Ayadi','العيّادي',25],['Damak','دمّق',25],['Fakhfakh','الفخفاخ',25],['Fourati','الفراتي',19],['Cheikhrouhou','شيخ روحه',15],
    ['Mnif','منيف',15],['Smaoui','السماوي',15],['Chaabouni','الشعبوني',12],['Charfi','الشرفي',10],['Megdiche','مقديش',10],
    ['Siala','سيالة',10],['Mezghanni','المزغنّي',9],['Sellami','السلامي',8],['Zahhaf','الزحّاف',8],['Zribi','الزريبي',5]
   ];
   return graphic(tr('401 households in 20 families of Sfax','401 أسرة من عشرين عائلة صفاقسيّة'),
    list.map(([en,ar,n])=>bar(tr(en,ar),n,n*2,en==='Maalej')).join(''),
-   tr('The Maalej and Zouari families shared second place. French Residency count of 1885, revised in 1890. ','تقاسم آل المعالج وآل الزواري المرتبة الثانية. إحصاء الإقامة الفرنسيّة لسنة 1885، نُقّح سنة 1890. ')+
+   tr('The Maalej and Zouari families shared second place. French Residency count of 1885, revised in 1890. ','تقاسم آل معالج وآل الزواري المرتبة الثانية. إحصاء الإقامة الفرنسيّة لسنة 1885، نُقّح سنة 1890. ')+
    (source?b('recordPage|'+source.index,tr('Mekni, 1996 · Table 37','المكني، 1996 · الجدول 37'),'storyName'):''),'householdChart')
  }
  function diagram(){
@@ -210,8 +210,8 @@ const familyHistory=(()=>{
    node('b2','M’hamed the merchant','امحمد التاجر','Possible copyist of the 1828 manuscript','لعلّه ناسخ مخطوط سنة 1828',
     node('b13','Mohamed','محمد','Line of Sheikhs Ali and Salah','من نسله الشيخان علي وصالح')+
     node('b3','Sheikh Ahmed','الشيخ أحمد','Possibly the sheikh of 1878. Father of Haj Mohamed ben Ahmed.','لعلّه شيخ سنة 1878، والد الحاج محمد بن أحمد.'));
-  const trunk=node('founder','Ahmed Maalej','أحمد المعالج','Born around 1730 or 1740','وُلد نحو 1730 أو 1740',
-   node('root1','Haj M’hamed','الحاج امحمد','The endower, husband of Khadija Maalej and Aouicha Ayadi. Died by early 1845.','المحبّس، زوج خديجة المعالج وعويشة العيّادي. توفّي بحلول مطلع 1845.',family));
+  const trunk=node('founder','Ahmed Maalej','أحمد معالج','Born around 1730 or 1740','وُلد نحو 1730 أو 1740',
+   node('root1','Haj M’hamed','الحاج امحمد','The endower, husband of Khadija Maalej and Aouicha Ayadi. Died by early 1845.','المحبّس، زوج خديجة معالج وعويشة العيّادي. توفّي بحلول مطلع 1845.',family));
   return '<figure class="claimTree"><h3>'+tr('Four generations, one orchard','أربعة أجيال وجنان واحد')+'</h3>'+
    '<ul>'+trunk+'</ul><p>'+tr('In 1873 Mohamed Taïeb challenged Saïd’s sale. The margin appears to record a dismissal in 1876.','اعترض محمد الطيب على بيع عمّه سعيد سنة 1873. ويبدو أنّ الهامش يسجّل إسقاط الدعوى سنة 1876.')+'</p>'+
    '<figcaption>'+tr('The two parties appear in blue. Selected descendants from the family book.','طرفا الدعوى باللون الأزرق. فروع مختارة من كتاب العائلة.')+
@@ -234,7 +234,7 @@ const familyHistory=(()=>{
  function evidence(){
   const row=base.evidence.find(r=>r.key==='sfax1598');
   return '<figure class="orchardExcerpt"><a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer">'+
-   '<img loading="lazy" width="1620" height="317" src="'+images.x.said1598+'" alt="'+tr('Saïd Maalej of Sfax in the printed text','سعيد المعالج من صفاقس في النصّ المطبوع')+'"></a>'+
+   '<img loading="lazy" width="1620" height="317" src="'+images.x.said1598+'" alt="'+tr('Saïd Maalej of Sfax in the printed text','سعيد معالج من صفاقس في النصّ المطبوع')+'"></a>'+
    '<blockquote lang="ar" dir="rtl">«سعيد المعالج من صفاقس»</blockquote><figcaption>'+
    tr('Ibn ʿAẓẓūm, <cite>Kitāb al-Ajwiba</cite> · Vol. 10, p. 307','ابن عظّوم، كتاب الأجوبة · ج 10، ص 307')+'</figcaption></figure>'+
    tools(b('recordPage|'+row.index,icon('book',16)+tr('The 1598 record','وثيقة سنة 1598'),'link'),trail('said'),proofDesk.trail('said'))
@@ -246,7 +246,7 @@ const familyHistory=(()=>{
    section('origins',paras('origins')+notes([5,8,10]))+
    section('lineage',paras('lineage',1,2)+paternalChart()+paras('lineage',2))+
    section('early',paras('early',1,3)+evidence()+paras('early',3)+
-    '<p class="readingNote">'+tr('No document yet links Saïd of Sfax to Ahmed, the earliest named ancestor of this branch.','لم تثبت بعد صلة نسب بين سعيد المعالج من صفاقس وأحمد، أقدم جدّ معروف بالاسم في هذا الفرع.')+'</p>'+
+    '<p class="readingNote">'+tr('No document yet links Saïd of Sfax to Ahmed, the earliest named ancestor of this branch.','لم تثبت بعد صلة نسب بين سعيد معالج من صفاقس وأحمد، أقدم جدّ معروف بالاسم في هذا الفرع.')+'</p>'+
     tools(sfaxLink(),trail('trade'),pageLink(40)))+
    section('family',paras('family',1,3)+'<div data-era="documents">'+
     scan(71,'The claim and its marginal note.','نصّ الدعوى وما كُتب بهامشها.','deedInset')+paras('family',3,6)+
@@ -254,7 +254,7 @@ const familyHistory=(()=>{
     diagram()+paras('family',6)+tools(
      proofDesk.trail('ahmed'),orchard?b('recordPage|'+orchard.index,icon('book',15)+tr('Orchard records','وثائق الجنان'),'link'):'')+notes([5,8,9,12,71,72]))+
    section('office',paras('office',1,3)+
-    '<figure class="orchardExcerpt"><img loading="lazy" width="1020" height="381" src="'+images.x.sheikhs+'" alt="'+tr('Si Ahmed Maalej among the sheikhs of Sfax','سي أحمد المعالج ضمن مشايخ صفاقس')+'"><figcaption>'+
+    '<figure class="orchardExcerpt"><img loading="lazy" width="1020" height="381" src="'+images.x.sheikhs+'" alt="'+tr('Si Ahmed Maalej among the sheikhs of Sfax','سي أحمد معالج ضمن مشايخ صفاقس')+'"><figcaption>'+
     tr('State almanac · 1296 AH, page 101','تقويم الدولة · 1296 هـ، ص 101')+'</figcaption></figure>'+
     tools(documentArchive.flag(),trail('sheikhs'))+paras('office',3,4)+scan(38,'The walls of Sfax in a 1956 publication.','أسوار صفاقس في مؤلّف صدر سنة 1956.','wallInset')+
     paras('office',4,5)+households()+paras('office',5)+notes([9,40,41]))+

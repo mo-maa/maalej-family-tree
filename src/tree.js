@@ -6,7 +6,7 @@ const head=new Image();head.onload=()=>schedule();head.src=images.x.q1;
 function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(isGraph()&&canvas?.isConnected)draw()})}
 function startGraph(){
  main.innerHTML='<canvas aria-label="'+(tr('Family chart. Search for a name or open the index.','شجرة العائلة. ابحث عن اسم أو افتح الفهرس.'))+'"></canvas>';
- if(view==='Tree')main.insertAdjacentHTML('beforeend','<div class="pocket" hidden><div class="pocketTitle"><div dir="rtl" lang="ar">شجرة آل المعالج</div><small>'+fmt(people.length)+tr(' profiles',' ملفًّا')+' &nbsp; · &nbsp; '+roots.length+tr(' family branches',' فرعًا')+'</small></div>'+b('branches',crest()+'<span>'+tr('Browse branches','تصفّح الفروع')+'</span>'+icon('right',15),'pocketAuthor')+'</div>');
+ if(view==='Tree')main.insertAdjacentHTML('beforeend','<div class="pocket" hidden><div class="pocketTitle"><div dir="rtl" lang="ar">شجرة آل معالج</div><small>'+fmt(people.length)+tr(' profiles',' ملفًّا')+' &nbsp; · &nbsp; '+roots.length+tr(' family branches',' فرعًا')+'</small></div>'+b('branches',crest()+'<span>'+tr('Browse branches','تصفّح الفروع')+'</span>'+icon('right',15),'pocketAuthor')+'</div>');
  if(chart==='Fan chart')main.insertAdjacentHTML('beforeend',b('page|16','<img alt="" src="'+images.t[16]+'"><span>'+tr('Original drawing','الرسم الأصلي')+'<small>'+tr('Page 16','الصفحة 16')+'</small></span>','originalFan'));
  canvas=$('canvas');ctx=canvas.getContext('2d');cam.k=1;fit();setPercent();activeTouches.clear();press=null;pinchDist=0;
  canvas.onwheel=e=>{e.preventDefault();zoomAt(Math.exp(clamp(-e.deltaY*(e.ctrlKey?.009:.002),-.45,.45)),e.clientX,e.clientY);tip.hidden=true};
@@ -159,7 +159,7 @@ function drawHub(k){
  if(src?.naturalWidth){let l=Math.min(src.naturalWidth,src.naturalHeight);ctx.drawImage(src,(src.naturalWidth-l)/2,(src.naturalHeight-l)*(p?.id==='b329'?.12:.34),l,l,-sz/2,yy-sz/2,sz,sz)}
  else if(p){ctx.fillStyle='#222121';ctx.font='500 '+sz*.5+'px Gara,Naskh';ctx.fillText(firstName(p)[0]||'',0,yy)}
  ctx.restore();let ty=yy+sz*.5,full=chart==='Wheel',ft=clamp(sz*.45,15,32);
- let text=p?name(p):lang==='ar'?'آل المعالج':'Maalej';
+ let text=p?name(p):lang==='ar'?'آل معالج':'Maalej';
  ctx.fillStyle='#1c1b18';ctx.font='500 '+ft+'px Gara,Naskh';ctx.fillText(text,0,ty+ft*.77,Math.max(63,r*(full?1.44:2.85)));
  if(!full||r>72){ctx.font='500 '+clamp(ft*.43,10,14)+'px DM,Naskh';ctx.fillStyle='#625f58';ctx.fillText(p?tr(fmt(p.size-1)+' descendant'+(p.size===2?'':'s'),'الذرّية · '+fmt(p.size-1)):tr('Sfax, Tunisia','صفاقس، تونس'),0,ty+ft*1.66)}
  ctx.restore()

@@ -10,10 +10,10 @@ const firstName=(p,language=lang)=>language==='ar'?(p.givenAr||p.ar||p.en):(p.gi
 const tr=(en,ar)=>lang==='ar'?ar:en;
 function familyCredit(detail=false,subject=null){
  if(!detail)return b('account',icon('book',15)+tr(' Family account',' رواية العائلة'),'link');
- let text=tr('Mohammed Nabil Mohammed Maalej identified himself as Mohamed Amine (محمد أمين) on page 32.','أكّد محمد نبيل محمد المعالج أنّه المذكور باسم محمد أمين في الصفحة 32.');
+ let text=tr('Mohammed Nabil Mohammed Maalej identified himself as Mohamed Amine (محمد أمين) on page 32.','أكّد محمد نبيل محمد معالج أنّه المذكور باسم محمد أمين في الصفحة 32.');
  if(subject?.id===base.me)text+=tr(' Mohammed also supplied his birthplace, birth year, degrees, role at Microsoft and WinHEC 2026 speaker credit.',' وقدّم محمد أيضًا معلومات عن مكان ولادته وسنتها وشهادتيه وعمله في مايكروسوفت ومشاركته متحدّثًا في مؤتمر WinHEC 2026.');
  if(subject?.id==='b7')text=tr('Mohammed identified Abdelkader as the brother of his grandfather Mohammed. The chart gives their father as Ahmed.','أكّد محمد أنّ عبد القادر هو شقيق جدّه محمد. وتسجّل الشجرة إحمد والداً لهما.');
- else if(subject&&!fatherBranch(subject))text=tr('Mohammed Nabil Mohammed Maalej supplied family details for this profile. The original branch appears on page 32.','قدّم محمد نبيل محمد المعالج معلومات عن هذه الصلة العائلية. يظهر الفرع الأصلي في الصفحة 32.');
+ else if(subject&&!fatherBranch(subject))text=tr('Mohammed Nabil Mohammed Maalej supplied family details for this profile. The original branch appears on page 32.','قدّم محمد نبيل محمد معالج معلومات عن هذه الصلة العائلية. يظهر الفرع الأصلي في الصفحة 32.');
  return '<h3 dir="auto">'+tr('Family account','رواية العائلة')+'</h3><p dir="auto">'+text+'</p>'+pageLink(32);
 }
 function myAccount(){
@@ -28,7 +28,7 @@ function myAccount(){
 function ancestry(){
  const fam=get('protected003').family;
  let rows=fam.map((p,i)=>'<div class="ancestor '+(p.id==='b329'?'branchRoot':'')+'"><small>'+String(i+1).padStart(2,'0')+'</small>'+b('person|'+p.id,'<span dir="auto">'+esc(firstName(p))+'</span><em dir="auto">'+esc(firstName(p,lang==='en'?'ar':'en'))+'</em>','lineName')+(p.page?pageLink(p.page):b('account',tr('Family','العائلة'),'link'))+'</div>').join('');
- panelBase('<h2 dir="auto">'+tr('Ten generations','عشرة أجيال')+'</h2><p dir="auto">'+tr('This line runs from Ahmed Maalej, born around 1740, to Nabil’s grandson. Nabil is in the eighth generation and his son Mohammed in the ninth.','يمتدّ هذا النسب من إحمد المعالج، المولود نحو سنة 1740، إلى حفيد نبيل. ويظهر نبيل في الجيل الثامن وابنه محمد في الجيل التاسع.')+'</p><div class="ancestors">'+rows+'</div>'+b('view|Records',icon('book')+tr('Before Ahmed · Records','قبل إحمد · الوثائق'),'soft wide')+'<h3 dir="auto">'+tr('Mohammed’s name in the book','اسم محمد في الكتاب')+'</h3><p dir="auto">'+tr('On page 32, Mohammed Nabil Mohammed Maalej appears as Mohamed Amine (محمد أمين), son of Nabil and grandson of Mohammed.','ورد اسم محمد نبيل محمد المعالج في الصفحة 32 باسم محمد أمين، ابن نبيل وحفيد محمد.')+'</p>'+pageLink(32),'<small>'+tr('Paternal line','النسب من جهة الأب')+'</small>')
+ panelBase('<h2 dir="auto">'+tr('Ten generations','عشرة أجيال')+'</h2><p dir="auto">'+tr('This line runs from Ahmed Maalej, born around 1740, to Nabil’s grandson. Nabil is in the eighth generation and his son Mohammed in the ninth.','يمتدّ هذا النسب من إحمد معالج، المولود نحو سنة 1740، إلى حفيد نبيل. ويظهر نبيل في الجيل الثامن وابنه محمد في الجيل التاسع.')+'</p><div class="ancestors">'+rows+'</div>'+b('view|Records',icon('book')+tr('Before Ahmed · Records','قبل إحمد · الوثائق'),'soft wide')+'<h3 dir="auto">'+tr('Mohammed’s name in the book','اسم محمد في الكتاب')+'</h3><p dir="auto">'+tr('On page 32, Mohammed Nabil Mohammed Maalej appears as Mohamed Amine (محمد أمين), son of Nabil and grandson of Mohammed.','ورد اسم محمد نبيل محمد معالج في الصفحة 32 باسم محمد أمين، ابن نبيل وحفيد محمد.')+'</p>'+pageLink(32),'<small>'+tr('Paternal line','النسب من جهة الأب')+'</small>')
 }
 
 function oliveSprig(){
@@ -54,7 +54,7 @@ function personalTree(){
  main.classList.add('personal');
  main.innerHTML='<div class="myPage '+(lang==='ar'?'arabPage':'')+'"><div class="familyHead">'+
  '<div class="overline">'+oliveSprig()+'<span>'+tr('Sfax, Tunisia &nbsp; ✦ &nbsp; Page 32','صفاقس، تونس &nbsp; ✦ &nbsp; الصفحة 32')+'</span>'+oliveSprig()+'</div>'+
- '<h1 dir="auto">'+tr('Nabil Maalej’s family','عائلة نبيل المعالج')+'</h1></div>'+
+ '<h1 dir="auto">'+tr('Nabil Maalej’s family','عائلة نبيل معالج')+'</h1></div>'+
  '<div class="grove" aria-label="'+tr('Nabil’s father, children and grandson','والد نبيل وأبناؤه وبناته وحفيده')+'"><svg class="stems" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">'+lines+'</svg>'+family+'</div>'+
  '<div class="branchCaption" dir="'+direction()+'">'+branchStats()+moreProfiles()+'</div>'+additionalDescendants()+'</div>'
 }

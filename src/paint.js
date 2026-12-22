@@ -136,7 +136,7 @@ function treeSeal(k){
  ctx.strokeStyle='#925d37';ctx.lineWidth=1.15;ctx.stroke();
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#3b3225';
  ctx.font='500 '+size+'px Gara';ctx.fillText('Maalej',0,-size*.36,w*.85);
- ctx.font='400 '+size*.72+'px Naskh';ctx.fillText('آل المعالج',0,size*.48,w*.84);
+ ctx.font='400 '+size*.72+'px Naskh';ctx.fillText('آل معالج',0,size*.48,w*.84);
  ctx.restore();return true
 }
 

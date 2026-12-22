@@ -46,7 +46,7 @@ function deepTime(){
   '</tbody></table><div class="docActions">'+dnaSource(yMethods,tr('How ages are estimated','طريقة تقدير الأعمار'))+dnaSource('https://pmc.ncbi.nlm.nih.gov/articles/PMC4524485/#evv118-F2','Trombetta et al. · 2015')+'</div></details>'+
   '<details class="tally"><summary>'+tr('Why do the dates differ?','لماذا تختلف التواريخ؟')+'</summary><p>'+
   tr('A 2017 study treated E-M183 as a branch within E-M81 and estimated a common ancestor 2,000–3,000 years ago. YFull groups both markers together. Using different samples and methods, it estimates 4,200 years. Neither estimate dates the Maalej surname.',
-  'عدّت دراسة 2017 السلالة E-M183 فرعًا رئيسيًّا ضمن E-M81. وقدّرت زمن الجدّ المشترك لعيّنتها بما بين ألفين وثلاثة آلاف سنة. وتجمع YFull العلامتين على فرع واحد وتستعمل عيّنات وطرقًا أخرى، فبلغ تقديرها 4200 سنة. ولا يحدّد أيّ من التقديرين تاريخ ظهور لقب المعالج.')+
+  'عدّت دراسة 2017 السلالة E-M183 فرعًا رئيسيًّا ضمن E-M81. وقدّرت زمن الجدّ المشترك لعيّنتها بما بين ألفين وثلاثة آلاف سنة. وتجمع YFull العلامتين على فرع واحد وتستعمل عيّنات وطرقًا أخرى، فبلغ تقديرها 4200 سنة. ولا يحدّد أيّ من التقديرين تاريخ ظهور لقب معالج.')+
   '</p><div class="docActions">'+dnaSource('https://pmc.ncbi.nlm.nih.gov/articles/PMC5698413/#Tab2','Solé-Morata et al. · 2017')+dnaSource(yTree+'E-M81/','YFull · E-M81')+'</div></details></section>'
 }
 function chooseEra(i){
@@ -62,7 +62,7 @@ function chooseEra(i){
 function familyPath(){
  return '<section class="dnaChapter" id="familyPath"><div class="atlasKicker">'+tr('Family records','وثائق العائلة')+'</div><h2>'+tr('Haj M’hamed and his father Ahmed','الحاج امحمد ووالده إحمد')+'</h2>'+
   '<p>'+tr('A copy of Haj M’hamed’s death record names Ahmed as his father. More than a century before Ahmed’s estimated lifetime, a legal question from 1598 names Saïd Maalej of Sfax. No record found so far connects the two men. A shared surname and a single DNA result cannot establish that link.',
-  'تذكر نسخة من حجّة وفاة الحاج امحمد أنّ والده إحمد. وقبل الزمن المقدّر لإحمد بأكثر من قرن، ورد اسم سعيد المعالج من صفاقس في سؤال فقهيّ سنة 1598. لم نعثر بعد على وثيقة تربط الرجلين، ولا يكفي اشتراكهما في اللقب أو فحص وراثيّ واحد لإثبات الصلة.')+'</p>'+
+  'تذكر نسخة من حجّة وفاة الحاج امحمد أنّ والده إحمد. وقبل الزمن المقدّر لإحمد بأكثر من قرن، ورد اسم سعيد معالج من صفاقس في سؤال فقهيّ سنة 1598. لم نعثر بعد على وثيقة تربط الرجلين، ولا يكفي اشتراكهما في اللقب أو فحص وراثيّ واحد لإثبات الصلة.')+'</p>'+
   '<div class="familyFolio"><div class="lineNames"><label for="pathSearch">'+tr('Trace a line in the family tree','تتبّع فرعًا في شجرة العائلة')+'</label>'+
   '<div class="findLine">'+icon('search')+'<input id="pathSearch" dir="auto" type="search" autocomplete="off" placeholder="'+tr('Find a relative','ابحث عن قريب')+'"></div><div id="pathOptions"></div>'+
   '<div id="lineNames"></div><small>'+tr('These links follow the family archive. Each name opens a profile with its sources.','تتبع هذه السلسلة صلات النسب المسجّلة في الأرشيف. اختر اسمًا للاطّلاع على ملفّه ومصادره.')+'</small></div>'+
