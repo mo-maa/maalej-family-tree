@@ -1,5 +1,5 @@
-// The Orchard on the Téniour Road · @Ameen · 22 December 2026
-// English and Arabic text pairs. The deed pairs the translation with the transcription.
+// The Orchard on the Téniour Road · 22 December 2026
+// English and Arabic text pairs.
 const orchardText = {
   opening: [
     [
@@ -336,8 +336,8 @@ const orchardText = {
         "علي الغراب، *الديوان*، تحقيق عمر بن سالم ومحمد الهادي المطوي، الدار التونسية للنشر، تونس، 1973، الصفحتان [193](ref16) و[256](ref17). ورد في عنوانَي القصيدتين في الطبعة التي راجعناها أنّهما قيلتا في شخص يُلقّب بالمعالج."
       ],
       [
-        "Claim of Mohamed Taïeb ben Haj Ibrahim Maalej before notaries, early Safar 1290 (31 March to 9 April 1873), with a marginal annulment dated 19 Dhu al-Qaʿda 1293 (6 December 1876). Read from the reproduction only; the decisive passages are given in the appendix. The family archive has tentatively read the marginal year as 1273, but a note that voids a claim of 1290 must be later than the claim.",
-        "دعوى محمد الطيب بن الحاج إبراهيم المعالج أمام عدلين في أوائل صفر 1290 هـ (من 31 مارس إلى 9 أفريل 1873)، وعلى الهامش تقييد بالإبطال مؤرّخ في 19 ذي القعدة 1293 هـ (6 ديسمبر 1876). اعتمدنا الصورة وحدها، وأوردنا في الملحق المقاطع الحاسمة. وفي قراءة أوليّة لأرشيف العائلة ظهر تاريخ الهامش سنة 1273 هـ، غير أنّ إبطال طلب قُدّم سنة 1290 هـ لا بدّ أن يكون لاحقًا له."
+        "Claim of Mohamed Taïeb ben Haj Ibrahim Maalej before notaries, early Safar 1290 (31 March to 9 April 1873), with a marginal annulment dated 19 Dhu al-Qaʿda 1293 (6 December 1876). Read from the reproduction only. The family archive has tentatively read the marginal year as 1273, but a note that voids a claim of 1290 must be later than the claim.",
+        "دعوى محمد الطيب بن الحاج إبراهيم المعالج أمام عدلين في أوائل صفر 1290 هـ (من 31 مارس إلى 9 أفريل 1873)، وعلى الهامش تقييد بالإبطال مؤرّخ في 19 ذي القعدة 1293 هـ (6 ديسمبر 1876). اعتمدنا الصورة وحدها. وفي قراءة أوليّة لأرشيف العائلة ظهر تاريخ الهامش سنة 1273 هـ، غير أنّ إبطال طلب قُدّم سنة 1290 هـ لا بدّ أن يكون لاحقًا له."
       ],
       [
         "*Al-Nuzha al-Khayriyya*, state almanac for 1296 AH (1878 to 1879), [page 101](ref22). Read in the digitized original.",
@@ -408,43 +408,6 @@ const orchardText = {
         "Ridha Kallel, profile of Abdelkader Maalej, *Leaders*, 19 November 2024, and Abdelkader Maalej, “Family Farming in Sfax,” *Leaders*, 6 September 2021 (both in Arabic, linked above).",
         "رضا القلّال، سيرة عبد القادر المعالج، مجلّة *Leaders*، 19 نوفمبر 2024، وعبد القادر المعالج، «الفلاحة العائلية في صفاقس»، مجلّة *Leaders*، 6 سبتمبر 2021. نُشر المقالان بالعربية، ويرد رابط كلّ منهما في المتن."
       ]
-    ]
-  ],
-  appendix: [
-    ["Appendix: what page 71 says", "ملحق في قراءة الصفحة 71"],
-    [
-      "This is a working translation of the decisive passages, made from the reproduction in the family book. The sheet writes the endower’s name as Mohamed; he is the Haj M’hamed of the family tree. The boundaries of the orchard are left out because several of the neighbors’ names could not be read with confidence. The Arabic is given beside the English so that others can correct it.",
-      "هذه ترجمة إنجليزية أوليّة لأهمّ مقاطع الوثيقة، أُنجزت من الصورة المنشورة في كتاب العائلة. ورد اسم المحبّس في الرسم «محمد»، وهو الحاج امحمد في شجرة العائلة. وقد أغفلنا حدود الجنان لتعذّر التثبّت من قراءة أسماء بعض الجيران. وأثبتنا النصّ العربي كما قرأناه إلى جانب ترجمته الإنجليزية ليتسنّى للقرّاء تصحيح قراءتنا."
-    ]
-  ],
-  deed: [
-    [
-      "**The heirs.** After the reciter Haj Mohamed, son of the late Ahmed al-Muʿālij, died, his heirs were his two wives, Aouicha, daughter of the late Mahmoud Ayadi, and Khadija, daughter of the late Abdellatif al-Muʿālij, and his children: by the first, Fatouma and Amna; by the other, the reciter and merchant Mohamed, Saïd, Haj Ahmed and Haj Ibrahim.",
-      "القارئ الحاج محمد ابن المرحوم المنعم أحمد المعالج فورثه زوجتاه عويشة بنت المرحوم المنعم محمود العيادي وخديجة بنت المرحوم عبد اللطيف المعالج وأولاده من الأولى فطومة وآمنة ومن غيرها القارئ التاجر محمد وسعيد والحاج أحمد والحاج إبراهيم"
-    ],
-    [
-      "**The endowment.** The reciter Mohamed Taïeb, son of the late Haj Ibrahim al-Muʿālij, states that his father’s father, Haj Mohamed, while living and competent, made an endowment under the Hanafi rite of several places, among them two undivided thirds of the whole of the orchard in the garden belt of the town on the Téniour road.",
-      "قال المكرم القارئ محمد الطيب ابن المرحوم الحاج إبراهيم المعالج المذكور أن جده للأب الحاج محمد … لما كان في قايم حياته وجواز أمره صدر منه تحبيس على المذهب الحنفي الزكي في أماكن منها الثلثان على الإشاعة من كامل الجنان الكائن بغابة البلد المذكور على ثنية تنيور"
-    ],
-    [
-      "**The beneficiaries.** It was for his four sons, Ahmed, M’hamed, Ibrahim and Saïd, then for their male children. The share of a man without sons goes to his daughters, and the share of a man with neither goes to his surviving brothers. A deed to this effect is in the hands of the said Saïd.",
-      "وذلك على أولاده الأربعة وهم المكرمون أحمد ومحمد بالفتح وإبراهيم وسعيد ثم على أولادهم الذكور ومن لم يكن له ذكور كان لإناثه ومن لم يكن له ذكور ولا إناث كان لمن بقي من إخوته وبيد سعيد المذكور حجة في ذلك"
-    ],
-    [
-      "**The confirmation.** The endowment had been secured by a ruling on its validity from one of the former Hanafi judges of Tunis.",
-      "وكان وقع تحصين في الحبس المذكور بالحكم بصحته ورفع الخلاف فيه ممن سلف من السادات من القضاة الحنفية بمحروسة تونس"
-    ],
-    [
-      "**The sale.** It has now reached the speaker that his uncle Saïd and his partners have sold the whole of the orchard, two thirds of which are endowed, to the merchant Mohamed, son of Haj Mohamed Chaabouni, and have included in the sale the speaker’s own endowed share, without lawful ground.",
-      "والآن بلغ القايل أن عمه سعيد المذكور باع هو ومن شاركه جميع الجنان المحدود المذكور المحبس ثلثيه للمكرم التاجر محمد ابن المكرم الأجل الحاج محمد الشعبوني وشمل في بيعه له ما استحقه القايل بالحبسية في الثلثين من الجنان المذكور من غير وجه شرعي"
-    ],
-    [
-      "**The demand.** The speaker asks his uncle Saïd to acknowledge this, and to withdraw his hand from the sale of what is endowed, or to give an answer in law. Early Safar 1290.",
-      "يطلب القايل المذكور من عمه سعيد المذكور الاعتراف والمصادقة على ذلك والتخلي وكف اليد عن بيع ما هو محبس من الجنان المذكور أو جوابا شرعيا … بتاريخ أوائل صفر الخير من عام تسعين ومائتين وألف"
-    ],
-    [
-      "**The margin.** The demand and the wait recorded opposite are void, because a judgment of the law has been issued dismissing his suit, dated the nineteenth of Dhu al-Qaʿda of the year 1293.",
-      "بطل الطلب والانتظار بالتقييد المذكور أمامه … لصدور حكم شرعي بإسقاط دعواه المذكورة أمامه … مورخ باليوم التاسع عشر من ذي القعدة الحرام من عام ثلاثة وتسعين ومائتين وألف"
     ]
   ],
   links: {

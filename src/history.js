@@ -109,8 +109,7 @@ const familyHistory=(()=>{
   ['journeys','The road to Medina','الطريق إلى المدينة'],
   ['archive','Drawing the tree','رسم الشجرة'],
   ['accounts','Weighing the accounts','موازنة الروايات'],
-  ['sources','Sources','المصادر'],
-  ['appendix','The claim of 1873','دعوى سنة 1873']
+  ['sources','Sources','المصادر']
  ];
  function jump(key,label,cls=''){
   return '<a class="'+cls+'" href="'+sectionURL('History','?chapter='+key)+'" data-go="chapter|'+key+'">'+label+'</a>'
@@ -159,11 +158,11 @@ const familyHistory=(()=>{
    '<div class="orchardPlace">'+oliveSprig()+tr('Sfax &nbsp; · &nbsp; Tunisia','صفاقس &nbsp; · &nbsp; تونس')+oliveSprig()+'</div>'+
    '<h1 id="storyTitle">'+tr('The Orchard on the Téniour Road','الجنان على ثنيّة تنيور')+'</h1>'+
    '<p>'+tr('A history of the Maalej of Sfax','من تاريخ آل المعالج في صفاقس')+'</p>'+
-   '<div class="orchardBy"><bdi dir="ltr">@Ameen</bdi><span>·</span><time datetime="2026-12-22">'+tr('December 22, 2026','22 ديسمبر 2026')+'</time></div>'+
+   '<div class="orchardBy"><time datetime="2026-12-22">'+tr('December 22, 2026','22 ديسمبر 2026')+'</time></div>'+
    '</div><figure class="orchardPlates"><div>'+
    b('media|q52','<img fetchpriority="high" src="'+(images.x.colour3||images.x.q52)+'" alt="'+photo+'">','harvestPlate',tr('Open original photograph','عرض الصورة الأصليّة'))+
    b('media|q71','<img fetchpriority="high" src="'+images.x.q71+'" alt="'+deed+'"><i>'+icon('expand',15)+'</i>','deedPlate',tr('Enlarge the 1873 claim','تكبير وثيقة سنة 1873'))+
-   '</div><figcaption>'+tr('Olive harvest, colorized','جني الزيتون، صورة ملوّنة')+' · '+jump('appendix',tr('Read the 1873 claim','اقرأ دعوى سنة 1873'))+'</figcaption></figure></div>'
+   '</div><figcaption>'+tr('Olive harvest, colorized','جني الزيتون، صورة ملوّنة')+' · '+jump('documents',tr('Read the 1873 claim','اقرأ دعوى سنة 1873'))+'</figcaption></figure></div>'
  }
  const tools=(...links)=>'<div class="orchardTools">'+links.join('')+'</div>';
  const trail=key=>documentArchive.btn(key,...archiveTrails[key]);
@@ -232,18 +231,6 @@ const familyHistory=(()=>{
   return section('sources',paras('sources')+text.bibliography.map(([label,...sources])=>
    '<div class="sourceGroup"><h3>'+line(label)+'</h3><ul>'+sources.map(pair=>'<li>'+line(pair)+'</li>').join('')+'</ul></div>').join(''))
  }
- function appendix(){
-  const titles=['الورثة','التحبيس','المستحقّون','التحصين','البيع','الطلب','الهامش'];
-  const entries=text.deed.map(([en,ar],i)=>{
-   const english='<div lang="en" dir="ltr">'+inline(en)+'</div>';
-   const arabic='<div lang="ar" dir="rtl"><strong>'+titles[i]+'</strong> '+esc(ar)+'</div>';
-   return '<div class="deedPair" data-read="deed-'+i+'">'+tr(english+arabic,arabic+english)+'</div>'
-  });
-  return section('appendix',paras('appendix')+
-   tools(b('media|q71',icon('expand',16)+tr('Enlarge the original scan','تكبير صورة الوثيقة'),'soft'),pageLink(71),proofDesk.trail('death-copy'))+
-   '<div class="deedColumns"><div>'+tr('English translation','النصّ العربي كما قُرئ')+'</div><div>'+tr('Arabic as read','الترجمة الإنجليزيّة')+'</div></div>'+
-   entries.join('')+tools(jump('top',tr('Back to the title','العودة إلى العنوان')),b('contribute',icon('add',16)+tr('Contribute a correction','اقترح تصحيحًا'),'link')))
- }
  function evidence(){
   const row=base.evidence.find(r=>r.key==='sfax1598');
   return '<figure class="orchardExcerpt"><a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer">'+
@@ -262,8 +249,9 @@ const familyHistory=(()=>{
     '<p class="readingNote">'+tr('No document yet links Saïd of Sfax to Ahmed, the earliest named ancestor of this branch.','لم تثبت بعد صلة نسب بين سعيد المعالج من صفاقس وأحمد، أقدم جدّ معروف بالاسم في هذا الفرع.')+'</p>'+
     tools(sfaxLink(),trail('trade'),pageLink(40)))+
    section('family',paras('family',1,3)+'<div data-era="documents">'+
-    scan(71,'The claim and its marginal note.','نصّ الدعوى وما كُتب بهامشها.','deedInset')+paras('family',3,6)+'</div>'+
-    diagram()+paras('family',6)+tools(jump('appendix',tr('Compare the Arabic and English texts','قارن النصّ العربي بالترجمة الإنجليزيّة')),
+    scan(71,'The claim and its marginal note.','نصّ الدعوى وما كُتب بهامشها.','deedInset')+paras('family',3,6)+
+    tools(b('media|q71',icon('expand',16)+tr('Enlarge the original scan','تكبير صورة الوثيقة'),'soft'),pageLink(71),proofDesk.trail('death-copy'))+'</div>'+
+    diagram()+paras('family',6)+tools(
      proofDesk.trail('ahmed'),orchard?b('recordPage|'+orchard.index,icon('book',15)+tr('Orchard records','وثائق الجنان'),'link'):'')+notes([5,8,9,12,71,72]))+
    section('office',paras('office',1,3)+
     '<figure class="orchardExcerpt"><img loading="lazy" width="1020" height="381" src="'+images.x.sheikhs+'" alt="'+tr('Si Ahmed Maalej among the sheikhs of Sfax','سي أحمد المعالج ضمن مشايخ صفاقس')+'"><figcaption>'+
@@ -277,7 +265,8 @@ const familyHistory=(()=>{
     notes([9,31,32,34,41,47,53,54],'<p>'+tr('The map joins reported endpoints. The routes are unknown. Coastlines from Natural Earth.','تصل الخريطة بين نقطة الانطلاق والوجهة بحسب الروايات. المسالك مجهولة. خطوط السواحل من Natural Earth.')+'</p>'))+
    section('archive',paras('archive',1,2)+scan(16,'The painted family tree.','مشجّرة العائلة المرسومة باليد.','treeInset')+
     '<div data-era="digital">'+paras('archive',2)+'</div>'+notes([1,6,7,9,11,40,75]))+
-   accounts()+sources()+appendix()+'</div>'
+   accounts()+sources()+
+   tools(jump('top',tr('Back to the title','العودة إلى العنوان')),b('contribute',icon('add',16)+tr('Contribute a correction','اقترح تصحيحًا'),'link'))+'</div>'
  }
  return function renderHistory(){
   main.innerHTML='<article class="journey orchard" dir="'+direction()+'" lang="'+lang+'" aria-labelledby="storyTitle">'+opening()+
@@ -306,7 +295,8 @@ const familyHistory=(()=>{
 })();
 function historyView(){familyHistory()}
 function openChapter(key){
- if(!/^(top|contents|introduction|origins|lineage|early|family|documents|office|journeys|archive|digital|accounts|sources|appendix)$/.test(key))return;
+ if(key==='appendix')key='documents';
+ if(!/^(top|contents|introduction|origins|lineage|early|family|documents|office|journeys|archive|digital|accounts|sources)$/.test(key))return;
  if(view!=='History')change('History');
  const target=$('[data-era="'+key+'"]');
  if(!target)return;

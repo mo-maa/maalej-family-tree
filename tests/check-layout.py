@@ -97,9 +97,14 @@ def inspect(browser, width, height, lang):
     assert find(".claimTree .inClaim").count() == 2
     assert find(".traditionList>div").count() == 6
     assert find(".sourceGroup li").count() == 21
-    assert find(".deedPair [lang=ar]").count() == find(".deedPair [lang=en]").count() == 7
+    assert find(".orchardBy").inner_text() == ("22 ديسمبر 2026" if ar else "December 22, 2026")
+    assert find('.orchardBy time[datetime="2026-12-22"]').count() == 1
+    assert find("#orchardChapters a").count() == 10
+    assert not find('.orchard [data-era="appendix"], .deedPair, .deedColumns').count()
+    assert not find('.orchard [data-go="chapter|appendix"], .orchard a[href*="chapter=appendix"]').count()
     assert find(f'.orchard a[href="#dna{suffix}"]').count() == 1
-    assert "(ref" not in find(".orchard").inner_text()
+    story = find(".orchard").inner_text().lower()
+    assert all(term not in story for term in ("(ref", "@ameen", "appendix", "ملحق"))
     fits()
     if find(".orchardIndex button").is_visible():
         find(".orchardIndex button").click()
@@ -108,9 +113,12 @@ def inspect(browser, width, height, lang):
     assert 80 <= find('[data-era="journeys"]').bounding_box()["y"] < 150
     find('[data-journey="medina"]').click()
     assert find(".journeyPin.medina").is_visible()
-    find('.orchard [data-go="chapter|appendix"]').first.click()
-    assert 80 <= find('[data-era="appendix"]').bounding_box()["y"] < 150
-    find('.orchard [data-era="appendix"] [data-go="media|q71"]').click()
+    page.goto(f"{ORIGIN}/#history{suffix}?chapter=appendix")
+    find('[data-era="documents"]:focus').wait_for()
+    find('.orchardPlates [data-go="chapter|documents"]').click()
+    assert page.url.endswith(f"#history{suffix}?chapter=documents")
+    assert 80 <= find('[data-era="documents"]').bounding_box()["y"] < 150
+    find('.deedInset [data-go="media|q71"]').click()
     assert find("#viewer").is_visible()
     page.keyboard.press("Escape")
     find('header [data-go="view|Records"]').click()
