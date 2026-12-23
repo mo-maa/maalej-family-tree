@@ -22084,8 +22084,8 @@
       "ar": "صالح بن علي معالج",
       "role": "Sheikh of Sakiet Ezzit",
       "roleAr": "شيخ ساقية الزيت",
-      "text": "Salah succeeded his father Ali. The book dates his service from 1948 to 1956. The national archive indexes him in a file covering two officials, with papers extending to 1966.",
-      "arText": "خلف صالح والده علي وامتدّت فترة تولّيه المشيخة من سنة 1948 إلى سنة 1956 وفقاً لكتاب العائلة. ويَرِد اسمه في فهرس الأرشيف الوطني ضمن ملفّ يخصّ شيخين ويضمّ وثائق إلى سنة 1966.",
+      "text": "AI-generated biography: The Maalej family book places Sheikh Salah as the son of Sheikh Ali in its chart (p. 32) and says he succeeded his father as Sheikh of Sakiet Ezzit in 1948, serving until 1956 (p. 9). The Tunisian National Archives catalogue indexes Salah ben Ali Maalej alongside another official in a 176-document administrative file dated 1948–1966. The file was not examined here, and its dates are not tenure dates. A 17 July 1955 notice in La Dépêche tunisienne names Salah ben Ali ben El Hadj El Maalej as cheikh of Sakiet-Ezzit and Markez Bou Assida at Sfax. The name, office and locality make him a plausible match, but identification with the family-tree subject remains unconfirmed.",
+      "arText": "سيرة مولدة بالذكاء الاصطناعي: يضع كتاب عائلة معالج الشيخ صالح ابن الشيخ علي في مشجره (ص. 32)، ويذكر أنه خلف والده في مشيخة ساقية الزيت سنة 1948 وخدم حتى 1956 (ص. 9). يفهرس الأرشيف الوطني التونسي صالح بن علي معالج مع مسؤول آخر في ملف إداري يضم 176 وثيقة مؤرخ بين 1948 و1966. لم يُفحص الملف هنا، وتواريخه ليست تواريخ الولاية. يذكر خبر في لاديبيش تونيزيان بتاريخ 17 يوليو 1955 صالح بن علي بن الحاج المعالج شيخاً لساقية الزيت ومركز بو عصيدة بصفاقس. الاسم والمنصب والمكان يجعلون المطابقة محتملة، لكن لم يتأكد أنه الشخص نفسه في شجرة العائلة.",
       "source": "Archives nationales de Tunisie · Thèkra",
       "url": "https://search.archives.nat.tn/ar/ANTthekira/?Thakra%5Bquery%5D=%D9%85%D8%B9%D8%A7%D9%84%D8%AC&Thakra%5BrefinementList%5D%5Bserie%5D%5B0%5D=A&Thakra%5BrefinementList%5D%5Bcarton%5D%5B0%5D=0291",
       "locator": "FPC-A-0291-0010-0006 · 1948–1966",
@@ -22101,7 +22101,8 @@
           "url": "",
           "page": 32,
           "locator": "2018 · p. 32"
-        }
+        },
+        {"source": "La Dépêche tunisienne · Gallica", "url": "https://gallica.bnf.fr/ark:/12148/bpt6k5089027n/f2.item", "locator": "17 July 1955 · p. 2"}
       ]
     },
     {
