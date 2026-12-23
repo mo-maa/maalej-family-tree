@@ -22221,8 +22221,8 @@
       "field": "culture",
       "role": "Film, television and theatre actor",
       "roleAr": "ممثلة سينمائية وتلفزيونية ومسرحية",
-      "text": "Her screen credits include the Tunisian film Dar Ennes (2004) and the second season of the comedy Kan Ya Makanich (2022). In 2017, L’Agora in La Marsa announced Saturday theatre workshops for children with Maalej, also credited as Sawsen.",
-      "arText": "شاركت في فيلم «دار الناس» سنة 2004 وفي الجزء الثاني من المسلسل الكوميدي «كان يا ماكانش» سنة 2022. وفي سنة 2017 أعلن فضاء الأغورا بالمرسى عن ورشات مسرح للأطفال بإشرافها صباح كلّ سبت.",
+      "text": "AI-generated biography: Saoussen (Sawsen) Maalej is a Tunisian actor and broadcaster. In a Tuniscope interview she described her breakthrough on Chams Alik with Nejib Belkadhi and later work as a reporter, columnist and presenter on Canal 21's Ahla Snine. The elCinema database lists screen credits including Dar Ennes (2004), Cross X (2006), Case 460 (2019) and Kan Ya Makanich season 2 (2022). In 2017 Kapitalis announced planned children's theatre workshops with Maalej at L'Agora in La Marsa; the announcement does not establish whether they took place. Her connection to the Maalej family tree remains unconfirmed.",
+      "arText": "سيرة مولدة بالذكاء الاصطناعي: سوسن معالج ممثلة ومقدمة برامج تونسية. روت في مقابلة مع تونيسكوب أن انطلاقتها أمام الجمهور كانت في برنامج شمس عليك مع نجيب بلقاضي، ثم عملت مراسلة ومعلقة ومقدمة في برنامج أحلى سنين على قناة 21. تورد قاعدة السينما من أعمالها دار الناس (2004)، وCroix X (2006)، والقضية 460 (2019)، والجزء الثاني من كان يا ما كانش (2022). وفي 2017 أعلنت كابيتاليس عن ورش مسرحية مقررة للأطفال معها في الأغورا بالمرسى؛ ولا يثبت الإعلان أن الورش أقيمت. لا تزال صلتها بشجرة عائلة معالج غير مؤكدة.",
       "source": "elCinema",
       "url": "https://elcinema.com/person/2114737/",
       "locator": "Person 2114737 · Biography and filmography",
@@ -22232,7 +22232,8 @@
           "source": "Kapitalis",
           "url": "https://kapitalis.com/tunisie/2017/01/11/la-marsa-sawsen-maalej-donne-des-cours-de-theatre-a-lagora/",
           "locator": "11 Jan 2017 · La Marsa, cours de théâtre à l’Agora"
-        }
+        },
+        {"source": "Tuniscope", "url": "https://www.tuniscope.com/article/3023/culture/tv/rencontre-avec-sawssen-maalej-405217", "locator": "Rencontre avec Sawsen Maalej · 6 Mar 2018"}
       ],
       "pressPhoto": "sawsen",
       "credit": 0
