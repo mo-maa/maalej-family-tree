@@ -22517,12 +22517,13 @@
       "field": "science",
       "role": "Software engineering and AI",
       "roleAr": "هندسة البرمجيات والذكاء الاصطناعي",
-      "text": "After leading the Department of Computer Science at the University of Hamburg, Walid Maalej took up the chair of Software Engineering and Artificial Intelligence at the Hasso Plattner Institute in 2026. The institute credits him with four Most Influential Paper Awards and more than 100 joint projects with industry.",
-      "arText": "تولّى وليد معالج رئاسة قسم علوم الحاسوب بجامعة هامبورغ، ثم شغل كرسي هندسة البرمجيات والذكاء الاصطناعي بمعهد هاسو بلاتنر سنة 2026. وذكر المعهد أنه نال أربع جوائز عن أبحاثه الأكثر تأثيرًا وقاد أكثر من مئة مشروع بالتعاون مع القطاع الصناعي.",
+      "text": "AI-generated biography: Walid Maalej is a software engineering researcher. In 2026 he became W3 Professor and Chair of Software Engineering and AI at the joint Hasso Plattner Institute–University of Potsdam Digital Engineering Faculty, after leading the computer science department at the University of Hamburg. HPI says he previously researched and taught at TUM, Singapore Management University and Bari, and credits him with four Most Influential Paper Awards and more than 100 industry cooperation projects. His research interests include AI for software engineering, software engineering for AI, user feedback and knowledge sharing. He coauthored the team paper 'GUing: A Mobile GUI Search Engine using a Vision-Language Model', accepted to ACM TOSEM. His connection to the Maalej family tree is unconfirmed.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي: وليد معالج باحث في هندسة البرمجيات. في 2026 أصبح أستاذاً بدرجة W3 وصاحب كرسي هندسة البرمجيات والذكاء الاصطناعي في كلية الهندسة الرقمية المشتركة بين معهد هاسو بلاتنر وجامعة بوتسدام، بعد أن ترأس قسم علوم الحاسوب بجامعة هامبورغ. يذكر المعهد أنه بحث ودرّس سابقاً في جامعة ميونخ التقنية وجامعة سنغافورة للإدارة وباري، وأنه حصل على أربع جوائز للأوراق الأكثر تأثيراً وشارك في أكثر من 100 مشروع تعاون مع الصناعة. تشمل اهتماماته الذكاء الاصطناعي لهندسة البرمجيات وهندسة البرمجيات للذكاء الاصطناعي وآراء المستخدمين وتبادل المعرفة. شارك في تأليف ورقة الفريق «GUing: A Mobile GUI Search Engine using a Vision-Language Model» المقبولة للنشر في ACM TOSEM. صلته بشجرة عائلة معالج غير مؤكدة.",
       "source": "Hasso Plattner Institute",
       "url": "https://hpi.de/en/article/walid-maalej-appointed-new-professor-of-software-engineering-and-ai/",
       "locator": "2 February 2026 · Appointment to the chair",
-      "profile": ""
+      "profile": "",
+      "extra": [{"source": "Walid Maalej · Research", "url": "https://maalejw.github.io/", "locator": "Research interests and publications"}, {"source": "arXiv · GUing", "url": "https://arxiv.org/abs/2405.00145", "locator": "2024 · Authors and TOSEM acceptance"}]
     },
     {
       "en": "Rania Maalej",
