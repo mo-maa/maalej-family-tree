@@ -7724,11 +7724,11 @@
       "en": "Badis",
       "parent": "b327",
       "page": 32,
-      "note": "Badis is Mounir’s son and Hatem’s brother. He and Mohammed Nabil Mohammed Maalej are first cousins.",
+      "note": "Badis is Mounir’s son and Hatem’s brother. He and Mohammed Ameen Maalej are first cousins.",
       "references": [
         "family"
       ],
-      "noteAr": "باديس ابن منير وشقيق حاتم، وهو ابن عمّ محمد نبيل محمد معالج."
+      "noteAr": "باديس ابن منير وشقيق حاتم، وهو ابن عم محمد أمين معالج."
     },
     {
       "id": "b334",
@@ -7739,12 +7739,12 @@
     },
     {
       "id": "b335",
-      "ar": "محمد نبيل محمد معالج",
-      "en": "Mohammed Nabil Mohammed Maalej",
+      "ar": "محمد أمين معالج",
+      "en": "Mohammed Ameen Maalej",
       "parent": "b329",
       "page": 32,
-      "given": "Mohammed",
-      "givenAr": "محمد",
+      "given": "Mohammed Ameen",
+      "givenAr": "محمد أمين",
       "note": "Product manager at Microsoft. Born in Madison, Wisconsin, in 1990, Mohammed earned degrees from King Fahd University of Petroleum and Minerals and Purdue University. His team won the Schurz Innovation Challenge at Purdue. He specializes in software performance and energy efficiency and spoke at WinHEC 2026.",
       "aliases": [
         "Mohammed Maalej",
