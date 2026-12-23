@@ -22406,12 +22406,13 @@
       "field": "public",
       "role": "Chief executive of VSORA",
       "roleAr": "الرئيس التنفيذي لشركة VSORA",
-      "text": "Khaled Maalej led chip developer VSORA when it raised €40 million to speed up production of Jotunn8, a processor for running AI models. He appeared on Tunisia’s Express FM on 30 April 2025 to discuss the funding.",
-      "arText": "كان خالد معالج يدير شركة VSORA حين جمعت 40 مليون يورو لتسريع إنتاج شريحة Jotunn8 المخصّصة لتشغيل نماذج الذكاء الاصطناعي. واستضافته إذاعة إكسبراس أف أم التونسية يوم 30 أفريل 2025 للحديث عن هذا التمويل.",
+      "text": "AI-generated biography. Khaled Maalej is an engineer and semiconductor entrepreneur. A 2024 SemiWiki interview identifies him as founder and CEO of VSORA, established in 2015, and says he was previously CTO at DiBcom, a fabless semiconductor company later acquired by Parrot. An imec ITF World speaker biography lists École Polytechnique and Télécom Paris among his studies and describes VSORA as designing chips for AI inference. On 30 April 2025, Express FM identified him as VSORA's CEO and reported that the company had raised €40 million to accelerate production of its Jotunn8 AI-inference chip. His connection to the Maalej family tree has not been established.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي. خالد معالج مهندس ورائد أعمال في مجال أشباه الموصلات. تعرّفه مقابلة نشرتها SemiWiki عام 2024 بأنه مؤسس VSORA ورئيسها التنفيذي، وتذكر أن الشركة تأسست عام 2015 وأنه كان سابقاً المدير التقني لشركة DiBcom المتخصصة في أشباه الموصلات، التي استحوذت عليها Parrot لاحقاً. وتذكر سيرته في مؤتمر imec ITF World دراسته في École Polytechnique وTélécom Paris وتصف VSORA بأنها تصمم شرائح لاستدلال الذكاء الاصطناعي. في 30 أبريل 2025 عرّفته Express FM بأنه الرئيس التنفيذي للشركة وأفادت بأنها جمعت 40 مليون يورو لتسريع إنتاج شريحة Jotunn8 لاستدلال الذكاء الاصطناعي. لم تثبت صلته بشجرة عائلة معالج.",
       "source": "Express FM",
       "url": "https://radioexpressfm.com/ar/podcast/khaled-maalej-ceo-vsora-qui-leve-40me-afin-daccelerer-la-production-de-sa-puce-dinference-dia-jotunn8-j8/",
       "locator": "Expresso · VSORA · 30 April 2025",
-      "profile": ""
+      "profile": "",
+      "extra": [{"source": "SemiWiki", "url": "https://semiwiki.com/semiconductor-manufacturers/vsora/342729-ceo-interview-khaled-maalej-vsora-founder-and-ceo/", "locator": "Daniel Nenni · CEO Interview: Khaled Maalej, VSORA Founder and CEO · 17 April 2024"}, {"source": "imec ITF World", "url": "https://www.imecitf.com/world/speakers/khaled-maalej", "locator": "Khaled Maalej · speaker biography"}]
     },
     {
       "en": "Sonia Maalej",
