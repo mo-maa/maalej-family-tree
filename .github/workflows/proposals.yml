@@ -16,4 +16,6 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - run: node tests/check-proposal.cjs
       - run: node tests/check-ged-proof.cjs
+      - run: python3 tools/build.py
+      - run: node tests/check-archive.cjs dist/index.html
 
