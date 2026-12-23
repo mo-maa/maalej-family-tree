@@ -22343,8 +22343,8 @@
       "field": "sport",
       "role": "Football coach",
       "roleAr": "مدرب كرة قدم",
-      "text": "US Tataouine brought Mohamed Ali Maalej back to coach its first team for the 2022–23 season after an earlier spell in 2021. He returned to ES Métlaoui in July 2023 and took charge of US Ben Guerdane in March 2024.",
-      "arText": "عاد محمد علي معالج لتدريب الفريق الأول للاتحاد الرياضي بتطاوين في موسم 2022–2023 بعد تجربة سابقة معه سنة 2021. وعاد إلى تدريب نجم المتلوي في جويلية 2023 ثم تولى تدريب اتحاد بن قردان في مارس 2024.",
+      "text": "AI-generated biography: Mohamed Ali Maalej is a football coach. In July 2022, Tunisie-Foot reported that US Tataouine had appointed him first-team coach for 2022–23, after an earlier spell there in 2021. It also cited work at Djerba, Béja, Métlaoui, Soliman and several Saudi clubs, without dating those stints. Le Temps News reported his return to ES Métlaoui in July 2023, saying he had coached the club in 2020–21; in March 2024 it reported his appointment at US Ben Guerdane. In October 2026, Kawarji reported that ES Zarzis had appointed a coach of the same name. Transfermarkt groups these appointments in one manager profile. His connection to the family tree remains unconfirmed.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي: محمد علي معالج مدرب كرة قدم. أفاد Tunisie-Foot في يوليو 2022 بأن الاتحاد الرياضي بتطاوين عيّنه مدرباً للفريق الأول لموسم 2022–2023 بعد تجربة سابقة معه سنة 2021. وذكر أيضاً عمله في جربة وباجة والمتلوي وسليمان وعدة أندية سعودية دون تحديد تواريخ تلك التجارب. أفاد Le Temps News بعودته إلى النجم الرياضي بالمتلوي في يوليو 2023، وكان قد درّبه في موسم 2020–2021؛ ثم ذكر تعيينه في الاتحاد الرياضي ببن قردان في مارس 2024. وفي أكتوبر 2026، أفاد Kawarji بتعيين مدرب يحمل الاسم نفسه في الترجي الرياضي الجرجيسي. يجمع Transfermarkt هذه التعيينات في ملف مدرب واحد. لا تزال صلته بشجرة العائلة غير مؤكدة.",
       "source": "Tunisie-Foot",
       "url": "https://www.tunisie-foot.com/2022/07/31/lp1-tataouine-nomme-maalej/",
       "locator": "Tataouine nomme Maalej · 31 July 2022",
@@ -22359,7 +22359,9 @@
           "source": "Le Temps News",
           "url": "https://letemps.news/2024/03/04/us-ben-guerdane-mohamed-ali-maalej-nouvel-entraineur/",
           "locator": "US Ben Guerdane · 4 March 2024"
-        }
+        },
+        {"source": "Kawarji", "url": "https://www.kawarji.com/actu-103636-esperance-de-zarzis-mohamed-ali-maalej-nouvel-entraineur.html", "locator": "ES Zarzis appointment · 30 October 2026"},
+        {"source": "Transfermarkt", "url": "https://www.transfermarkt.fr/mohamed-ali-maalej/profil/trainer/89717", "locator": "Manager profile · cross-team compilation"}
       ],
       "pressPhoto": "coach",
       "credit": 2
