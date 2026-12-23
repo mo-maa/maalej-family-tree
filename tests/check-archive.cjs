@@ -177,7 +177,7 @@ vm.runInNewContext(js+String.raw`
   assert.notEqual(norm('معالج'),norm('معاليج'));
   assert.notEqual(norm('معالجة'),norm('معالج'));
   assert.equal(get('founder').ar,'إحمد معالج');
-  assert.equal(get('b335').ar,'محمد نبيل محمد معالج');
+  assert.equal(get('b335').ar,'محمد أمين معالج');
   assert.equal(get('b7').ar,'عبد القادر معالج');
   assert(base.evidence.find(r=>r.key==='sfax1598').ar.includes('«مع أخي زوجته سعيد المعالج من صفاقس»'));
   historyView();for(const topic of ['said','trade','sheikhs','medina','waqf'])assert(main.innerHTML.includes('archive|'+topic))
