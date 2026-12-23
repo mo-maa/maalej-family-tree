@@ -22155,8 +22155,8 @@
       "ar": "عبد اللطيف معالج",
       "role": "Economist and bank director",
       "roleAr": "أستاذ اقتصاد ومدير في القطاع المصرفي",
-      "text": "The book records Abdellatif’s doctorate in economics at Amiens in France. It places the professor and BIAT director in the Mansour branch of the family.",
-      "arText": "يذكر كتاب العائلة حصول عبد اللطيف على دكتوراه في الاقتصاد من جامعة أميان بفرنسا. وينسب الأستاذ الجامعي والمدير ببنك تونس العربي الدولي إلى فرع منصور.",
+      "text": "AI-generated biography: The family book records Abdellatif Maalej’s doctorate in economics at Amiens and places the professor and BIAT director in the Mansour branch. A Viadeo profile with the same name, Amiens doctorate and BIAT role appears to correspond. It describes a State doctorate at Université de Picardie Jules Verne under Michel Aglietta and third-cycle studies at Paris XII under Pierre Dimeglio. The profile reports research with CREDOC and urban-transport centers, and work at BIAT as a director of studies and trainer, including competency-management and sales-training projects. It also says he taught at the École Supérieure de Commerce de Tunis from 1989. These additional career details are self-reported.",
+      "arText": "سيرة مولدة بالذكاء الاصطناعي: يذكر كتاب العائلة حصول عبد اللطيف معالج على الدكتوراه في الاقتصاد بأميان، وينسب الأستاذ ومدير بنك تونس العربي الدولي إلى فرع منصور. ويبدو أن ملفاً على Viadeo يحمل الاسم نفسه ويذكر دكتوراه أميان والعمل بالبنك يعود إليه. يذكر الملف دكتوراه دولة بجامعة بيكاردي جول فيرن بإشراف ميشال أغلييتا ودراسات مرحلة ثالثة بباريس 12 بإشراف بيير ديمغليو. كما يورد بحوثاً مع CREDOC ومراكز النقل الحضري، وعمله مديراً للدراسات ومدرباً في البنك ومشاريع لإدارة الكفاءات والتدريب على البيع. ويقول إنه درّس بالمدرسة العليا للتجارة بتونس منذ 1989. هذه التفاصيل المهنية الإضافية أفاد بها صاحب الملف نفسه.",
       "source": "Maalej family book",
       "url": "",
       "page": 55,
@@ -22167,7 +22167,8 @@
           "url": "",
           "page": 9,
           "locator": "2018 · p. 9"
-        }
+        },
+        {"source": "Viadeo: Abdellatif Maalej profile", "url": "https://viadeo.journaldunet.com/p/abdellatif-maalej-4919640", "locator": "Self-reported profile"}
       ]
     },
     {
