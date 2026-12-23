@@ -22527,12 +22527,13 @@
       "field": "science",
       "role": "Arabic handwriting recognition",
       "roleAr": "التعرّف الآلي على الخط العربي",
-      "text": "How can a computer read Arabic as someone writes with a digital pen? In 2020, Rania Maalej and Monji Kherallah at the University of Sfax tested neural networks on samples from writers with different styles. Their best model reduced the rate of labelling errors by 10.99% compared with their starting model.",
-      "arText": "كيف يقرأ الحاسوب الكلمات العربية أثناء كتابتها بقلم رقمي؟ سنة 2020 اختبرت رانيا معالج والمنجي خير الله من جامعة صفاقس شبكات عصبية على عيّنات من خطوط أشخاص مختلفين. وخفّض أفضل نماذجهما معدّل أخطاء التعرّف على الرموز بنسبة 10.99٪ مقارنة بالنموذج الأوّلي.",
+      "text": "AI-generated biography: Rania Maalej researches computer recognition of Arabic handwriting. In a 2020 paper with Monji Kherallah, she studied recognition of words written with a digital pen. The authors tested neural-network variants on the ADAB database, using dropout, ReLU and Maxout, and reported a 10.99% reduction in label error rate for their best tested architecture compared with their baseline. In a 2022 paper, the same authors investigated offline Arabic handwriting recognition, using multidimensional long short-term memory architectures and data augmentation based on the IFN/ENIT dataset. Both papers list Maalej at the National School of Engineers of Sfax, University of Sfax, and name her as corresponding author. These are publication-date affiliations, not proof of her present post. Her connection to the family tree remains unconfirmed.",
+      "arText": "سيرة مولدة بالذكاء الاصطناعي: تبحث رانيا معالج في تعرف الحاسوب على الكتابة العربية اليدوية. في دراسة نشرت سنة 2020 مع المنجي خير الله، درست التعرف على الكلمات المكتوبة بقلم رقمي. اختبر الباحثان نماذج شبكات عصبية على قاعدة ADAB باستخدام الإسقاط وReLU وMaxout، وأفادا بانخفاض معدل أخطاء الوسم بنسبة 10.99% لأفضل نموذج مختبر مقارنة بالنموذج المرجعي. وفي دراسة سنة 2022، بحث الباحثان التعرف على الكتابة العربية اليدوية خارج الخط، باستخدام معماريات الذاكرة الطويلة قصيرة المدى متعددة الأبعاد وزيادة البيانات استنادا إلى قاعدة IFN/ENIT. تذكر الدراستان انتماء معالج إلى المدرسة الوطنية للمهندسين بصفاقس، جامعة صفاقس، وتسميانها الباحثة المسؤولة عن المراسلة. هذه انتماءات وقت النشر وليست دليلا على منصبها الحالي. ولم تتأكد صلتها بشجرة العائلة.",
       "source": "Multimedia Tools and Applications · Springer Nature",
       "url": "https://link.springer.com/article/10.1007/s11042-020-08740-w",
       "locator": "25 February 2020 · 79, 17969–17990",
-      "profile": ""
+      "profile": "",
+      "extra": [{"source": "Multimedia Tools and Applications · Springer Nature", "url": "https://doi.org/10.1007/s11042-022-12339-8", "locator": "2022 · 81, 10243–10260 · Offline recognition and data augmentation"}]
     },
     {
       "en": "Mohamed Maalej",
