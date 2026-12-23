@@ -22424,12 +22424,13 @@
       "field": "public",
       "role": "Pulmonologist",
       "roleAr": "طبيبة مختصة في الأمراض الصدرية",
-      "text": "In a February 2022 interview on Shems FM, Dr Sonia Maalej drew attention to the impact of tobacco on children in Tunisia. She estimated that 64% of children were exposed to second-hand smoke and attributed 13,000 deaths a year in Tunisia to tobacco.",
-      "arText": "نبّهت الدكتورة سنية معالج في حديث لإذاعة شمس أف أم في فيفري 2022 إلى مخاطر التدخين على الأطفال في تونس. وقدّرت آنذاك أن 64 بالمائة من الأطفال يتعرّضون للتدخين السلبي وأن التبغ يتسبّب في وفاة 13 ألف تونسي سنويًا.",
+            "text": "AI-generated biography. Sonia Maalej is a pulmonologist. In a February 2022 Shems FM interview reported by Tunisie Tribune, she drew attention to tobacco's effects on children and estimated that 64% of children were exposed to second-hand smoke and that tobacco caused 13,000 deaths a year in Tunisia. These were her reported estimates, not independently verified current figures. In 2026, La Presse named a pulmonologist of the same name as head of the pneumology and allergy service at Abderrahmane Mami Hospital and reported her warning about vaping and heated tobacco and her encouragement to use free public cessation services. The available sources do not independently establish her connection to this family tree.",
+            "arText": "سيرة مولّدة بالذكاء الاصطناعي. سنية معالج طبيبة مختصة في الأمراض الصدرية. في مقابلة مع شمس أف أم في فبراير 2022 نقلتها تونيزى تريبيون، لفتت الانتباه إلى أثر التدخين على الأطفال وقدّرت أن 64٪ منهم يتعرضون للتدخين السلبي وأن التبغ يتسبب في 13 ألف وفاة سنوياً في تونس. هذه تقديرات منسوبة إليها في ذلك الوقت وليست أرقاماً حالية تحقّق منها بشكل مستقل. وفي 2026 ذكرت لا بريس طبيبة صدرية تحمل الاسم نفسه بوصفها رئيسة قسم الأمراض الصدرية والحساسية بمستشفى عبد الرحمان مامي، ونقلت تحذيرها من السجائر الإلكترونية والتبغ المسخّن وتشجيعها على الاستفادة من خدمات الإقلاع المجانية في القطاع العام. لا تثبت المصادر المتاحة بشكل مستقل صلتها بشجرة هذه العائلة.",
       "source": "Tunisie Tribune",
       "url": "https://www.tunisie-tribune.com/2022/02/16/le-tabac-tue-13-mille-tunisiens-par-an-selon-la-pneumologue-dr-maalej/",
       "locator": "Shems FM interview · 16 February 2022",
-      "profile": ""
+      "profile": "",
+      "extra": [{"source": "La Presse de Tunisie", "url": "https://www.lapresse.tn/2026/05/29/la-dr-sonia-maalej-alerte-sur-les-grands-dangers-de-la-vape-et-rappelle-la-gratuite-du-sevrage-public/", "locator": "Abir Chemli · 29 May 2026"}]
     },
     {
       "en": "Rached Maalej",
