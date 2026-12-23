@@ -22289,8 +22289,8 @@
       "field": "culture",
       "role": "Linguist and professor of English",
       "roleAr": "باحث في اللسانيات وأستاذ إنقليزية",
-      "text": "In 2023 Maalej explored how Tunisians name colors after everyday things such as apricots, pistachios, honey and coffee. His earlier chapter on metaphors of learning identifies the University of Manouba, matching the English professor in the Hammouda branch on pages 9 and 61.",
-      "arText": "بحث سنة 2023 كيف يسمّي التونسيون الألوان بأسماء أشياء مألوفة كالمشمش والفستق والعسل والقهوة. ويَرِد اسمه مقرونًا بجامعة منوبة في فصل سابق عن استعارات التعلّم، وهو ما يوافق أستاذ الإنقليزية من فرع حمودة في الصفحتين 9 و61.",
+      "text": "AI-generated biography: Zouheir Maalej is a linguist whose work examines metaphor, embodiment and Tunisian Arabic. In a 2008 chapter on metaphors of learning and knowledge in Tunisia, the publisher identified him with the University of Manouba, Tunisia. In 2011 he co-edited Embodiment via Body Parts with Ning Yu; the publisher then listed him at King Saud University. His 2023 article analyzes Tunisian Arabic color terms associated with familiar things such as fruits, plants, pistachio, honey and coffee. The family book places an English professor named Zouheir in the Hammouda branch and says he taught at Manouba. The name, profession and affiliation are consistent with the publications, but do not independently establish the identity match.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي: زهير معلّج باحث في اللسانيات تتناول أعماله الاستعارة والتجسيد والعربية التونسية. في فصل نشر عام 2008 عن استعارات التعلم والمعرفة في السياق التونسي، أشار الناشر إلى انتمائه إلى جامعة منوبة بتونس. وفي 2011 شارك نينغ يو في تحرير كتاب Embodiment via Body Parts، وذكر الناشر آنذاك جامعة الملك سعود. وتحلّل مقالته المنشورة عام 2023 أسماء الألوان في العربية التونسية المرتبطة بأشياء مألوفة مثل الفواكه والنباتات والفستق والعسل والقهوة. يضع كتاب العائلة أستاذاً للإنجليزية يدعى زهير في فرع حمودة ويذكر أنه درّس في منوبة. ويتسق الاسم والمهنة والانتماء مع المنشورات، لكنها لا تثبت وحدها تطابق الهوية.",
       "source": "Cognitive Linguistic Studies · John Benjamins",
       "url": "https://benjamins.com/catalog/cogls.00101.maa",
       "locator": "17 Nov 2023 · Vol. 10, no. 2, pp. 270–293",
@@ -22300,7 +22300,8 @@
           "source": "John Benjamins",
           "url": "https://benjamins.com/catalog/hcp.22.15maa",
           "locator": "13 Mar 2008 · Human Cognitive Processing 22, pp. 205–223"
-        }
+        },
+        {"source": "John Benjamins", "url": "https://doi.org/10.1075/hcp.31", "locator": "Embodiment via Body Parts · 3 Aug 2011"}
       ]
     },
     {
