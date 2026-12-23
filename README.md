@@ -4,7 +4,7 @@
 
 **Anyone can contribute to the tree or the archive.** This open-source project grew out of Professor Mohamed Maalej’s family history, published in Sfax. Mohammed Nabil Mohammed Maalej initiated the digital edition, bringing the charts in the 2018 second edition together with family accounts, deeds, newspapers and other public sources.
 
-Read [Evidence & proof](https://maalejfamily.themaalej.chatgpt.site/#proof) for six examples and the [review policy](EVIDENCE.md) for how decisions are made.
+Read the [review policy](EVIDENCE.md) for how decisions are made.
 
 ### Make a contribution
 
