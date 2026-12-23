@@ -22265,8 +22265,8 @@
       "field": "culture",
       "role": "Literary critic and lecturer",
       "roleAr": "ناقد وأستاذ أدب فرنسي",
-      "text": "Maâlej taught French literature and civilization at the Faculty of Letters in Sousse. In 2008 L’Harmattan published his 163-page study of the writer Isabelle Eberhardt’s correspondence, Isabelle Eberhardt, miroir d’une âme et d’une société.",
-      "arText": "درّس الأدب والحضارة الفرنسيّين بكلية الآداب بسوسة. وفي سنة 2008 نشرت له دار لارماتان بباريس دراسة في 163 صفحة عن مراسلات الكاتبة إيزابيل إيبرهارت، بعنوان «إيزابيل إيبرهارت، مرآة نفس ومجتمع».",
+      "text": "AI-generated biography: Mohamed Maâlej is the author of Isabelle Eberhardt, miroir d’une âme et d’une société, published by L’Harmattan in its Espaces littéraires collection. The Bibliothèque nationale de France identifies him as a teacher of French literature and civilisation at the Faculty of Letters of Sousse in 2008. His study examines Eberhardt’s intimate writings and correspondence, including her relationships with Arab correspondents and with the world in which she lived. Its introduction places letters in the context of epistolary studies and discusses representations of the cultural other in French literature. The book is dedicated to his professor, Hédi Khélil. His present affiliation and connection to the Maalej family tree remain unverified.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي: محمد معالج مؤلف كتاب إيزابيل إيبرهارت، مرآة روح ومجتمع، الذي نشرته دار لارماتان ضمن سلسلة الفضاءات الأدبية. تذكر المكتبة الوطنية الفرنسية أنه كان يدرّس الأدب والحضارة الفرنسية بكلية الآداب بسوسة في تونس سنة 2008. يتناول كتابه الكتابات الحميمة ومراسلات إيبرهارت، بما في ذلك علاقاتها بمراسليها العرب وبالعالم الذي عاشت فيه. تضع مقدمة الدراسة الرسائل في سياق الدراسات الرسائلية وتناقش تمثلات الآخر الثقافي في الأدب الفرنسي. أهدى الكتاب إلى أستاذه الهادي خليل. لم يُتحقق من انتمائه الحالي أو صلته بشجرة عائلة معالج.",
       "source": "Bibliothèque nationale de France",
       "url": "https://catalogue.bnf.fr/ark:/12148/cb41410622g",
       "locator": "Espaces littéraires · 2008 · ISBN 978-2-296-06971-8",
@@ -22276,7 +22276,9 @@
           "source": "IdRef · Agence bibliographique de l’enseignement supérieur",
           "url": "https://www.idref.fr/133278328",
           "locator": "Authority record 133278328 · Sousse, 2008"
-        }
+        },
+        {"source": "BnF Data", "url": "https://data.bnf.fr/fr/ark:/12148/cb159396465", "locator": "Authority record · Sousse, 2008"},
+        {"source": "L’Harmattan", "url": "https://www.editions-harmattan.fr/catalogue/livre/isabelle-eberhardt-miroir-dune-ame-et-dune-societe/47187", "locator": "Publisher excerpt · title, dedication and introduction"}
       ]
     },
     {
