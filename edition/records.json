@@ -22627,8 +22627,8 @@
       "field": "science",
       "role": "Electromechanical engineering",
       "roleAr": "الهندسة الكهروميكانيكية",
-      "text": "In 2017, Aref Maalej of the University of Sfax and his colleagues studied how well a solar oven with external reflectors could capture heat, using computer models and experiments. Two years later he co-authored a design for an underwater robot that cleans ship hulls with two mechanical arms.",
-      "arText": "درس عارف معالج من جامعة صفاقس وزملاؤه سنة 2017 الأداء الحراري لفرن شمسي مزوّد بعواكس خارجية، وجمعوا بين المحاكاة العددية والتجارب. وبعد عامين شارك في نشر تصميم روبوت يعمل تحت الماء لتنظيف هياكل السفن بذراعين آليتين.",
+      "text": "AI-generated biography: Aref Maalej is a mechanical-engineering researcher associated with the University of Sfax. An apparently matching eMedEvents speaker profile says he earned mechanical-engineering degrees and a master's in mathematics at Ohio State University, joined the Engineering School of Sfax in 1989 and directed its Laboratory of Electro-Mechanical Systems from 1999 to 2015. These profile details have not been independently verified. His Google Scholar profile lists a 2014 paper on a light-dependent-resistor tracking system for solar panels and a 2017 solar box cooker study. In 2019 he co-authored a design for an underwater robot with two arms to clean ship hulls. His family-tree connection remains unconfirmed.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي: عارف معالج باحث في الهندسة الميكانيكية مرتبط بجامعة صفاقس. تذكر صفحة متحدث على eMedEvents يبدو أنها تخصه أنه نال شهادات في الهندسة الميكانيكية وماجستير في الرياضيات من جامعة ولاية أوهايو، والتحق بالمدرسة الوطنية للمهندسين بصفاقس سنة 1989 وأدار مخبر الأنظمة الكهروميكانيكية من 1999 إلى 2015. لم تُتحقق هذه التفاصيل بصورة مستقلة. يسرد ملفه في Google Scholar بحثاً من 2014 عن نظام لتتبع الألواح الشمسية يعتمد على مقاومات حساسة للضوء ودراسة من 2017 عن طباخ شمسي صندوقي. وفي 2019 شارك في تأليف تصميم لروبوت تحت الماء ذي ذراعين لتنظيف هياكل السفن. صلته بشجرة العائلة غير مؤكدة.",
       "source": "Solar Energy · OpenAlex",
       "url": "https://openalex.org/works/W2762593732",
       "locator": "2017 · 158, 347–359 · DOI 10.1016/j.solener.2017.09.054",
@@ -22638,7 +22638,9 @@
           "source": "Ocean Engineering · OpenAlex",
           "url": "https://openalex.org/works/W2937494944",
           "locator": "2019 · 181, 303–313 · DOI 10.1016/j.oceaneng.2019.03.044"
-        }
+        },
+        {"source": "eMedEvents · Speaker profile", "url": "https://www.emedevents.com/speaker-profile/aref-maalej", "locator": "Aref Maalej · education and career; apparently matching profile"},
+        {"source": "Google Scholar · Aref Maalej", "url": "https://scholar.google.com/citations?user=vCEoelcAAAAJ&hl=en", "locator": "Profile · 2014 tracking paper and 2017 solar cooker study"}
       ]
     },
     {
