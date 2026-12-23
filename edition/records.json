@@ -21982,11 +21982,12 @@
       "ar": "نبيل معالج",
       "role": "Medical physicist and educator",
       "roleAr": "فيزيائي طبّي وأستاذ جامعي",
-      "text": "Nabil studies medical imaging and its use in cancer care. He has helped train medical physicists in Saudi Arabia and the United Arab Emirates.",
-      "arText": "يبحث نبيل في التصوير الطبّي ودوره في علاج السرطان، وساهم في تكوين مختصّين في الفيزياء الطبّية في السعودية والإمارات.",
+      "text": "AI-generated biography. Khalifa University lists Nabil Maalej as an associate professor of physics. Its profile says he earned a BS at Rochester in 1985, an MS in electrical and computer engineering at Wisconsin–Madison in 1987, and MS and PhD degrees in medical physics there in 1990 and 1994. It says he joined King Fahd University of Petroleum and Minerals in 2001, led a team establishing a medical physics master's program, and joined Khalifa University in 2021 to help establish a UAE master's program. His listed interests include medical imaging optimization, X-ray and MRI nanoparticles, spectral CT, and AI in imaging and radiation therapy. IEEE lists him as a coauthor of a 2015 conference paper on an air cavity's effect on brachytherapy dose distribution.",
+      "arText": سيرة مولّدة بالذكاء الاصطناعي. تدرج جامعة خليفة نبيل معالج أستاذاً مشاركاً للفيزياء. وتذكر صفحته أنه حصل على بكالوريوس من جامعة روتشستر عام 1985، وماجستير في الهندسة الكهربائية وهندسة الحاسوب من ويسكونسن–ماديسون عام 1987، وماجستير ودكتوراه في الفيزياء الطبية منها عامي 1990 و1994. وتقول إنه انضم إلى جامعة الملك فهد للبترول والمعادن عام 2001 وقاد فريق تأسيس برنامج ماجستير في الفيزياء الطبية، ثم انضم إلى جامعة خليفة عام 2021 للمساعدة في تأسيس برنامج ماجستير في الإمارات. تشمل اهتماماته المدرجة تحسين التصوير الطبي والجسيمات النانوية للأشعة السينية والرنين المغناطيسي والتصوير المقطعي الطيفي والذكاء الاصطناعي في التصوير والعلاج الإشعاعي. وتدرجه IEEE مؤلفاً مشاركاً في ورقة مؤتمر عام 2015 عن أثر تجويف هوائي على توزيع الجرعة في العلاج الإشعاعي الموضعي.",
       "source": "Khalifa University",
       "url": "https://www.ku.ac.ae/college-people/nabil-maalej",
-      "locator": "Faculty profile"
+      "locator": "Faculty profile",
+      "extra": [{"source": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/document/7582126", "locator": "2015 conference paper"}]
     },
     {
       "profile": "b335",
