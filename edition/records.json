@@ -22587,8 +22587,8 @@
       "field": "science",
       "role": "Marine biomaterials",
       "roleAr": "المواد الحيوية البحرية",
-      "text": "At the National Engineering School of Sfax, Hana Maalej helped study two compounds from the same brown seaweed. In 2015 her team described how a Tunisian seaweed extract helped emulsions stay stable when temperatures changed. In 2018 the team reported that a cream made with a different extract promoted wound healing in rats.",
-      "arText": "شاركت هناء معالج بالمدرسة الوطنية للمهندسين بصفاقس في دراسة مركّبين مستخرجين من النوع نفسه من الطحالب البنيّة. وفي سنة 2015 وصف فريقها كيف ساعد مستخلص من طحالب تونسية على ثبات المستحلبات عند تغيّر الحرارة. وفي 2018 أفاد الباحثون بأنّ كريمًا من مستخلص آخر ساعد على التئام الجروح لدى الجرذان.",
+      "text": "AI-generated biography. Hana Maalej researches marine biomaterials. The Arab-German Young Academy of Sciences and Humanities (AGYA) lists a 2008 engineering qualification, a 2009 MSc and a 2014 PhD in biological engineering at the National Engineering School of Sfax (ENIS), University of Sfax. Its profile describes an assistant professorship at the Faculty of Sciences of Gabès from 2015 and research at the ENIS enzyme engineering and microbiology laboratory. It lists AGYA membership for 2021–2026 and describes her role as Tunisian principal investigator in a 2020–2022 PHC-Utique project. In collaborative studies, she and colleagues examined sodium alginate from the brown seaweed Cystoseira barbata (2015) and the antioxidant, antibacterial and in vivo wound-healing properties of laminaran from the same species (2018). The papers link her author record to ORCID 0000-0003-1584-5025. Current appointments and a connection to the family tree have not been independently established.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي. تبحث هناء المعالج في المواد الحيوية البحرية. تذكر الأكاديمية العربية الألمانية للعلوم والعلوم الإنسانية (AGYA) أنها حصلت على شهادة هندسية عام 2008 وماجستير عام 2009 ودكتوراه عام 2014 في الهندسة البيولوجية بالمدرسة الوطنية للمهندسين بصفاقس، جامعة صفاقس. ويصف ملفها عملها أستاذة مساعدة بكلية العلوم بقابس منذ 2015 وباحثة في مخبر هندسة الإنزيمات وعلم الأحياء الدقيقة بالمدرسة. ويذكر عضويتها في الأكاديمية بين 2021 و2026 ودورها باحثة رئيسية تونسية في مشروع PHC-Utique بين 2020 و2022. في دراستين تعاونيتين، درست مع زملائها ألجينات الصوديوم من الطحلب البني Cystoseira barbata عام 2015 وخصائص اللاميناران المضادة للأكسدة والبكتيريا والتئام الجروح داخل الكائن الحي من النوع نفسه عام 2018. يربط سجل المقالين اسمها بمعرّف ORCID 0000-0003-1584-5025. لم تُثبت بشكل مستقل مناصبها الحالية أو صلتها بشجرة العائلة.",
       "source": "International Journal of Biological Macromolecules · Europe PMC",
       "url": "https://europepmc.org/article/MED/30063934",
       "locator": "November 2018 · 119, 633–644 · PMID 30063934",
@@ -22598,7 +22598,8 @@
           "source": "International Journal of Biological Macromolecules · Europe PMC",
           "url": "https://europepmc.org/article/MED/25453289",
           "locator": "January 2015 · 72, 1358–1367 · PMID 25453289"
-        }
+        },
+        {"source": "Arab-German Young Academy of Sciences and Humanities", "url": "https://agya.info/agya-life/members/hana-maalej", "locator": "Hana Maalej · alumni profile"}
       ]
     },
     {
