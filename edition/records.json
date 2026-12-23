@@ -22193,12 +22193,12 @@
       "ar": "كريم بيار معالج",
       "role": "European affairs writer in Paris",
       "roleAr": "كاتب في الشؤون الأوروبية بباريس",
-      "text": "Le Taurillon lists nine articles by Karim-Pierre and describes his work as a spokesperson for Jeunes Européens Universités de Paris. A contributor to the family book used the same two given names, in both orders. Their identity remains open.",
-      "arText": "يفهرس موقع «لو توريون» تسعة مقالات لكريم بيار، ويذكر عمله ناطقاً باسم حركة الشبان الأوروبيين بجامعات باريس. وقد ورد اسما أحد المساهمين في كتاب العائلة بالترتيبين، ولم تتأكّد بعد مطابقة الهويتين.",
+      "text": "AI-generated biography: Karim-Pierre Maalej wrote on European affairs for Le Taurillon, whose author profile lists nine articles dated 2007–2010. Their subjects include federalism, language, European politics and a 2010 interview with Yann Wehrling. The historical profile describes him as responsible for communication and media on JEF-Europe's federal committee, formerly a rapporteur of Jeunes Européens-France's board and political commission and a spokesperson for Jeunes Européens Universités de Paris. A same-named Viadeo profile, apparently matching the Paris affiliation, reports serving as secretary general in 2006–07 and spokesperson in 2007–08; these details are self-reported. A family-book contributor used the same given names in both orders, but their identity with this writer and any family connection remain unconfirmed.",
+      "arText": "سيرة مولّدة بالذكاء الاصطناعي: كتب كريم بيار معالج عن الشؤون الأوروبية في لو توريون، ويعرض ملفه تسعة مقالات مؤرخة بين 2007 و2010. تتناول موضوعاتها الفيدرالية واللغة والسياسة الأوروبية، ومنها مقابلة مع يان فيرلينغ في 2010. يصفه الملف التاريخي بأنه مسؤول الاتصال والإعلام في اللجنة الفيدرالية للشباب الأوروبيين الفيدراليين (JEF-Europe)، وكان سابقاً مقرراً لمجلس إدارة الشباب الأوروبيين في فرنسا ولجنتهم السياسية، وناطقاً باسم الشباب الأوروبيين في جامعات باريس. ويذكر ملف على فياديو بالاسم نفسه، يبدو متوافقاً مع انتسابه إلى مجموعة باريس، أنه كان أميناً عاماً في 2006–2007 وناطقاً باسمها في 2007–2008؛ وهذه تفاصيل يوردها صاحب الملف عن نفسه. استخدم مساهم في كتاب العائلة الاسمين نفسيهما بالترتيبين، لكن لم يثبت أنه الكاتب نفسه أو وجود صلة عائلية.",
       "source": "Le Taurillon",
       "url": "https://www.taurillon.org/_Karim-Pierre-Maalej_",
       "locator": "Author profile · 10 Dec 2010 interview · Book pp. 40, 50–51",
-      "extra": []
+      "extra": [{"source": "Viadeo: Karim-Pierre Maalej profile", "url": "https://viadeo.journaldunet.com/p/karim-pierre-maalej-4050845", "locator": "Self-reported professional profile"}]
     },
     {
       "en": "Haj Mohamed Maalej",
