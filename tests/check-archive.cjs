@@ -84,7 +84,7 @@ vm.runInNewContext(js+String.raw`
   for(const term of ['archive|passage','archive|residence','proofSource|uq-382-2','proofSource|uq-686-8','proofSource|jd89-0047','385','1932','1938'])assert(main.innerHTML.includes(term),term);
   assert.equal(lang,affix?'ar':'en');
   assert(!main.innerHTML.includes('undefined'));
-  for(const term of ['FPC D 150/3/2','FPC A 137/32/2','FPC A 137/77/3','هاجر','medinaRequest','medinaClue','1877','1932','1929','1937','archive|medina','proof|medina','page|9','page|34'])assert(main.innerHTML.includes(term),term);
+  for(const term of ['FPC D 150/3/2','FPC A 137/32/2','FPC A 137/77/3','هاجر','medinaRequest','medinaClue','1877','1932','1929','1937','archive|medina','page|9','page|34'])assert(main.innerHTML.includes(term),term);
   for(const term of ['person|b10','person|b594','jd89-0047','uq-382-2','ant-3492808','uq-686-8','Djouadou','Maalej-Medina-1932.pdf','medinaVerdict',tr('Still unconfirmed','ما لم يثبت بعد')])assert(main.innerHTML.includes(term),term);
   for(const file of ['Maalej-Medina-1932.pdf','Maalej-Medina-sources.csv','Medina-enquiry-ar.txt']){
    assert(main.innerHTML.includes('href="./'+file+'"'),file)
@@ -100,32 +100,16 @@ vm.runInNewContext(js+String.raw`
   assert(main.innerHTML.includes('data-go="medina"'));
   run('medina');assert.equal(view,'Medina');assert.equal(location.hash,'#medina'+affix);
   assert.equal(base.proof.length,6);
-  for(const c of base.proof){
-   location.hash='#proof'+affix+'?case='+c.key;visit();
-   assert.equal(view,'Proof');assert.equal(lang,affix?'ar':'en');
-   assert(main.innerHTML.includes(esc(tr(...c.conclusion))));
-   assert(!main.innerHTML.includes('undefined'));
-   for(const ref of c.sources){
-    const action=ref.archive?'proofSource|'+ref.archive:'page|'+ref.page;
-    assert(main.innerHTML.includes('data-go="'+action+'"'));
-   }
-  }
-  assert(proofDesk.profileNote(get('root1')).includes('proof|ahmed'));
-  assert(proofDesk.profileNote(get('b6')).includes('proof|ali'));
-  assert(proofDesk.profileNote(get('b16')).includes(tr('unassessed','لم يُقيّم بعد')));
-  assert(rootsSingle(get('b6')).includes('proof|ali'));
-  assert(rootsComparison(get('root1'),get('founder')).includes('proof|ahmed'));
-  run('proof','said');assert(location.hash.endsWith('?case=said'));
+  for(const c of base.proof){location.hash='#proof'+affix+'?case='+c.key;visit();assert.equal(location.hash,'#records'+affix);checkAllRecords()}assert.equal(proofDesk.url(),'#records'+affix);assert.equal(proofDesk.profileNote(get('root1')),'');assert.equal(proofDesk.profileNote(get('b6')),'');assert(!rootsSingle(get('b6')).includes('proof|'));assert(!rootsComparison(get('root1'),get('founder')).includes('proof|'));
   run('proofSource','ibn-3718');await wait();
   assert.equal(entries()[0],'ibn-3718');
-  assert(results().includes('proof|said'));
+  assert(!results().includes('proof|said'));
   await jump('#archive-search'+affix);
   assert.equal(lang,affix?'ar':'en');assert.equal(entries().length,10);
   assert(!results().includes('undefined'));assert(!results().includes('person|'));
   assert(results().includes('archiveEvidence|ibn-3718'));
   const old=openContribution;
   openContribution=kind=>{assert.equal(kind,'evidence');$('#ufCompose').elements={reference:{},details:{focus(){}}}};
-  run('proofContribute','said');assert.equal($('#ufCompose').elements.reference.value,tr(...base.proof.find(c=>c.key==='said').question));
   run('archiveEvidence','ibn-3718');assert($('#ufCompose').elements.reference.value.includes('3718'));openContribution=old;
   await click({mode:'review'});assert($('#arcCount').textContent.includes('12'));
   await click({step:'1'});assert.equal(entries().length,2);assert(location.hash.includes('page=2'));
@@ -136,7 +120,7 @@ vm.runInNewContext(js+String.raw`
     const summary=$('#medinaSummary').innerHTML;
     assert(summary.includes(tr('Journey unconfirmed','الرحلة بانتظار التوثيق')));
     assert(summary.includes('medinaFinding')&&!summary.includes('<aside'));
-    assert(summary.includes('data-go="medina"')&&summary.includes('proof|medina'));
+    assert(summary.includes('data-go="medina"')&&!summary.includes('proof|medina'));
    }else assert.equal($('#medinaSummary').innerHTML,'');
    if(amount>10){await click({step:'1'});assert.equal(entries().length,amount-10,topic)}
    assert(!results().includes('person|'));assert(!results().includes('undefined'));
@@ -193,7 +177,7 @@ vm.runInNewContext(js+String.raw`
   assert.notEqual(norm('معالج'),norm('معاليج'));
   assert.notEqual(norm('معالجة'),norm('معالج'));
   assert.equal(get('founder').ar,'إحمد معالج');
-  assert.equal(get('b335').ar,'محمد نبيل محمد معالج');
+  assert.equal(get('b335').ar,'محمد أمين معالج');
   assert.equal(get('b7').ar,'عبد القادر معالج');
   assert(base.evidence.find(r=>r.key==='sfax1598').ar.includes('«مع أخي زوجته سعيد المعالج من صفاقس»'));
   historyView();for(const topic of ['said','trade','sheikhs','medina','waqf'])assert(main.innerHTML.includes('archive|'+topic))
