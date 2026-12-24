@@ -21990,43 +21990,6 @@
       "extra": [{"source": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/document/7582126", "locator": "2015 conference paper"}]
     },
     {
-      "profile": "b335",
-      "field": "science",
-      "en": "Mohammed Maalej",
-      "ar": "محمد معالج",
-      "role": "Product manager at Microsoft",
-      "roleAr": "مدير منتجات في مايكروسوفت",
-      "text": "Born in Madison, Wisconsin, in 1990, Mohammed earned degrees from King Fahd University of Petroleum and Minerals and Purdue University. His team won the Schurz Innovation Challenge at Purdue. He specializes in software performance and energy efficiency and spoke at WinHEC 2026.",
-      "arText": "وُلد محمد في ماديسون بولاية ويسكونسن سنة 1990، ونال شهادتين من جامعة الملك فهد للبترول والمعادن وجامعة بوردو. وفاز فريقه بتحدّي شورز للابتكار في بوردو. يختصّ بأداء البرمجيات وكفاءة استهلاك الطاقة، وكان من المتحدّثين في مؤتمر WinHEC 2026.",
-      "source": "Mohammed Maalej",
-      "url": "",
-      "locator": "Personal account · Birth, degrees, Microsoft role and WinHEC talk",
-      "extra": [
-        {
-          "source": "King Fahd University",
-          "sourceAr": "جامعة الملك فهد",
-          "url": "https://grads.kfupm.edu.sa/en/listing/?page=2&graduation_year=2012&major=Computer+Engineering&degree=Bachelor+of+Science",
-          "locator": "Graduate directory · Mohammed Ameen Maalej",
-          "locatorAr": "دليل الخرّيجين · محمد أمين معالج"
-        },
-        {
-          "source": "Schurz Communications",
-          "url": "https://www.schurz.com/2014/05/purdue-university-innovation-prize-winners-announced/",
-          "locator": "Purdue University Innovation Prize · Spring 2014",
-          "locatorAr": "جائزة جامعة بوردو للابتكار · ربيع 2014"
-        },
-        {
-          "source": "Microsoft",
-          "sourceAr": "مايكروسوفت",
-          "url": "https://blogs.windows.com/windowsexperience/2026/05/14/raising-the-bar-together-introducing-the-driver-quality-initiative-at-winhec-2026/",
-          "locator": "WinHEC 2026 · Event overview only",
-          "locatorAr": "تغطية المؤتمر فقط دون قائمة المتحدّثين"
-        }
-      ],
-      "sourceAr": "محمد المعالج",
-      "locatorAr": "إفادة شخصية عن الميلاد والدراسة والعمل في مايكروسوفت والمشاركة في المؤتمر"
-    },
-    {
       "profile": "a111",
       "field": "culture",
       "en": "Mohamed Salah Maalej",
